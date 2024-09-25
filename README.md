@@ -4,7 +4,7 @@
 
 - Student: VOORNAAM NAAM
 - Studentennummer: xxxxxxxxx
-- E-mailadres: <mailto:voornaam.naam@student.hogent.be>
+- E-mailadres: <mailto:tristan.vanspeybroeck@student.hogent.be>
 
 ## Vereisten
 
