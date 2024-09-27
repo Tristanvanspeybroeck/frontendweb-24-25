@@ -3,7 +3,7 @@
 > Schrap hierboven eventueel wat niet past
 
 - Student: VOORNAAM NAAM
-- Studentennummer: xxxxxxxxx
+- Studentennummer: 202300368
 - E-mailadres: <mailto:tristan.vanspeybroeck@student.hogent.be>
 
 ## Vereisten

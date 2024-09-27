@@ -5,7 +5,7 @@
 > Verwijder alle instructies (lijnen die starten met >).
 
 - Student: Tristan Van Speybroeck
-- Studentennummer: xxxxxxxxx
+- Studentennummer: 202300368
 - E-mailadres: <mailto:tristan.vanspeybroeck@student.hogent.be>
 - Demo: <DEMO_LINK_HIER>
 - GitHub-repository: <GITHUB_REPO_LINK_HIER>
