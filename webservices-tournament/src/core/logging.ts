@@ -1,14 +1,17 @@
 // src/core/logging.ts
-import winston from 'winston'; // 👈 1
+import winston from 'winston'; 
+import config from 'config';
 
-// 👇 2
+const NODE_ENV = config.get<string>('env');
+const LOG_LEVEL = config.get<string>('log.level');
+const LOG_DISABLED = config.get<boolean>('log.disabled');
+
 const rootLogger: winston.Logger = winston.createLogger({
-  level: 'silly',
+  level: LOG_LEVEL,
   format: winston.format.simple(),
-  transports: [new winston.transports.Console()],
+  transports: [new winston.transports.Console({ silent: LOG_DISABLED })],
 });
 
-// 👇 3
 export const getLogger = () => {
   return rootLogger;
 };

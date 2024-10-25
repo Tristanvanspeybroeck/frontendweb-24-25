@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Memeber {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(255)
+  email String @unique
+  birthdate DateTime @db.Date()
+
+  teams MemeberTeam[]
+  tournaments MemeberTournament[]
+}
+
+model Team {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(255)
+
+  members MemeberTeam[]
+  tournaments TeamTournament[]
+}
+
+model Tournament {
+  id Int @id @default(autoincrement())
+  name String @db.VarChar(255)
+  description String? @default("None")
+  game String @db.VarChar(255)
+  date DateTime @db.DateTime(0)
+  priceMoney Decimal? @default(0)
+
+  teams TeamTournament[]
+  members MemeberTournament[]
+}
+
+model MemeberTournament {
+  id Int @id @default(autoincrement())
+  memberID Int @db.UnsignedInt
+  tournamentID Int @db.UnsignedInt
+  registrationDate DateTime @default(now())
+
+  member Memeber @relation(fields: [memberID],references: [id])
+  tournament Tournament @relation(fields: [tournamentID],references: [id])
+}
+
+model MemeberTeam {
+  id Int @id @default(autoincrement())
+  memberID Int @db.UnsignedInt
+  teamID Int @db.UnsignedInt
+  regDate DateTime @default(now())
+  type String @db.VarChar(255)
+
+  member Memeber @relation(fields: [memberID], references: [id])
+  team Team @relation(fields: [teamID], references: [id])
+}
+
+model TeamTournament {
+  id Int @id @default(autoincrement())
+  teamID Int @db.UnsignedInt
+  tournamentID Int @db.UnsignedInt
+  registrationDate DateTime @default(now())
+
+  team Team @relation(fields: [teamID], references: [id])
+  tournament Tournament @relation(fields: [tournamentID],references: [id])
+}
