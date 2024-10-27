@@ -14,6 +14,8 @@ datasource db {
 }
 
 model Memeber {
+  @@map("members")
+  
   id Int @id @default(autoincrement())
   name String @db.VarChar(255)
   email String @unique
@@ -24,6 +26,8 @@ model Memeber {
 }
 
 model Team {
+  @@map("teams")
+
   id Int @id @default(autoincrement())
   name String @db.VarChar(255)
 
@@ -32,6 +36,8 @@ model Team {
 }
 
 model Tournament {
+  @@map("tournaments")
+  
   id Int @id @default(autoincrement())
   name String @db.VarChar(255)
   description String? @default("None")
