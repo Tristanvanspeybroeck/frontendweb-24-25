@@ -1,0 +1,169 @@
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+async function main() {
+  // seed member
+  // ===========
+  await prisma.member.createMany({
+    data:[
+      {
+        id: 1,
+        name: 'Tristan',
+        email: 'tristan.vanspeybroeck@student.hogent.be',
+        birthDate: new Date(2003,10,23),
+      },
+      {
+        id: 2,
+        name: 'Jasper',
+        email: 'jasper@gmail.com',
+        birthDate: new Date(2003,7,24),
+      },
+      {
+        id: 3,
+        name: 'Giel',
+        email: 'giel.vanderspiegel@student.hogent.be',
+        birthDate: new Date(1998,9,30),
+      },
+    ],
+  });
+
+  // seed teams
+  // ==========
+  await prisma.teams.createMany({
+    data: [
+      {
+        id: 1,
+        name: 'Adeleric',
+      },
+      {
+        id: 2,
+        name: 'Faze',
+      },
+      {
+        id: 3,
+        name: 'Harde kern',
+      },
+    ],
+  });
+
+  // Seed tournaments
+  // ================
+  await prisma.tournaments.createMany({
+    data: [
+      {
+        id: 1,
+        name: 'Tournament 1',
+        description: 'Best out of 3',
+        game: 'Rainbow Six Seige',
+        priceMoney: 2000,
+        date: new Date(2025,5,8,19,0),
+      },
+      {
+        id: 2,
+        name: 'Tournament 2',
+        description: 'Best out of 3',
+        game: 'Rocket Leauge',
+        priceMoney: 500,
+        date: new Date(2025,6,16,19,30),
+      },
+      {
+        id: 3,
+        name: 'Tournament 3 solo game',
+        description: 'Best out of 3 in de finals',
+        game: 'fifa',
+        priceMoney: 750,
+        date: new Date(2025,11,23,10,30),
+      },
+    ],
+  });
+
+  // Seed memberteam
+  // ===============
+  await prisma.MemeberTeam.createMany({
+    data: [
+      // member Tristan in team adeleric
+      {
+        id: 1,
+        memberID: 1,
+        teamID: 1,
+        regDate: new Date(2024,10,27),
+        type: 'Maker',
+      },
+      // member Japer in team Faze
+      {
+        id: 2,
+        memberID: 2,
+        teamID: 2,
+        regDate: new Date(2024,10,27),
+        type: 'member',
+      },
+      // member giel in team Harde kern
+      {
+        id: 3,
+        memberID: 3,
+        teamID: 3,
+        regDate: new Date(2024,10,27),
+        type: 'Leader',
+      },
+    ],
+  });
+
+  // seed TeamTournament
+  // ===================
+  await prisma.TeamTournament.createMany({
+    data: [
+      {
+        id: 1,
+        teamID: 1,
+        tournamentID: 1,
+        registrationDate: new Date(2024,10,27),
+      },
+      {
+        id: 2,
+        teamID: 2,
+        tournamentID: 2,
+        registrationDate: new Date(2024,10,27),
+      },
+      {
+        id: 3,
+        teamID: 3,
+        tournamentID: 2,
+        registrationDate: new Date(2024,10,27),
+      },
+    ],
+  });
+
+  await prisma.MemeberTournament.createMany({
+    data: [
+      {
+        id: 1,
+        memberID: 1,
+        tournamentID: 3,
+        registrationDate: new Date(2024,10,27),
+      },
+      {
+        id: 2,
+        memberID: 2,
+        tournamentID: 3,
+        registrationDate: new Date(2024,10,27),
+      },
+      {
+        id: 3,
+        memberID: 3,
+        tournamentID: 3,
+        registrationDate: new Date(2024,10,27),
+      },
+    ],
+  });
+}
+
+main()
+  .then(async () => {
+    await prisma.$disconnect();
+  })
+  .catch(async (e) => {
+    console.error(e);
+    await prisma.$disconnect();
+    process.exit(1);
+  });

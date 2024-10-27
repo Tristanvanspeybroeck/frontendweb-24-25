@@ -9,7 +9,8 @@
   "private": true,
   "packageManager": "yarn@4.4.0",
   "prisma": {
-    "schema": "./src/data/schema.prisma"
+    "schema": "./src/data/schema.prisma",
+    "seed": "tsx ./src/data/seed.ts"
   },
   "scripts": {
     "start:dev": "tsx watch --env-file .env --inspect=0.0.0.0:9001 src/index.ts",
