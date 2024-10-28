@@ -1,5 +1,5 @@
 import Tournament from "./components/tournaments/Tournaments";
-import TOURNAMENT_DATA from "./api/mock_data";
+import {TOURNAMENT_DATA} from "./api/mock_data";
 
 function App() {
   // const tourn = TOURNAMENT_DATA[0];

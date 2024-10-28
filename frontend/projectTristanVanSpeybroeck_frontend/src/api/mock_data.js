@@ -19,9 +19,15 @@ const MEMBER_DATA = [
   },
 ];
 
-export const TOURNAMENT_DATA = [
+const TOURNAMENT_DATA = [
   {
     id: 1,
+    maker: {
+      id: 1,
+      name: 'Tristan',
+      email: 'tristan.vanspeybroeck@student.hogent.be',
+      bithdate: '23/10/2003',
+    },
     name: 'Tournament 1',
     description: 'Best out of 3',
     game: 'Rainbow Six Seige',
@@ -30,6 +36,12 @@ export const TOURNAMENT_DATA = [
   },
   {
     id: 2,
+    maker: {
+      id: 1,
+      name: 'Tristan',
+      email: 'tristan.vanspeybroeck@student.hogent.be',
+      bithdate: '23/10/2003',
+    },
     name: 'Tournament 2',
     description: 'Best out of 3',
     game: 'Rocket Leauge',
@@ -38,6 +50,12 @@ export const TOURNAMENT_DATA = [
   },
   {
     id: 3,
+    maker: {
+      id: 1,
+      name: 'Tristan',
+      email: 'tristan.vanspeybroeck@student.hogent.be',
+      bithdate: '23/10/2003',
+    },
     name: 'Tournament 3',
     description: 'Best out of 3',
     game: 'Rainbow Six Seige',
@@ -46,4 +64,4 @@ export const TOURNAMENT_DATA = [
   },
 ];
 
-export default TOURNAMENT_DATA;
+export {TOURNAMENT_DATA, MEMBER_DATA};
