@@ -4,17 +4,16 @@ import * as tournamentService from '../service/tournaments';
 import type { Context } from 'koa';
 
 const getAllTournaments = async (ctx: Context) => {
+  const tournaments = await tournamentService.getAll();
   ctx.body = {
-    items: tournamentService.getAll(),
+    items: tournaments,
   };
 };
 
 const createTournaments = async (ctx: Context) => {
-  const newTournament = tournamentService.create({
-    ...ctx.request,
-    name: String(ctx.request.body.name),
-    description: String(ctx.request.body.description),
-    game: String(ctx.request.body.game),
+  const newTournament = await tournamentService.create({
+    ...ctx.request.body,
+    makerID: Number(ctx.request.body.makerID),
     priceMoney: Number(ctx.request.body.priceMoney),
     date: new Date(ctx.request.body.date),
   });
@@ -22,18 +21,19 @@ const createTournaments = async (ctx: Context) => {
 };
 
 const getTournamentsById = async (ctx: Context) => {
-  ctx.body = tournamentService.getById(Number(ctx.params.id));
+  ctx.body = await tournamentService.getById(Number(ctx.params.id));
 };
 
 const updateTournamentsById = async (ctx: Context) => {
-  const {name,description,game,priceMoney,data} = ctx.request.body;
-
-  ctx.body = tournamentService.updateById(
-    Number(ctx.params.id),{name,description,game,priceMoney,data});
+  ctx.body = await tournamentService.updateById(
+    Number(ctx.params.id),...ctx.request.body,
+    priceMoney: Number(ctx.request.body.priceMoney),
+    date: new Date(ctx.request.body.date),
+  );
 };
 
 const deleteTournaments = async (ctx: Context) => {
-  tournamentService.deleteById(Number(ctx.params.id));
+  await tournamentService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
 

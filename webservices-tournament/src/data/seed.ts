@@ -5,32 +5,32 @@ const prisma = new PrismaClient();
 async function main() {
   // seed member
   // ===========
-  await prisma.member.createMany({
+  await prisma.memeber.createMany({
     data:[
       {
         id: 1,
         name: 'Tristan',
         email: 'tristan.vanspeybroeck@student.hogent.be',
-        birthDate: new Date(2003,10,23),
+        birthdate: new Date(2003,10,23),
       },
       {
         id: 2,
         name: 'Jasper',
         email: 'jasper@gmail.com',
-        birthDate: new Date(2003,7,24),
+        birthdate: new Date(2003,7,24),
       },
       {
         id: 3,
         name: 'Giel',
         email: 'giel.vanderspiegel@student.hogent.be',
-        birthDate: new Date(1998,9,30),
+        birthdate: new Date(1998,9,30),
       },
     ],
   });
 
-  // seed teams
-  // ==========
-  await prisma.teams.createMany({
+  //   // seed teams
+  //   // ==========
+  await prisma.team.createMany({
     data: [
       {
         id: 1,
@@ -47,13 +47,14 @@ async function main() {
     ],
   });
 
-  // Seed tournaments
-  // ================
-  await prisma.tournaments.createMany({
+  //   // Seed tournaments
+  //   // ================
+  await prisma.tournament.createMany({
     data: [
       {
         id: 1,
         name: 'Tournament 1',
+        makerID: 1,
         description: 'Best out of 3',
         game: 'Rainbow Six Seige',
         priceMoney: 2000,
@@ -62,6 +63,7 @@ async function main() {
       {
         id: 2,
         name: 'Tournament 2',
+        makerID: 1,
         description: 'Best out of 3',
         game: 'Rocket Leauge',
         priceMoney: 500,
@@ -70,6 +72,7 @@ async function main() {
       {
         id: 3,
         name: 'Tournament 3 solo game',
+        makerID: 1,
         description: 'Best out of 3 in de finals',
         game: 'fifa',
         priceMoney: 750,
@@ -78,9 +81,9 @@ async function main() {
     ],
   });
 
-  // Seed memberteam
-  // ===============
-  await prisma.MemeberTeam.createMany({
+  //   // Seed memberteam
+  //   // ===============
+  await prisma.memeberTeam.createMany({
     data: [
       // member Tristan in team adeleric
       {
@@ -109,9 +112,9 @@ async function main() {
     ],
   });
 
-  // seed TeamTournament
-  // ===================
-  await prisma.TeamTournament.createMany({
+  //   // seed TeamTournament
+  //   // ===================
+  await prisma.teamTournament.createMany({
     data: [
       {
         id: 1,
@@ -134,7 +137,7 @@ async function main() {
     ],
   });
 
-  await prisma.MemeberTournament.createMany({
+  await prisma.memeberTournament.createMany({
     data: [
       {
         id: 1,

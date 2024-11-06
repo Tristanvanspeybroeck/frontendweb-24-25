@@ -23,6 +23,10 @@ export const MEMBERS = [
 export const TOURNAMENTS = [
   {
     id: 1,
+    makerID: {
+      id: 1,
+      name: 'Tristan',
+    },
     name: 'Tournament 1',
     description: 'Best out of 3',
     game: 'Rainbow Six Seige',
@@ -31,6 +35,10 @@ export const TOURNAMENTS = [
   },
   {
     id: 2,
+    makerID: {
+      id: 1,
+      name: 'Tristan',
+    },
     name: 'Tournament 1',
     description: 'Best out of 3',
     game: 'Rocket Leauge',
@@ -39,6 +47,10 @@ export const TOURNAMENTS = [
   },
   {
     id: 3,
+    makerID: {
+      id: 1,
+      name: 'Tristan',
+    },
     name: 'Tournament 1',
     description: 'Best out of 3',
     game: 'Rainbow Six Seige',

@@ -1,46 +1,74 @@
+import { prisma } from '../data';
 import { TOURNAMENTS } from '../data/mock_data';
 
-export const getAll = () => {
-  return TOURNAMENTS;
+const TOURNAMENT_SELECT = {
+  id: true,
+  makerID: {
+    select:{
+      id: true,
+      name: true,
+    },
+  },
+  name: true,
+  description: true,
+  game:true,
+  date:true,
+  priceMoney:true,
+};
+export const getAll = async () => {
+  return prisma.tournament.findMany({
+    select: TOURNAMENT_SELECT,
+  });
 };
 
-export const getById = (id: number) => {
-  return TOURNAMENTS.find((t) => t.id === id);
-};
+export const getById = async (id: number) => {
+  const tournaments = await prisma.tournament.findUnique({
+    where: {
+      id,
+    },
+    select: TOURNAMENT_SELECT,    
+  });
 
-export const create = ({ name,description,game, priceMoney, date }: any) => {
-
-  const maxId = Math.max(...TOURNAMENTS.map((i) => i.id));
-
-  const newTournament = {
-    id: maxId + 1,
-    name,
-    description,
-    game,
-    priceMoney,
-    date,
-  };
-  TOURNAMENTS.push(newTournament);
-  return newTournament;
-};
-
-export const updateById = (
-  id: number,
-  { name,description,game, priceMoney, date }: any,
-) => {
-  const existingTournament = TOURNAMENTS.find((t) => t.id === id);
-
-  if(!existingTournament){
-    throw new Error(`Tournament with id ${id} not found!`);
+  if (!tournaments) {
+    throw new Error('No tournament with this id exists');
   }
-  existingTournament.name = name;
-  existingTournament.description = description;
-  existingTournament.game = game;
-  existingTournament.priceMoney = priceMoney;
-  existingTournament.date = date;
-  return existingTournament;
+
+  return tournaments;
 };
 
-export const deleteById = (id: number) => {
-  TOURNAMENTS.splice(id,1);
+export const create = async ({ name,makerID,description,game, priceMoney, date }: any) => {
+  return prisma.tournament.create({
+    data: {
+      name,
+      makerID,
+      description,
+      game,
+      priceMoney,
+      date,
+    },
+  });
+};
+
+export const updateById = async (id: number, {name,makerID,description,game, priceMoney, date }: any )=> {
+  return prisma.tournament.update({
+    where:{
+      id,
+    },
+    data: {
+      name,
+      makerID,
+      description,
+      game,
+      priceMoney,
+      date,
+    },
+  });
+};
+
+export const deleteById = async (id: number) => {
+  await prisma.tournament.delete({
+    where: {
+      id,
+    },
+  });
 };

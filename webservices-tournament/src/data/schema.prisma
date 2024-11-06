@@ -16,11 +16,12 @@ datasource db {
 model Memeber {
   @@map("members")
   
-  id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement()) @db.UnsignedInt
   name String @db.VarChar(255)
   email String @unique
   birthdate DateTime @db.Date()
 
+  makedTournaments Tournament[]
   teams MemeberTeam[]
   tournaments MemeberTournament[]
 }
@@ -28,7 +29,7 @@ model Memeber {
 model Team {
   @@map("teams")
 
-  id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement()) @db.UnsignedInt
   name String @db.VarChar(255)
 
   members MemeberTeam[]
@@ -38,19 +39,21 @@ model Team {
 model Tournament {
   @@map("tournaments")
   
-  id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement()) @db.UnsignedInt
+  makerID Int @db.UnsignedInt
   name String @db.VarChar(255)
   description String? @default("None")
   game String @db.VarChar(255)
   date DateTime @db.DateTime(0)
   priceMoney Decimal? @default(0)
 
+  member  Memeber @relation(fields: [makerID], references: [id])
   teams TeamTournament[]
   members MemeberTournament[]
 }
 
 model MemeberTournament {
-  id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement()) @db.UnsignedInt
   memberID Int @db.UnsignedInt
   tournamentID Int @db.UnsignedInt
   registrationDate DateTime @default(now())
@@ -60,7 +63,7 @@ model MemeberTournament {
 }
 
 model MemeberTeam {
-  id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement()) @db.UnsignedInt
   memberID Int @db.UnsignedInt
   teamID Int @db.UnsignedInt
   regDate DateTime @default(now())
@@ -71,7 +74,7 @@ model MemeberTeam {
 }
 
 model TeamTournament {
-  id Int @id @default(autoincrement())
+  id Int @id @default(autoincrement()) @db.UnsignedInt
   teamID Int @db.UnsignedInt
   tournamentID Int @db.UnsignedInt
   registrationDate DateTime @default(now())

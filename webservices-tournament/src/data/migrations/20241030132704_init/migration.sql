@@ -1,6 +1,6 @@
 -- CreateTable
 CREATE TABLE `members` (
-    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(255) NOT NULL,
     `email` VARCHAR(191) NOT NULL,
     `birthdate` DATE NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE `members` (
 
 -- CreateTable
 CREATE TABLE `teams` (
-    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(255) NOT NULL,
 
     PRIMARY KEY (`id`)
@@ -19,7 +19,8 @@ CREATE TABLE `teams` (
 
 -- CreateTable
 CREATE TABLE `tournaments` (
-    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+    `makerID` INTEGER UNSIGNED NOT NULL,
     `name` VARCHAR(255) NOT NULL,
     `description` VARCHAR(191) NULL DEFAULT 'None',
     `game` VARCHAR(255) NOT NULL,
@@ -31,7 +32,7 @@ CREATE TABLE `tournaments` (
 
 -- CreateTable
 CREATE TABLE `MemeberTournament` (
-    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `memberID` INTEGER UNSIGNED NOT NULL,
     `tournamentID` INTEGER UNSIGNED NOT NULL,
     `registrationDate` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -41,7 +42,7 @@ CREATE TABLE `MemeberTournament` (
 
 -- CreateTable
 CREATE TABLE `MemeberTeam` (
-    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `memberID` INTEGER UNSIGNED NOT NULL,
     `teamID` INTEGER UNSIGNED NOT NULL,
     `regDate` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -52,13 +53,16 @@ CREATE TABLE `MemeberTeam` (
 
 -- CreateTable
 CREATE TABLE `TeamTournament` (
-    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `teamID` INTEGER UNSIGNED NOT NULL,
     `tournamentID` INTEGER UNSIGNED NOT NULL,
     `registrationDate` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- AddForeignKey
+ALTER TABLE `tournaments` ADD CONSTRAINT `tournaments_makerID_fkey` FOREIGN KEY (`makerID`) REFERENCES `members`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `MemeberTournament` ADD CONSTRAINT `MemeberTournament_memberID_fkey` FOREIGN KEY (`memberID`) REFERENCES `members`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
