@@ -47,7 +47,7 @@ model Tournament {
   date DateTime @db.DateTime(0)
   priceMoney Decimal? @default(0)
 
-  member  Memeber @relation(fields: [makerID], references: [id])
+  maker  Memeber @relation(fields: [makerID], references: [id])
   teams TeamTournament[]
   members MemeberTournament[]
 }

@@ -1,0 +1,83 @@
+import { prisma } from '../data';
+import type { Tournament,TournamentCreateInput,TounamentUpdateInput } from '../types/tournament';
+const TOURNAMENT_SELECT = {
+  id: true,
+  name: true,
+  description: true,
+  game: true,
+  date: true,
+  priceMoney: true,
+  maker: {
+    select: {
+      id: true,
+      name: true,
+    },
+  },
+};
+export const getAll = async (): Promise<Tournament[]> => {
+  return prisma.tournament.findMany({
+    select: TOURNAMENT_SELECT,
+  });
+};
+
+export const getById = async (id: number): Promise<Tournament> => {
+  const tournaments = await prisma.tournament.findUnique({
+    where: {
+      id,
+    },
+    include: {
+      maker: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  });
+
+  if (!tournaments) {
+    throw new Error('No tournament with this id exists');
+  }
+
+  return tournaments;
+};
+
+export const create = async (Tournament: TournamentCreateInput): Promise<Tournament> => {
+  return prisma.tournament.create({
+    data: Tournament,
+    include: {
+      maker: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  });
+};
+
+export const updateById = async (
+  id: number, changes: TounamentUpdateInput): Promise<Tournament> => {
+  return prisma.tournament.update({
+    where: {
+      id,
+    },
+    data: changes,
+    include: {
+      maker: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  });
+};
+
+export const deleteById = async (id: number): Promise<void> => {
+  await prisma.tournament.delete({
+    where: {
+      id,
+    },
+  });
+};

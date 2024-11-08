@@ -1,6 +1,6 @@
 // src/rest/transaction.ts
 import Router from '@koa/router';
-import * as tournamentService from '../service/tournaments';
+import * as tournamentService from '../service/tournament';
 import type { Context } from 'koa';
 
 const getAllTournaments = async (ctx: Context) => {
@@ -26,10 +26,10 @@ const getTournamentsById = async (ctx: Context) => {
 
 const updateTournamentsById = async (ctx: Context) => {
   ctx.body = await tournamentService.updateById(
-    Number(ctx.params.id),...ctx.request.body,
-    priceMoney: Number(ctx.request.body.priceMoney),
-    date: new Date(ctx.request.body.date),
-  );
+    Number(ctx.params.id),{...ctx.request.body,
+      priceMoney: Number(ctx.request.body.priceMoney),
+      date: new Date(ctx.request.body.date),
+    });
 };
 
 const deleteTournaments = async (ctx: Context) => {
