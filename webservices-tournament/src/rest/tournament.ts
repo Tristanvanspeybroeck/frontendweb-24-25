@@ -1,44 +1,52 @@
 // src/rest/transaction.ts
 import Router from '@koa/router';
 import * as tournamentService from '../service/tournament';
-import type { Context } from 'koa';
+import type { KoaContext, KoaRouter, TournamentAppContext, TournamentAppState } from '../types/koa';
+import type { CreateTournamentRequest,
+  CreateTournamentResponse,
+  GetAllTournamentsResponse,
+  GetTournamentByIdResponse,
+  UpdateTournamentRequest,
+  UpdateTournamentResponse,
+} from '../types/tournament';
+import type { IdParams } from '../types/common';
 
-const getAllTournaments = async (ctx: Context) => {
+const getAllTournaments = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
   const tournaments = await tournamentService.getAll();
   ctx.body = {
     items: tournaments,
   };
 };
 
-const createTournaments = async (ctx: Context) => {
+const createTournaments = async (
+  ctx: KoaContext<CreateTournamentResponse, void, CreateTournamentRequest> ) => {
   const newTournament = await tournamentService.create({
     ...ctx.request.body,
     makerID: Number(ctx.request.body.makerID),
-    priceMoney: Number(ctx.request.body.priceMoney),
     date: new Date(ctx.request.body.date),
   });
   ctx.body = newTournament;
 };
 
-const getTournamentsById = async (ctx: Context) => {
+const getTournamentsById = async (ctx: KoaContext<GetTournamentByIdResponse, IdParams>) => {
   ctx.body = await tournamentService.getById(Number(ctx.params.id));
 };
 
-const updateTournamentsById = async (ctx: Context) => {
+const updateTournamentsById = async (
+  ctx: KoaContext<UpdateTournamentResponse,IdParams,UpdateTournamentRequest> ) => {
   ctx.body = await tournamentService.updateById(
     Number(ctx.params.id),{...ctx.request.body,
-      priceMoney: Number(ctx.request.body.priceMoney),
       date: new Date(ctx.request.body.date),
     });
 };
 
-const deleteTournaments = async (ctx: Context) => {
+const deleteTournaments = async (ctx: KoaContext<void, IdParams>) => {
   await tournamentService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
 
-export default (parent: Router) => {
-  const router = new Router({
+export default (parent: KoaRouter) => {
+  const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/tournaments',
   });
 

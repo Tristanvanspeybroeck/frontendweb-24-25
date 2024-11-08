@@ -4,9 +4,14 @@ import type Application from 'koa';
 import Router from '@koa/router';
 import installTournamentRouter from './tournament';
 import installHealthRouter from './health';
+import type {
+  TournamentAppContext,
+  TournamentAppState,
+  KoaApplication,
+} from '../types/koa';
 
-export default (app: Application) => {
-  const router = new Router({
+export default (app: KoaApplication) => {
+  const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/api',
   });
 

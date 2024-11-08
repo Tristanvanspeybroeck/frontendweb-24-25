@@ -1,5 +1,5 @@
 import type { Decimal } from '@prisma/client/runtime/library';
-import type { Entity } from './common';
+import type { Entity,ListResponse } from './common';
 import type { Member } from './member';
 
 export interface Tournament extends Entity {
@@ -19,4 +19,12 @@ export interface TournamentCreateInput {
   priceMoney: Decimal | null;
   date: Date;
 }
-export interface TounamentUpdateInput extends TournamentCreateInput {}
+export interface TournamentUpdateInput extends TournamentCreateInput {}
+
+export interface CreateTournamentRequest extends TournamentCreateInput {}
+export interface UpdateTournamentRequest extends TournamentUpdateInput {}
+
+export interface GetAllTournamentsResponse extends ListResponse<Tournament> {}
+export interface GetTournamentByIdResponse extends Tournament {}
+export interface CreateTournamentResponse extends GetTournamentByIdResponse {}
+export interface UpdateTournamentResponse extends GetTournamentByIdResponse {}

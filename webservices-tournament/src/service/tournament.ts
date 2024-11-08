@@ -1,5 +1,6 @@
 import { prisma } from '../data';
-import type { Tournament,TournamentCreateInput,TounamentUpdateInput } from '../types/tournament';
+import type { Tournament,TournamentCreateInput,TournamentUpdateInput } from '../types/tournament';
+
 const TOURNAMENT_SELECT = {
   id: true,
   name: true,
@@ -57,7 +58,7 @@ export const create = async (Tournament: TournamentCreateInput): Promise<Tournam
 };
 
 export const updateById = async (
-  id: number, changes: TounamentUpdateInput): Promise<Tournament> => {
+  id: number, changes: TournamentUpdateInput): Promise<Tournament> => {
   return prisma.tournament.update({
     where: {
       id,
