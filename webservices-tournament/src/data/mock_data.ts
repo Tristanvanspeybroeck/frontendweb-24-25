@@ -1,4 +1,3 @@
-// src/data/mock_data.ts
 export const MEMBERS = [
   {
     id: 1,
@@ -56,5 +55,20 @@ export const TOURNAMENTS = [
     game: 'Rainbow Six Seige',
     priceMoney: 2000,
     date: '2024-11-023T00:00:00.000Z',
+  },
+];
+
+export const TEAMS = [
+  {
+    id: 1,
+    name: 'Adeleric',
+  },
+  {
+    id: 2,
+    name: 'Faze',
+  },
+  {
+    id: 3,
+    name: 'Test',
   },
 ];

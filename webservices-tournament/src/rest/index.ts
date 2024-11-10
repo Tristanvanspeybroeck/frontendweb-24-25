@@ -1,8 +1,7 @@
-// src/rest/index.ts
-import type Application from 'koa';
-
 import Router from '@koa/router';
 import installTournamentRouter from './tournament';
+import installMemberRouter from './member';
+import installTeamRouter from './team';
 import installHealthRouter from './health';
 import type {
   TournamentAppContext,
@@ -16,6 +15,8 @@ export default (app: KoaApplication) => {
   });
 
   installTournamentRouter(router);
+  installMemberRouter(router);
+  installTeamRouter(router);
   installHealthRouter(router);
 
   app.use(router.routes()).use(router.allowedMethods());
