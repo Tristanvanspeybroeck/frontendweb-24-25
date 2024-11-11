@@ -64,4 +64,19 @@ const TOURNAMENT_DATA = [
   },
 ];
 
-export {TOURNAMENT_DATA, MEMBER_DATA};
+ const TEAM_DATA = [
+  {
+    id: 1,
+    name: 'Adeleric',
+  },
+  {
+    id: 2,
+    name: 'Faze',
+  },
+  {
+    id: 3,
+    name: 'Test',
+  },
+];
+
+export {TOURNAMENT_DATA, MEMBER_DATA, TEAM_DATA};
