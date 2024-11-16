@@ -59,7 +59,7 @@ model MemeberTournament {
   registrationDate DateTime @default(now())
 
   member Memeber @relation(fields: [memberID],references: [id])
-  tournament Tournament @relation(fields: [tournamentID],references: [id])
+  tournament Tournament @relation(fields: [tournamentID],references: [id],onDelete: Cascade, onUpdate: Cascade)
 }
 
 model MemeberTeam {
@@ -70,7 +70,7 @@ model MemeberTeam {
   type String @db.VarChar(255)
 
   member Memeber @relation(fields: [memberID], references: [id])
-  team Team @relation(fields: [teamID], references: [id])
+  team Team @relation(fields: [teamID], references: [id], onDelete: Cascade, onUpdate: Cascade)
 }
 
 model TeamTournament {
@@ -80,5 +80,5 @@ model TeamTournament {
   registrationDate DateTime @default(now())
 
   team Team @relation(fields: [teamID], references: [id])
-  tournament Tournament @relation(fields: [tournamentID],references: [id])
+  tournament Tournament @relation(fields: [tournamentID],references: [id], onDelete: Cascade, onUpdate: Cascade)
 }

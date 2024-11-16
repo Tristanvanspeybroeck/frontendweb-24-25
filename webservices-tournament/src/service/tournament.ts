@@ -1,3 +1,4 @@
+import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { Tournament,TournamentCreateInput,TournamentUpdateInput } from '../types/tournament';
 
@@ -37,14 +38,14 @@ export const getById = async (id: number): Promise<Tournament> => {
   });
 
   if (!tournaments) {
-    throw new Error('No tournament with this id exists');
+    throw ServiceError.notFound('No tournament with this id exists');
   }
 
   return tournaments;
 };
 
 export const create = async (Tournament: TournamentCreateInput): Promise<Tournament> => {
-  return prisma.tournament.create({
+  return await prisma.tournament.create({
     data: Tournament,
     include: {
       maker: {

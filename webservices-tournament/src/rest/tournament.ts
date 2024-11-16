@@ -10,6 +10,8 @@ import type { CreateTournamentRequest,
   UpdateTournamentResponse,
 } from '../types/tournament';
 import type { IdParams } from '../types/common';
+import Joi from 'joi';
+import validate from '../core/validation';
 
 const getAllTournaments = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
   const tournaments = await tournamentService.getAll();
@@ -18,31 +20,61 @@ const getAllTournaments = async (ctx: KoaContext<GetAllTournamentsResponse>) => 
   };
 };
 
+getAllTournaments.validationScheme = null;
+
 const createTournaments = async (
   ctx: KoaContext<CreateTournamentResponse, void, CreateTournamentRequest> ) => {
   const newTournament = await tournamentService.create({
     ...ctx.request.body,
-    makerID: Number(ctx.request.body.makerID),
-    date: new Date(ctx.request.body.date),
   });
   ctx.body = newTournament;
 };
 
+// verder werken en kijken bij de joi syntax
+createTournaments.validationScheme = {
+  body:{
+    name: Joi.string(),
+    date: Joi.date().iso().greater('now'),
+    priceMoney: Joi.number(),
+  },
+};
+
 const getTournamentsById = async (ctx: KoaContext<GetTournamentByIdResponse, IdParams>) => {
-  ctx.body = await tournamentService.getById(Number(ctx.params.id));
+  ctx.body = await tournamentService.getById((ctx.params.id));
+};
+
+getTournamentsById.validationScheme = {
+  params: {
+    id:Joi.number().integer().positive(),
+  },
 };
 
 const updateTournamentsById = async (
   ctx: KoaContext<UpdateTournamentResponse,IdParams,UpdateTournamentRequest> ) => {
   ctx.body = await tournamentService.updateById(
-    Number(ctx.params.id),{...ctx.request.body,
+    (ctx.params.id),{...ctx.request.body,
       date: new Date(ctx.request.body.date),
     });
 };
 
+updateTournamentsById.validationScheme = {
+  params: {
+    id:Joi.number().integer().positive(),
+  },
+  body:{
+    // zoals create maar moet nog afwerken
+  },
+};
+
 const deleteTournaments = async (ctx: KoaContext<void, IdParams>) => {
-  await tournamentService.deleteById(Number(ctx.params.id));
+  await tournamentService.deleteById((ctx.params.id));
   ctx.status = 204;
+};
+
+deleteTournaments.validationScheme = {
+  params: {
+    id:Joi.number().integer().positive(),
+  },
 };
 
 export default (parent: KoaRouter) => {
@@ -50,11 +82,11 @@ export default (parent: KoaRouter) => {
     prefix: '/tournaments',
   });
 
-  router.get('/', getAllTournaments);
-  router.post('/', createTournaments);
-  router.get('/:id', getTournamentsById);
-  router.put('/:id', updateTournamentsById);
-  router.delete('/:id', deleteTournaments);
+  router.get('/', validate(getAllTournaments.validationScheme), getAllTournaments);
+  router.post('/', validate(createTournaments.validationScheme), createTournaments);
+  router.get('/:id', validate(getTournamentsById.validationScheme),getTournamentsById);
+  router.put('/:id', validate(updateTournamentsById.validationScheme), updateTournamentsById);
+  router.delete('/:id', validate(deleteTournaments.validationScheme),deleteTournaments);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
