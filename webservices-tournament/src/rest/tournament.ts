@@ -34,8 +34,11 @@ const createTournaments = async (
 createTournaments.validationScheme = {
   body:{
     name: Joi.string(),
+    makerID: Joi.number().integer().positive(),
+    description: Joi.string().optional(),
+    game: Joi.string(),
     date: Joi.date().iso().greater('now'),
-    priceMoney: Joi.number(),
+    priceMoney: Joi.number().positive().optional(),
   },
 };
 
@@ -62,7 +65,12 @@ updateTournamentsById.validationScheme = {
     id:Joi.number().integer().positive(),
   },
   body:{
-    // zoals create maar moet nog afwerken
+    name: Joi.string(),
+    makerID: Joi.number().integer().positive(),
+    description: Joi.string().optional(),
+    game: Joi.string(),
+    date: Joi.date().iso().greater('now'),
+    priceMoney: Joi.number().positive().optional(),
   },
 };
 
