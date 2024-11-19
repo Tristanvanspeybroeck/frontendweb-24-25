@@ -1,16 +1,20 @@
 import { TOURNAMENT_DATA } from "../../api/mock_data";
 import Tournament from "./Tournament";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 const TournametsList = () => {
   const [tournaments, setTournaments] = useState(TOURNAMENT_DATA);
   const [text, setText] = useState('');
   const [search, setSearch] = useState(''); 
 
-  const filteredTournaments = TOURNAMENT_DATA.filter((t) => {
-    console.log('filtering...');
-    return t.name.toLowerCase().includes(search.toLowerCase());
-  });
+  const filteredTournaments = useMemo(
+    () =>
+      TOURNAMENT_DATA.filter((t) => {
+        console.log('filtering...');
+        return t.name.toLowerCase().includes(search.toLowerCase());
+      }),
+    [search],[tournaments],
+  );
 
   const handleDeleteTournament = (id) => {
     setTournaments((tournaments) => tournaments.filter((t) => t.id !== id));
@@ -35,6 +39,7 @@ const TournametsList = () => {
 
       </div>
     <div className='grid mt-3'>
+    {/* <TournamentsTable tournaments={filteredTournaments} /> */}
       <div className='row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xxl-4 g-3'>
         {filteredTournaments
           .sort((a, b) =>

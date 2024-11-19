@@ -60,7 +60,7 @@ const TOURNAMENT_DATA = [
     description: 'Best out of 3',
     game: 'Rainbow Six Seige',
     priceMoney: 2000,
-    date: '2024-11-023T00:00:00.000Z',
+    date: '2024-11-23T00:00:00.000Z',
   },
 ];
 
