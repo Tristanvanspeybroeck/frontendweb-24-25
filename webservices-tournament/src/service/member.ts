@@ -1,5 +1,7 @@
+import { hashPassword } from '../core/password';
 import { prisma } from '../data';
-import type { Member, MemberCreateInput, MemberUpdateInput } from '../types/member';
+import type { Member, MemberCreateInput, MemberUpdateInput, PublicMember } from '../types/member';
+import handleDBError from './_handleDBError';
 
 const MEMBER_SELECT = {
   id: true,
@@ -7,13 +9,45 @@ const MEMBER_SELECT = {
   email: true,
   birthdate: true,
 };
-export const getAll = async (): Promise<Member[]> => {
+
+const makeExposedMember = ({ id, name, email,birthdate }: Member): PublicMember => ({
+  id,
+  name,
+  email,
+  birthdate,
+});
+
+const register = async ({name,
+  email,
+  birthdate,
+  password}:MemberCreateInput):Promise<PublicMember> => {
+  try {
+    const passwordHash = await hashPassword(password); // 👈 3
+  
+    // 👇 3
+    const member = await prisma.memeber.create({
+      data: {
+        name,
+        email,
+        birthdate,
+        password_hash: passwordHash,
+        roles: ['user'], // 👈 4
+      },
+    });
+  
+    return makeExposedMember(member); // 👈 5
+  } catch (error) {
+    throw handleDBError(error); // 👈 6
+  }
+};
+
+export const getAll = async (): Promise<PublicMember[]> => {
   return prisma.memeber.findMany({
     select: MEMBER_SELECT,
   });
 };
 
-export const getById = async (id: number): Promise<Member> => {
+export const getById = async (id: number): Promise<PublicMember> => {
   const member = await prisma.memeber.findUnique({
     where: {
       id,
@@ -27,14 +61,8 @@ export const getById = async (id: number): Promise<Member> => {
   return member;
 };
 
-export const create = async (Member: MemberCreateInput): Promise<Member> => {
-  return prisma.memeber.create({
-    data: Member,
-  });
-};
-
 export const updateById = async (
-  id: number, changes: MemberUpdateInput): Promise<Member> => {
+  id: number, changes: MemberUpdateInput): Promise<PublicMember> => {
   return prisma.memeber.update({
     where: {
       id,

@@ -34,7 +34,6 @@ const updateMembersById = async (
   ctx: KoaContext<UpdateMemberResponse,IdParams,UpdateMemberRequest> ) => {
   ctx.body = await MemberService.updateById(
     Number(ctx.params.id),{...ctx.request.body,
-      birthdate: new Date(ctx.request.body.birthdate),
     });
 };
 

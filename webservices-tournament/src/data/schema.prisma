@@ -18,8 +18,10 @@ model Memeber {
   
   id Int @id @default(autoincrement()) @db.UnsignedInt
   name String @db.VarChar(255)
-  email String @unique
+  email String @unique(map:"idx_member_email_unique") @db.VarChar(255)
   birthdate DateTime @db.Date()
+  password_hash String @db.VarChar(255)
+  roles Json
 
   makedTournaments Tournament[]
   teams MemeberTeam[]

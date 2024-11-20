@@ -2,10 +2,12 @@
 CREATE TABLE `members` (
     `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(255) NOT NULL,
-    `email` VARCHAR(191) NOT NULL,
+    `email` VARCHAR(255) NOT NULL,
     `birthdate` DATE NOT NULL,
+    `password_hash` VARCHAR(255) NOT NULL,
+    `roles` JSON NOT NULL,
 
-    UNIQUE INDEX `members_email_key`(`email`),
+    UNIQUE INDEX `idx_member_email_unique`(`email`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -68,16 +70,16 @@ ALTER TABLE `tournaments` ADD CONSTRAINT `tournaments_makerID_fkey` FOREIGN KEY 
 ALTER TABLE `MemeberTournament` ADD CONSTRAINT `MemeberTournament_memberID_fkey` FOREIGN KEY (`memberID`) REFERENCES `members`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `MemeberTournament` ADD CONSTRAINT `MemeberTournament_tournamentID_fkey` FOREIGN KEY (`tournamentID`) REFERENCES `tournaments`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `MemeberTournament` ADD CONSTRAINT `MemeberTournament_tournamentID_fkey` FOREIGN KEY (`tournamentID`) REFERENCES `tournaments`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `MemeberTeam` ADD CONSTRAINT `MemeberTeam_memberID_fkey` FOREIGN KEY (`memberID`) REFERENCES `members`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `MemeberTeam` ADD CONSTRAINT `MemeberTeam_teamID_fkey` FOREIGN KEY (`teamID`) REFERENCES `teams`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `MemeberTeam` ADD CONSTRAINT `MemeberTeam_teamID_fkey` FOREIGN KEY (`teamID`) REFERENCES `teams`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `TeamTournament` ADD CONSTRAINT `TeamTournament_teamID_fkey` FOREIGN KEY (`teamID`) REFERENCES `teams`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `TeamTournament` ADD CONSTRAINT `TeamTournament_tournamentID_fkey` FOREIGN KEY (`tournamentID`) REFERENCES `tournaments`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `TeamTournament` ADD CONSTRAINT `TeamTournament_tournamentID_fkey` FOREIGN KEY (`tournamentID`) REFERENCES `tournaments`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
