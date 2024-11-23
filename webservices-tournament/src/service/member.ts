@@ -1,4 +1,7 @@
-import { hashPassword } from '../core/password';
+import { generateJWT } from '../core/jwt';
+import { hashPassword, verifyPassword } from '../core/password';
+import Role from '../core/roles';
+import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { Member, MemberCreateInput, MemberUpdateInput, PublicMember } from '../types/member';
 import handleDBError from './_handleDBError';
@@ -17,27 +20,58 @@ const makeExposedMember = ({ id, name, email,birthdate }: Member): PublicMember 
   birthdate,
 });
 
-const register = async ({name,
+export const login = async (
+  email: string,
+  password: string,
+):Promise<string> => {
+  const member = await prisma.memeber.findUnique({where: {email}});
+
+  if (!member) {
+    // DO NOT expose we don't know the member
+    throw ServiceError.unauthorized(
+      'The given email and password do not match',
+    );
+  }
+
+  const passwordValid = await verifyPassword(password, member.password_hash);
+
+  if(!passwordValid){
+    // DO NOT expose we know the member but invalid password
+    throw ServiceError.unauthorized(
+      'The given email and password do not match',
+    );
+  }
+
+  return await generateJWT(member);
+};
+
+export const register = async ({
+  name,
   email,
   birthdate,
-  password}:MemberCreateInput):Promise<PublicMember> => {
+  password}:MemberCreateInput):Promise<string> => {
   try {
-    const passwordHash = await hashPassword(password); // 👈 3
+    const passwordHash = await hashPassword(password);
   
-    // 👇 3
     const member = await prisma.memeber.create({
       data: {
         name,
         email,
         birthdate,
         password_hash: passwordHash,
-        roles: ['user'], // 👈 4
+        roles: JSON.stringify([Role.MEMBER]), 
       },
     });
+
+    if(!member){
+      throw ServiceError.internalServerError(
+        'An unexpected error occured when creating the member',
+      );
+    }
   
-    return makeExposedMember(member); // 👈 5
-  } catch (error) {
-    throw handleDBError(error); // 👈 6
+    return await generateJWT(member); 
+  } catch (error:any) {
+    throw handleDBError(error);
   }
 };
 
@@ -52,6 +86,7 @@ export const getById = async (id: number): Promise<PublicMember> => {
     where: {
       id,
     },
+    select: MEMBER_SELECT,
   });
 
   if (!member) {
@@ -68,6 +103,7 @@ export const updateById = async (
       id,
     },
     data: changes,
+    select: MEMBER_SELECT,
   });
 };
 

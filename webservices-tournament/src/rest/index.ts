@@ -8,6 +8,7 @@ import type {
   TournamentAppState,
   KoaApplication,
 } from '../types/koa';
+import installSessionRouter from './session';
 
 export default (app: KoaApplication) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
@@ -18,6 +19,7 @@ export default (app: KoaApplication) => {
   installMemberRouter(router);
   installTeamRouter(router);
   installHealthRouter(router);
+  installSessionRouter(router);
 
   app.use(router.routes()).use(router.allowedMethods());
 };
