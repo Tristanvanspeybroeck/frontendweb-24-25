@@ -10,6 +10,8 @@ import type { CreateTeamRequest,
   UpdateTeamResponse,
 } from '../types/team';
 import type { IdParams } from '../types/common';
+import Joi from 'joi';
+import validate from '../core/validation';
 
 const getAllTeams = async (ctx: KoaContext<GetAllTeamsResponse>) => {
   const Team = await TeamService.getAll();
@@ -18,6 +20,8 @@ const getAllTeams = async (ctx: KoaContext<GetAllTeamsResponse>) => {
   };
 };
 
+getAllTeams.validationSheme = null;
+
 const createTeams = async (
   ctx: KoaContext<CreateTeamResponse, void, CreateTeamRequest> ) => {
   const newTeam = await TeamService.create({
@@ -25,8 +29,20 @@ const createTeams = async (
   ctx.body = newTeam;
 };
 
+createTeams.validationSheme = {
+  body: {
+    name: Joi.string().alphanum().min(3).max(30),
+  },
+};
+
 const getTeamsById = async (ctx: KoaContext<GetTeamByIdResponse, IdParams>) => {
   ctx.body = await TeamService.getById(Number(ctx.params.id));
+};
+
+getTeamsById.validationSheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
 };
 
 const updateTeamsById = async (
@@ -36,9 +52,24 @@ const updateTeamsById = async (
     });
 };
 
+updateTeamsById.validationSheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+  body: {
+    name: Joi.string().alphanum().min(3).max(30),
+  },
+};
+
 const deleteTeams = async (ctx: KoaContext<void, IdParams>) => {
   await TeamService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
+};
+
+deleteTeams.validationSheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
 };
 
 export default (parent: KoaRouter) => {
@@ -46,11 +77,11 @@ export default (parent: KoaRouter) => {
     prefix: '/teams',
   });
 
-  router.get('/', getAllTeams);
-  router.post('/', createTeams);
-  router.get('/:id', getTeamsById);
-  router.put('/:id', updateTeamsById);
-  router.delete('/:id', deleteTeams);
+  router.get('/',validate(getAllTeams.validationSheme) ,getAllTeams);
+  router.post('/', validate(createTeams.validationSheme),createTeams);
+  router.get('/:id', validate(getTeamsById.validationSheme),getTeamsById);
+  router.put('/:id', validate(updateTeamsById.validationSheme),updateTeamsById);
+  router.delete('/:id', validate(deleteTeams.validationSheme),deleteTeams);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

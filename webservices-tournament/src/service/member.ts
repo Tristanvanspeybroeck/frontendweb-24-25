@@ -3,7 +3,7 @@ import { hashPassword, verifyPassword } from '../core/password';
 import Role from '../core/roles';
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
-import type { Member, MemberCreateInput, MemberUpdateInput, PublicMember } from '../types/member';
+import type { Member, CreateMemberRequest, MemberUpdateInput, PublicMember } from '../types/member';
 import handleDBError from './_handleDBError';
 
 const MEMBER_SELECT = {
@@ -49,7 +49,7 @@ export const register = async ({
   name,
   email,
   birthdate,
-  password}:MemberCreateInput):Promise<string> => {
+  password}:CreateMemberRequest):Promise<string> => {
   try {
     const passwordHash = await hashPassword(password);
   
@@ -90,7 +90,7 @@ export const getById = async (id: number): Promise<PublicMember> => {
   });
 
   if (!member) {
-    throw new Error('No member with this id exists');
+    throw ServiceError.notFound('No member with this id exists');
   }
 
   return member;
@@ -98,19 +98,28 @@ export const getById = async (id: number): Promise<PublicMember> => {
 
 export const updateById = async (
   id: number, changes: MemberUpdateInput): Promise<PublicMember> => {
-  return prisma.memeber.update({
-    where: {
-      id,
-    },
-    data: changes,
-    select: MEMBER_SELECT,
-  });
+  try{
+    const member = prisma.memeber.update({
+      where: {
+        id,
+      },
+      data: changes,
+      select: MEMBER_SELECT,
+    });
+    return member;
+  }catch(error:any){
+    throw handleDBError(error);
+  }
 };
 
 export const deleteById = async (id: number): Promise<void> => {
-  await prisma.memeber.delete({
-    where: {
-      id,
-    },
-  });
+  try{
+    await prisma.memeber.delete({
+      where: {
+        id,
+      },
+    });
+  }catch(error:any){
+    throw handleDBError(error);
+  }
 };

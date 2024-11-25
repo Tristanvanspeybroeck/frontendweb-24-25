@@ -6,6 +6,7 @@ import type { CreateMemberRequest,
   GetMemberByIdResponse,
   UpdateMemberRequest,
   UpdateMemberResponse,
+  LoginResponse,
 } from '../types/member';
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
@@ -23,16 +24,15 @@ const getAllMembers = async (ctx: KoaContext<GetAllMembersResponse>) => {
 
 getAllMembers.validationScheme = null;
 
-const createMembers = async (
-  ctx: KoaContext<string, void, CreateMemberRequest> ) => {
-  const newMember = await MemberService.register({
-    ...ctx.request.body,
-    birthdate: new Date(ctx.request.body.birthdate),
-  });
-  ctx.body = newMember;
+const registerMembers = async (
+  ctx: KoaContext<LoginResponse, void, CreateMemberRequest> ) => {
+  const token = await MemberService.register(ctx.request.body);
+
+  ctx.status = 200;
+  ctx.body = {token};
 };
 
-createMembers.validationScheme = {
+registerMembers.validationScheme = {
   body: {
     name: Joi.string()
       .alphanum()
@@ -94,7 +94,7 @@ export default (parent: KoaRouter) => {
   });
 
   router.get('/', validate(getAllMembers.validationScheme),getAllMembers);
-  router.post('/', validate(createMembers.validationScheme),createMembers);
+  router.post('/', validate(registerMembers.validationScheme),registerMembers);
   router.get('/:id', validate(getMembersById.validationScheme),getMembersById);
   router.put('/:id', validate(updateMembersById.validationScheme),updateMembersById);
   router.delete('/:id', validate(deleteMembers.validationScheme),deleteMembers);

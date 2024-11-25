@@ -1962,6 +1962,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"helmet@npm:^8.0.0":
+  version: 8.0.0
+  resolution: "helmet@npm:8.0.0"
+  checksum: 10c0/c3d273df206cbb4e5e830ea68afdbd3d0f8e055b2707f67f651ebb4b679c7fd4d6ac77ce6188a2cee32e853d4e24aa00548f787989bbe6e5f98ebfb703855d09
+  languageName: node
+  linkType: hard
+
 "http-assert@npm:^1.3.0":
   version: 1.5.0
   resolution: "http-assert@npm:1.5.0"
@@ -2335,6 +2342,15 @@ __metadata:
     co: "npm:^4.6.0"
     koa-compose: "npm:^4.1.0"
   checksum: 10c0/d3e243ceccd11524d5f4942f6ccd828a9b18a1a967c4375192aa9eedf844f790563632839f006732ce8ca720275737c65a3bab344e13b25f41fb2be451ea102c
+  languageName: node
+  linkType: hard
+
+"koa-helmet@npm:^7.1.0":
+  version: 7.1.0
+  resolution: "koa-helmet@npm:7.1.0"
+  peerDependencies:
+    helmet: ">= 6"
+  checksum: 10c0/48c4c7ebd59960230c37a4ed545a5a54867f6ddba23d932b897e8d7c4f66848471f35ade547320851b0f6c9ad2c03838a2fd59dd033104299ad735f8408b48bf
   languageName: node
   linkType: hard
 
@@ -3433,10 +3449,12 @@ __metadata:
     argon2: "npm:^0.41.1"
     config: "npm:^3.3.12"
     eslint: "npm:^9.12.0"
+    helmet: "npm:^8.0.0"
     joi: "npm:^17.13.3"
     jsonwebtoken: "npm:^9.0.2"
     koa: "npm:^2.15.3"
     koa-bodyparser: "npm:^4.4.1"
+    koa-helmet: "npm:^7.1.0"
     prisma: "npm:^5.21.1"
     tsx: "npm:^4.19.1"
     typescript: "npm:^5.6.3"
