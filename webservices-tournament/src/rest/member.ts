@@ -1,7 +1,7 @@
 import Router from '@koa/router';
 import * as MemberService from '../service/member';
 import type { KoaContext, KoaRouter, TournamentAppContext, TournamentAppState } from '../types/koa';
-import type { CreateMemberRequest,
+import type { RegisterMemberRequest,
   GetAllMembersResponse,
   GetMemberByIdResponse,
   UpdateMemberRequest,
@@ -41,7 +41,7 @@ const getAllMembers = async (ctx: KoaContext<GetAllMembersResponse>) => {
 getAllMembers.validationScheme = null;
 
 const registerMembers = async (
-  ctx: KoaContext<LoginResponse, void, CreateMemberRequest> ) => {
+  ctx: KoaContext<LoginResponse, void, RegisterMemberRequest> ) => {
   const token = await MemberService.register(ctx.request.body);
 
   ctx.status = 200;
@@ -80,8 +80,7 @@ getMembersById.validationScheme = {
 const updateMembersById = async (
   ctx: KoaContext<UpdateMemberResponse,IdParams,UpdateMemberRequest> ) => {
   ctx.body = await MemberService.updateById(
-    Number(ctx.params.id),{...ctx.request.body,
-    });
+    Number(ctx.params.id),{...ctx.request.body});
 };
 
 updateMembersById.validationScheme = {

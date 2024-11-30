@@ -25,14 +25,14 @@ export interface MemberCreateInput {
   birthdate: Date;
   password:string;
 }
-export interface MemberUpdateInput extends Pick<MemberCreateInput, 'name'|'email'|'password'> {}
+export interface MemberUpdateInput extends Pick<MemberCreateInput, 'name'|'email'> {}
 
-export interface CreateMemberRequest extends MemberCreateInput {}
-export interface UpdateMemberRequest extends MemberUpdateInput {}
+export interface RegisterMemberRequest extends MemberCreateInput {}
+export interface UpdateMemberRequest extends Pick<RegisterMemberRequest, 'name'|'email'> {}
 
 export interface GetAllMembersResponse extends ListResponse<PublicMember> {}
 export interface GetMemberByIdResponse extends PublicMember {}
-export interface CreateMemberResponse extends GetMemberByIdResponse {}
+export interface RegisterMemberResponse extends GetMemberByIdResponse {}
 export interface UpdateMemberResponse extends GetMemberByIdResponse {}
 export interface GetMemberRequest {
   id: number | 'me'
