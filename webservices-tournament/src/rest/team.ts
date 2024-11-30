@@ -78,7 +78,7 @@ export default (parent: KoaRouter) => {
     prefix: '/teams',
   });
 
-  // router.use(requireAuthentication);
+  router.use(requireAuthentication);
 
   router.get('/',validate(getAllTeams.validationSheme) ,getAllTeams);
   router.post('/', validate(createTeams.validationSheme),createTeams);

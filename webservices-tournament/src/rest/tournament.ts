@@ -91,7 +91,7 @@ export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/tournaments',
   });
-  // router.use(requireAuthentication);
+  router.use(requireAuthentication);
 
   router.get('/', validate(getAllTournaments.validationScheme), getAllTournaments);
   router.post('/', validate(createTournaments.validationScheme), createTournaments);

@@ -5,7 +5,7 @@ import Role from '../core/roles';
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { SessionInfo } from '../types/auth';
-import type { Member, CreateMemberRequest, MemberUpdateInput, PublicMember } from '../types/member';
+import type { Member, MemberUpdateInput, PublicMember, MemberCreateInput } from '../types/member';
 import handleDBError from './_handleDBError';
 
 const MEMBER_SELECT = {
@@ -82,7 +82,7 @@ export const register = async ({
   name,
   email,
   birthdate,
-  password}:CreateMemberRequest):Promise<string> => {
+  password}:MemberCreateInput):Promise<string> => {
   try {
     const passwordHash = await hashPassword(password);
   
@@ -102,16 +102,15 @@ export const register = async ({
       );
     }
   
-    return await generateJWT(member); 
+    return await generateJWT(member);
   } catch (error:any) {
     throw handleDBError(error);
   }
 };
 
 export const getAll = async (): Promise<PublicMember[]> => {
-  return prisma.memeber.findMany({
-    select: MEMBER_SELECT,
-  });
+  const members = await prisma.memeber.findMany();
+  return members.map(makeExposedMember);
 };
 
 export const getById = async (id: number): Promise<PublicMember> => {
@@ -119,14 +118,13 @@ export const getById = async (id: number): Promise<PublicMember> => {
     where: {
       id,
     },
-    select: MEMBER_SELECT,
   });
 
   if (!member) {
     throw ServiceError.notFound('No member with this id exists');
   }
 
-  return member;
+  return makeExposedMember(member);
 };
 
 export const updateById = async (
