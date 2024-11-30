@@ -12,6 +12,7 @@ import type { CreateTeamRequest,
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { requireAuthentication } from '../core/auth';
 
 const getAllTeams = async (ctx: KoaContext<GetAllTeamsResponse>) => {
   const Team = await TeamService.getAll();
@@ -76,6 +77,8 @@ export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/teams',
   });
+
+  // router.use(requireAuthentication);
 
   router.get('/',validate(getAllTeams.validationSheme) ,getAllTeams);
   router.post('/', validate(createTeams.validationSheme),createTeams);

@@ -1,6 +1,7 @@
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { Tournament,TournamentCreateInput,TournamentUpdateInput } from '../types/tournament';
+import Role from '../core/roles';
 
 const TOURNAMENT_SELECT = {
   id: true,
@@ -16,8 +17,9 @@ const TOURNAMENT_SELECT = {
     },
   },
 };
-export const getAll = async (): Promise<Tournament[]> => {
+export const getAll = async (memberId: number, roles:string[]): Promise<Tournament[]> => {
   return prisma.tournament.findMany({
+    where: roles.includes(Role.ADMIN)?{}:{member_id: memberId},
     select: TOURNAMENT_SELECT,
   });
 };

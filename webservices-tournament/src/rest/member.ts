@@ -7,13 +7,29 @@ import type { CreateMemberRequest,
   UpdateMemberRequest,
   UpdateMemberResponse,
   LoginResponse,
+  GetMemberRequest,
 } from '../types/member';
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
-
+import { requireAuthentication, makeRequireRole } from '../core/auth';
+import Role from '../core/roles';
+import type { Next } from 'koa';
+import { authDelay } from '../core/auth';
 // eerst validatie en fout afhandeling toevoegen
 // vooral Registreren af werken
+
+const checkMemberId = async(ctx:KoaContext<unknown,GetMemberRequest>, next:Next)=>{
+  const {memberId,roles} = ctx.state.session;
+  const {id} = ctx.params;
+
+  if (id != 'me' && id != memberId && !roles.includes(Role.ADMIN)){
+    return ctx.throw(403, 'You are not allowd to view this part of the application', {
+      code: 'FORBIDDEN',
+    });
+  }
+  return next;
+};
 
 const getAllMembers = async (ctx: KoaContext<GetAllMembersResponse>) => {
   const Member = await MemberService.getAll();
@@ -45,14 +61,20 @@ registerMembers.validationScheme = {
   },
 };
 
-const getMembersById = async (ctx: KoaContext<GetMemberByIdResponse, IdParams>) => {
-  ctx.body = await MemberService.getById(Number(ctx.params.id));
+const getMembersById = async (ctx: KoaContext<GetMemberByIdResponse, GetMemberRequest>) => {
+  const member = await MemberService.getById(
+    ctx.params.id === 'me' ? ctx.state.session.memberId : ctx.params.id,
+  );
+  ctx.status = 200;
+  ctx.body = member;
 };
 
 getMembersById.validationScheme = {
   params: {
-    id: Joi.number().integer().positive(),
-  },
+    id: Joi.alternatives().try(
+      Joi.number().integer().positive(),
+      Joi.string().valid('me'),  
+    )},
 };
 
 const updateMembersById = async (
@@ -92,12 +114,14 @@ export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/members',
   });
+  const requireAdmin = makeRequireRole(Role.ADMIN);
 
-  router.get('/', validate(getAllMembers.validationScheme),getAllMembers);
-  router.post('/', validate(registerMembers.validationScheme),registerMembers);
-  router.get('/:id', validate(getMembersById.validationScheme),getMembersById);
-  router.put('/:id', validate(updateMembersById.validationScheme),updateMembersById);
-  router.delete('/:id', validate(deleteMembers.validationScheme),deleteMembers);
+  router.get('/', requireAuthentication, requireAdmin,validate(getAllMembers.validationScheme),getAllMembers);
+  router.post('/',authDelay,validate(registerMembers.validationScheme),registerMembers);
+  router.get('/:id', requireAuthentication,checkMemberId,validate(getMembersById.validationScheme),getMembersById);
+  router.put('/:id', requireAuthentication,checkMemberId,
+    validate(updateMembersById.validationScheme),updateMembersById);
+  router.delete('/:id', requireAuthentication ,checkMemberId,validate(deleteMembers.validationScheme),deleteMembers);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

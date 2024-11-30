@@ -34,3 +34,6 @@ export interface GetAllMembersResponse extends ListResponse<PublicMember> {}
 export interface GetMemberByIdResponse extends PublicMember {}
 export interface CreateMemberResponse extends GetMemberByIdResponse {}
 export interface UpdateMemberResponse extends GetMemberByIdResponse {}
+export interface GetMemberRequest {
+  id: number | 'me'
+}

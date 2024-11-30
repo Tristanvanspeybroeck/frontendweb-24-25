@@ -12,9 +12,10 @@ import type { CreateTournamentRequest,
 import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { requireAuthentication } from '../core/auth';
 
 const getAllTournaments = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
-  const tournaments = await tournamentService.getAll();
+  const tournaments = await tournamentService.getAll(ctx.state.session.memberId, ctx.state.session.roles);
   ctx.body = {
     items: tournaments,
   };
@@ -26,6 +27,7 @@ const createTournaments = async (
   ctx: KoaContext<CreateTournamentResponse, void, CreateTournamentRequest> ) => {
   const newTournament = await tournamentService.create({
     ...ctx.request.body,
+    makerID: ctx.state.session.memberId,
   });
   ctx.body = newTournament;
 };
@@ -89,6 +91,7 @@ export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/tournaments',
   });
+  // router.use(requireAuthentication);
 
   router.get('/', validate(getAllTournaments.validationScheme), getAllTournaments);
   router.post('/', validate(createTournaments.validationScheme), createTournaments);

@@ -1,8 +1,10 @@
-import { generateJWT } from '../core/jwt';
+import jwt from 'jsonwebtoken';
+import { generateJWT, verifyJWT } from '../core/jwt';
 import { hashPassword, verifyPassword } from '../core/password';
 import Role from '../core/roles';
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
+import type { SessionInfo } from '../types/auth';
 import type { Member, CreateMemberRequest, MemberUpdateInput, PublicMember } from '../types/member';
 import handleDBError from './_handleDBError';
 
@@ -11,6 +13,37 @@ const MEMBER_SELECT = {
   name: true,
   email: true,
   birthdate: true,
+};
+
+export const checkAndParseSession = async(authHeader?:string):Promise<SessionInfo> => {
+  if(!authHeader){
+    throw ServiceError.unauthorized('you need to be signed in');
+  }
+  if(!authHeader.startsWith('Bearer')){
+    throw ServiceError.unauthorized('Invalid authentication token');
+  }
+  const authToken = authHeader.substring(7);
+
+  try{
+    const {roles, sub} = await verifyJWT(authToken);
+    return {memberId: Number(sub), roles};
+  }catch (error:any){
+    if( error instanceof jwt.TokenExpiredError){
+      throw ServiceError.unauthorized('The token has expired');
+    }
+    if(error instanceof jwt.JsonWebTokenError){
+      throw ServiceError.unauthorized(`Invalid token : ${error.message}`);
+    }else{
+      throw ServiceError.unauthorized(`Invalid token : ${error.message}`);
+    }
+  }
+};
+
+export const checkRole=(role:string, roles:string[]) => {
+  const hasPermission = roles.includes(role);
+  if(!hasPermission){
+    throw ServiceError.forbidden('You are not allowed to view this part of the application');
+  }
 };
 
 const makeExposedMember = ({ id, name, email,birthdate }: Member): PublicMember => ({
