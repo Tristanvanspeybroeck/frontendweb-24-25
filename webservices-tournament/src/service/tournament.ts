@@ -1,7 +1,7 @@
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { Tournament,TournamentCreateInput,TournamentUpdateInput } from '../types/tournament';
-import Role from '../core/roles';
+// import Role from '../core/roles';
 
 const TOURNAMENT_SELECT = {
   id: true,

@@ -15,7 +15,7 @@ import validate from '../core/validation';
 import { requireAuthentication } from '../core/auth';
 
 const getAllTournaments = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
-  const tournaments = await tournamentService.getAll(ctx.state.session.memberId, ctx.state.session.roles);
+  const tournaments = await tournamentService.getAll(ctx.state.session.memberId);
   ctx.body = {
     items: tournaments,
   };
@@ -45,7 +45,7 @@ createTournaments.validationScheme = {
 };
 
 const getTournamentsById = async (ctx: KoaContext<GetTournamentByIdResponse, IdParams>) => {
-  ctx.body = await tournamentService.getById((ctx.params.id));
+  ctx.body = await tournamentService.getById((ctx.params.id),ctx.state.session.memberId);
 };
 
 getTournamentsById.validationScheme = {
@@ -77,7 +77,7 @@ updateTournamentsById.validationScheme = {
 };
 
 const deleteTournaments = async (ctx: KoaContext<void, IdParams>) => {
-  await tournamentService.deleteById((ctx.params.id));
+  await tournamentService.deleteById((ctx.params.id),ctx.state.session.memberId);
   ctx.status = 204;
 };
 

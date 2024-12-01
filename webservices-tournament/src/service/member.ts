@@ -7,7 +7,6 @@ import { prisma } from '../data';
 import type { SessionInfo } from '../types/auth';
 import type { Member, MemberUpdateInput, PublicMember, MemberCreateInput } from '../types/member';
 import handleDBError from './_handleDBError';
-
 const MEMBER_SELECT = {
   id: true,
   name: true,
@@ -152,5 +151,49 @@ export const deleteById = async (id: number): Promise<void> => {
     });
   }catch(error:any){
     throw handleDBError(error);
+  }
+};
+
+export const getMembersByTeamId = async (teamId: number): Promise<PublicMember[]> => {
+  try {
+    const teamMembers = await prisma.memeberTeam.findMany({
+      where: {
+        teamID: teamId,
+      },
+      select: {
+        member: {
+          select: MEMBER_SELECT,
+        },
+      },
+    });
+  
+    return teamMembers.map((teamMember) => teamMember.member);
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
+};
+
+export const registerMemberInTeam = async (memberID:number, teamID:number, type: string): Promise<void> => {
+  try {
+    const existingMemberTeam = await prisma.memeberTeam.findFirst({
+      where: {
+        teamID: teamID,
+        memberID: memberID,
+      },
+    });
+  
+    if(existingMemberTeam){
+      throw ServiceError.conflict('Dit lid is al toegevoegd aan dit team');
+    }
+  
+    await prisma.memeberTeam.create({
+      data: {
+        memberID,
+        teamID,
+        type,
+      },
+    });
+  } catch (error) {
+    handleDBError(error);
   }
 };

@@ -10,9 +10,11 @@ import type { CreateTeamRequest,
   UpdateTeamResponse,
 } from '../types/team';
 import type { IdParams } from '../types/common';
-import Joi from 'joi';
+import Joi, { valid } from 'joi';
 import validate from '../core/validation';
-import { requireAuthentication } from '../core/auth';
+// import { requireAuthentication } from '../core/auth';
+import * as memberService from '../service/member';
+import type { PublicMember,GetMembersByTeamIdResponse } from '../types/member';
 
 const getAllTeams = async (ctx: KoaContext<GetAllTeamsResponse>) => {
   const Team = await TeamService.getAll();
@@ -73,18 +75,42 @@ deleteTeams.validationSheme = {
   },
 };
 
+const getMembersByTeamId = async (ctx: KoaContext<GetMembersByTeamIdResponse, IdParams>) => {
+  const members = await memberService.getMembersByTeamId(Number(ctx.params.id));
+
+  ctx.body = {
+    items: members,
+  };
+};
+
+getMembersByTeamId.validationSheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
+const registerMemberInTeam = async (ctx: KoaContext<>) => {
+  await memberService.registerMemberInTeam(ctx.params.id, ctx.state.session.memberId, ctx.body.type);
+  ctx.status = 200;
+  ctx.body = {
+    message: 'Lid succesvol toegevoegd aan het team.',
+  };
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/teams',
   });
 
-  router.use(requireAuthentication);
+  // router.use(requireAuthentication);
 
   router.get('/',validate(getAllTeams.validationSheme) ,getAllTeams);
   router.post('/', validate(createTeams.validationSheme),createTeams);
   router.get('/:id', validate(getTeamsById.validationSheme),getTeamsById);
   router.put('/:id', validate(updateTeamsById.validationSheme),updateTeamsById);
   router.delete('/:id', validate(deleteTeams.validationSheme),deleteTeams);
+  router.get('/:id/members',validate(getMembersByTeamId.validationSheme),getMembersByTeamId);
+  router.put('/:id/members', registerMemberInTeam);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

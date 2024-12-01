@@ -37,3 +37,5 @@ export interface UpdateMemberResponse extends GetMemberByIdResponse {}
 export interface GetMemberRequest {
   id: number | 'me'
 }
+
+export interface GetMembersByTeamIdResponse extends ListResponse<PublicMember>{}
