@@ -17,26 +17,20 @@ const TOURNAMENT_SELECT = {
     },
   },
 };
-export const getAll = async (memberId: number, roles:string[]): Promise<Tournament[]> => {
+export const getAll = async (memberId: number): Promise<Tournament[]> => {
   return prisma.tournament.findMany({
-    where: roles.includes(Role.ADMIN)?{}:{member_id: memberId},
+    where: {makerID: memberId},
     select: TOURNAMENT_SELECT,
   });
 };
 
-export const getById = async (id: number): Promise<Tournament> => {
+export const getById = async (id: number,memberId: number): Promise<Tournament> => {
   const tournaments = await prisma.tournament.findUnique({
     where: {
       id,
+      makerID: memberId,
     },
-    include: {
-      maker: {
-        select: {
-          id: true,
-          name: true,
-        },
-      },
-    },
+    select: TOURNAMENT_SELECT,
   });
 
   if (!tournaments) {
@@ -78,10 +72,11 @@ export const updateById = async (
   });
 };
 
-export const deleteById = async (id: number): Promise<void> => {
+export const deleteById = async (id: number, memberId:number): Promise<void> => {
   await prisma.tournament.delete({
     where: {
       id,
+      makerID: memberId,
     },
   });
 };

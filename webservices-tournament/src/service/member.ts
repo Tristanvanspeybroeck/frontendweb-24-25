@@ -50,7 +50,7 @@ const makeExposedMember = ({ id, name, email,birthdate }: Member): PublicMember 
   id,
   name,
   email,
-  birthdate,
+  birthdate,  
 });
 
 export const login = async (
