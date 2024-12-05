@@ -9,7 +9,7 @@ export default {
   },
 
   auth: {
-    maxDelay:5000,
+    maxDelay:0,
     jwt: {
       audience: 'budget.hogent.be',
       issuer: 'budget.hogent.be',
