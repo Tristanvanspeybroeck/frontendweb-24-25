@@ -89,13 +89,13 @@ getMembersByTeamId.validationSheme = {
   },
 };
 
-const registerMemberInTeam = async (ctx: KoaContext<>) => {
-  await memberService.registerMemberInTeam(ctx.params.id, ctx.state.session.memberId, ctx.body.type);
-  ctx.status = 200;
-  ctx.body = {
-    message: 'Lid succesvol toegevoegd aan het team.',
-  };
-};
+// const registerMemberInTeam = async (ctx: KoaContext<RegisterMemberInTeamResponse, IdParams>) => {
+//   await memberService.registerMemberInTeam(ctx.params.id, ctx.state.session.memberId, ctx.body.type);
+//   ctx.status = 200;
+//   ctx.body = {
+//     message: 'Lid succesvol toegevoegd aan het team.',
+//   };
+// };
 
 export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
@@ -110,7 +110,8 @@ export default (parent: KoaRouter) => {
   router.put('/:id', validate(updateTeamsById.validationSheme),updateTeamsById);
   router.delete('/:id', validate(deleteTeams.validationSheme),deleteTeams);
   router.get('/:id/members',validate(getMembersByTeamId.validationSheme),getMembersByTeamId);
-  router.put('/:id/members', registerMemberInTeam);
+  //
+  // router.put('/:id/members', registerMemberInTeam);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
