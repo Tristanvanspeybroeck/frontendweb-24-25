@@ -39,3 +39,4 @@ export interface GetMemberRequest {
 }
 
 export interface GetMembersByTeamIdResponse extends ListResponse<PublicMember>{}
+export interface GetSpecificMemberByTeamIdResponse extends PublicMember {}

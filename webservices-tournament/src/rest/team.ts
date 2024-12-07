@@ -10,11 +10,11 @@ import type { CreateTeamRequest,
   UpdateTeamResponse,
 } from '../types/team';
 import type { IdParams } from '../types/common';
-import Joi, { valid } from 'joi';
 import validate from '../core/validation';
 // import { requireAuthentication } from '../core/auth';
 import * as memberService from '../service/member';
-import type { PublicMember,GetMembersByTeamIdResponse } from '../types/member';
+import type { GetMembersByTeamIdResponse, GetSpecificMemberByTeamIdResponse } from '../types/member';
+import Joi from 'joi';
 
 const getAllTeams = async (ctx: KoaContext<GetAllTeamsResponse>) => {
   const Team = await TeamService.getAll();
@@ -89,6 +89,23 @@ getMembersByTeamId.validationSheme = {
   },
 };
 
+const getSpecificMemberInTeam = async (ctx: KoaContext<GetSpecificMemberByTeamIdResponse, 
+  { teamId: number; memberId: number }>) => {
+  const { teamId, memberId } = ctx.params;
+
+  ctx.body = await memberService.getSpecificMemberByTeamId(
+    Number(teamId), 
+    Number(memberId),
+  );
+};
+
+getSpecificMemberInTeam.validationSheme = {
+  params: {
+    teamId: Joi.number().integer().positive(),
+    memberId: Joi.number().integer().positive(),
+  },
+};
+
 // const registerMemberInTeam = async (ctx: KoaContext<RegisterMemberInTeamResponse, IdParams>) => {
 //   await memberService.registerMemberInTeam(ctx.params.id, ctx.state.session.memberId, ctx.body.type);
 //   ctx.status = 200;
@@ -109,7 +126,9 @@ export default (parent: KoaRouter) => {
   router.get('/:id', validate(getTeamsById.validationSheme),getTeamsById);
   router.put('/:id', validate(updateTeamsById.validationSheme),updateTeamsById);
   router.delete('/:id', validate(deleteTeams.validationSheme),deleteTeams);
+  // MemberTeam
   router.get('/:id/members',validate(getMembersByTeamId.validationSheme),getMembersByTeamId);
+  router.get('/:teamId/members/:memberId', validate(getSpecificMemberInTeam.validationSheme), getSpecificMemberInTeam);
   //
   // router.put('/:id/members', registerMemberInTeam);
 

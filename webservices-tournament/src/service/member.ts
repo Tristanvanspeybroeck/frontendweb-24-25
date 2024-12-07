@@ -173,6 +173,30 @@ export const getMembersByTeamId = async (teamId: number): Promise<PublicMember[]
   }
 };
 
+export const getSpecificMemberByTeamId = async (teamId: number, memberId: number): Promise<PublicMember> => {
+  try {
+    const teamMember = await prisma.memeberTeam.findFirst({
+      where: {
+        teamID: teamId,
+        memberID: memberId,
+      },
+      select: {
+        member: {
+          select: MEMBER_SELECT,
+        },
+      },
+    });
+
+    if(!teamMember){
+      throw ServiceError.notFound('No member with this ID found in this team');
+    }
+
+    return teamMember.member;
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
+};
+
 export const registerMemberInTeam = async (memberID:number, teamID:number, type: string): Promise<void> => {
   try {
     const existingMemberTeam = await prisma.memeberTeam.findFirst({
@@ -183,7 +207,7 @@ export const registerMemberInTeam = async (memberID:number, teamID:number, type:
     });
   
     if(existingMemberTeam){
-      throw ServiceError.conflict('Dit lid is al toegevoegd aan dit team');
+      throw ServiceError.conflict('This Member already exist in this team');
     }
   
     await prisma.memeberTeam.create({
