@@ -134,6 +134,25 @@ registerMemberInTeam.validationScheme = {
   },
 };
 
+const checkMemberOutOfTeam = async (
+  ctx: KoaContext<RegisterMemberInTeamResponse, IdParams, RegisterMemberInTeamRequest>,
+) => {
+  const teamID = Number(ctx.params.id);
+  const memberId = ctx.state.session.memberId;
+
+  const response = await memberService.checkMemberOutOfTeam(teamID, 
+    memberId);
+
+  ctx.status = 200;
+  ctx.body = response;
+};
+
+checkMemberOutOfTeam.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/teams',
@@ -151,6 +170,8 @@ export default (parent: KoaRouter) => {
   router.get('/:id/members/:memberId', validate(getSpecificMemberInTeam.validationSheme), getSpecificMemberInTeam);
   router.post('/:id/members', requireAuthentication,
     validate(registerMemberInTeam.validationScheme),registerMemberInTeam);
+  router.delete('/:id/members', requireAuthentication, validate(checkMemberOutOfTeam.validationScheme)
+    ,checkMemberOutOfTeam);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

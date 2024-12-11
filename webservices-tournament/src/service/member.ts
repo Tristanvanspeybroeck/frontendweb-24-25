@@ -234,3 +234,27 @@ export const registerMemberInTeam = async (
   }
 };
 
+export async function checkMemberOutOfTeam(teamID: number, memberId: number): Promise<{message: string}> {
+  try {
+    const existingMemberTeam = await prisma.memeberTeam.findFirst({
+      where: {
+        teamID,
+        memberID: memberId,
+      },
+    });
+
+    if (!existingMemberTeam) {
+      throw ServiceError.conflict('No member with this id found in this team.');
+    }
+
+    await prisma.memeberTeam.delete({
+      where: {
+        id: existingMemberTeam.id,
+      },
+    });
+
+    return { message: 'Member successfully deleted out of the team.' };
+  } catch (error: any) {
+    throw handleDBError(error);
+  }
+}
