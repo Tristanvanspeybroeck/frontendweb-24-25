@@ -19,16 +19,19 @@ import { authDelay } from '../core/auth';
 // eerst validatie en fout afhandeling toevoegen
 // vooral Registreren af werken
 
-const checkMemberId = async(ctx:KoaContext<unknown,GetMemberRequest>, next:Next)=>{
-  const {memberId,roles} = ctx.state.session;
-  const {id} = ctx.params;
+const checkMemberId = (ctx: KoaContext<unknown, GetMemberRequest>, next: Next) => {
+  const { memberId, roles } = ctx.state.session;
+  const { id } = ctx.params;
 
-  if (id != 'me' && id != memberId && !roles.includes(Role.ADMIN)){
-    return ctx.throw(403, 'You are not allowd to view this part of the application', {
-      code: 'FORBIDDEN',
-    });
+  // You can only get our own data unless you're an admin
+  if (id !== 'me' && id !== memberId && !roles.includes(Role.ADMIN)) {
+    return ctx.throw(
+      403,
+      'You are not allowed to view this user\'s information',
+      { code: 'FORBIDDEN' },
+    );
   }
-  return next;
+  return next();
 };
 
 const getAllMembers = async (ctx: KoaContext<GetAllMembersResponse>) => {
@@ -117,10 +120,10 @@ export default (parent: KoaRouter) => {
 
   router.get('/', requireAuthentication, requireAdmin,validate(getAllMembers.validationScheme),getAllMembers);
   router.post('/',authDelay,validate(registerMembers.validationScheme),registerMembers);
-  router.get('/:id', requireAuthentication,checkMemberId,validate(getMembersById.validationScheme),getMembersById);
-  router.put('/:id', requireAuthentication,checkMemberId,
-    validate(updateMembersById.validationScheme),updateMembersById);
-  router.delete('/:id', requireAuthentication ,checkMemberId,validate(deleteMembers.validationScheme),deleteMembers);
+  router.get('/:id', requireAuthentication,validate(getMembersById.validationScheme),checkMemberId,getMembersById);
+  router.put('/:id', requireAuthentication,
+    validate(updateMembersById.validationScheme),checkMemberId,updateMembersById);
+  router.delete('/:id', requireAuthentication,validate(deleteMembers.validationScheme),checkMemberId,deleteMembers);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
