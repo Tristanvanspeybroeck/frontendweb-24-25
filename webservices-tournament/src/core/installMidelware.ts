@@ -4,7 +4,7 @@ import config from 'config';
 import koaCors from '@koa/cors';
 import { getLogger } from './logging';
 import ServiceError from './serviceError';
-import koaHelmet, { contentSecurityPolicy } from 'koa-helmet';
+import koaHelmet from 'koa-helmet';
 import { koaSwagger } from 'koa2-swagger-ui';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerOptions from '../../swagger.config';

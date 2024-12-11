@@ -197,19 +197,29 @@ export const getSpecificMemberByTeamId = async (teamId: number, memberId: number
   }
 };
 
-export const registerMemberInTeam = async (memberID:number, teamID:number, type: string): Promise<void> => {
+const VALID_MEMBER_TYPES = ['Player', 'Coach', 'Manager', 'Support'] as const;
+
+export const registerMemberInTeam = async (
+  teamID: number,
+  memberID: number,
+  type: string,
+): Promise<{ message: string }> => {
   try {
+    if (!VALID_MEMBER_TYPES.includes(type as typeof VALID_MEMBER_TYPES[number])) {
+      throw ServiceError.badRequest('Invalid member type.');
+    }
+
     const existingMemberTeam = await prisma.memeberTeam.findFirst({
       where: {
-        teamID: teamID,
-        memberID: memberID,
+        teamID,
+        memberID,
       },
     });
-  
-    if(existingMemberTeam){
-      throw ServiceError.conflict('This Member already exist in this team');
+
+    if (existingMemberTeam) {
+      throw ServiceError.conflict('This member already exists in this team.');
     }
-  
+
     await prisma.memeberTeam.create({
       data: {
         memberID,
@@ -217,7 +227,10 @@ export const registerMemberInTeam = async (memberID:number, teamID:number, type:
         type,
       },
     });
-  } catch (error) {
-    handleDBError(error);
+
+    return { message: 'Member successfully added to the team.' };
+  } catch (error: any) {
+    throw handleDBError(error);
   }
 };
+

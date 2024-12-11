@@ -1,4 +1,5 @@
 // 👇 2
+const BAD_REQUEST = 'BAD_REQUEST';
 const NOT_FOUND = 'NOT_FOUND';
 const VALIDATION_FAILED = 'VALIDATION_FAILED';
 const UNAUTHORIZED = 'UNAUTHORIZED';
@@ -19,6 +20,10 @@ export default class ServiceError extends Error {
   }
 
   // 👇 4
+  static badRequest(message: string) {
+    return new ServiceError(BAD_REQUEST, message);
+  }
+
   static notFound(message: string) {
     return new ServiceError(NOT_FOUND, message);
   }
@@ -44,6 +49,10 @@ export default class ServiceError extends Error {
   }
 
   // 👇 5
+  get isBadRequest(): boolean {
+    return this.code === BAD_REQUEST;
+  }
+  
   get isNotFound(): boolean {
     return this.code === NOT_FOUND;
   }

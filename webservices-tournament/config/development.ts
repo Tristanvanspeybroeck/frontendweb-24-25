@@ -13,7 +13,7 @@ export default {
     jwt: {
       audience: 'budget.hogent.be',
       issuer: 'budget.hogent.be',
-      expirationInterval: 60 * 60, // s (1 hour)
+      expirationInterval: Infinity, // s (1 hour)
       secret:
         'eenveeltemoeilijksecretdatniemandooitzalradenandersisdesitegehacked',
     },

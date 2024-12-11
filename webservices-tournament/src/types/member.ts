@@ -40,3 +40,13 @@ export interface GetMemberRequest {
 
 export interface GetMembersByTeamIdResponse extends ListResponse<PublicMember>{}
 export interface GetSpecificMemberByTeamIdResponse extends PublicMember {}
+
+// te vragen
+export interface RegisterMemberInTeamRequest {
+  memberId: number;
+  type: string;
+}
+
+export interface RegisterMemberInTeamResponse {
+  message: string;
+}
