@@ -226,7 +226,7 @@ Promise<GetSpecificMemberByTeamIdResponse> => {
   }
 };
 
-const VALID_MEMBER_TYPES = ['Player', 'Coach', 'Manager', 'Support'] as const;
+const VALID_MEMBER_TYPES = ['Player', 'Coach', 'Manager', 'Support','Admin'] as const;
 
 export const registerMemberInTeam = async (
   teamID: number,

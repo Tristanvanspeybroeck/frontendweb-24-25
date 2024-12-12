@@ -33,6 +33,10 @@ const createTeams = async (
   ctx: KoaContext<CreateTeamResponse, void, CreateTeamRequest> ) => {
   const newTeam = await TeamService.create({
     ...ctx.request.body});
+  
+  const memberId = ctx.state.session.memberId;
+
+  await memberService.registerMemberInTeam(newTeam.id,memberId, 'Admin');
   ctx.body = newTeam;
 };
 
@@ -161,10 +165,10 @@ export default (parent: KoaRouter) => {
   // router.use(requireAuthentication);
 
   router.get('/',validate(getAllTeams.validationSheme) ,getAllTeams);
-  router.post('/', validate(createTeams.validationSheme),createTeams);
+  router.post('/', requireAuthentication, validate(createTeams.validationSheme),createTeams);
   router.get('/:id', validate(getTeamsById.validationSheme),getTeamsById);
-  router.put('/:id', validate(updateTeamsById.validationSheme),updateTeamsById);
-  router.delete('/:id', validate(deleteTeams.validationSheme),deleteTeams);
+  router.put('/:id', requireAuthentication, validate(updateTeamsById.validationSheme),updateTeamsById);
+  router.delete('/:id', requireAuthentication, validate(deleteTeams.validationSheme),deleteTeams);
   // MemberTeam
   router.get('/:id/members',validate(getMembersByTeamId.validationSheme),getMembersByTeamId);
   router.get('/:id/members/:memberId', validate(getSpecificMemberInTeam.validationSheme), getSpecificMemberInTeam);
