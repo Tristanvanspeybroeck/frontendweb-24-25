@@ -98,7 +98,7 @@ async function main() {
       {
         id: 1,
         memberID: 1,
-        teamID: 1,
+        teamID: 2,
         regDate: new Date(2024,10,27),
         type: 'Admin',
       },
@@ -106,7 +106,7 @@ async function main() {
       {
         id: 2,
         memberID: 1,
-        teamID: 1,
+        teamID: 3,
         regDate: new Date(2024,10,27),
         type: 'Admin',
       },

@@ -156,41 +156,61 @@ export const updateById = async (
   }
 };
 
-export const deleteById = async (id: number): Promise<void> => {
-  try {
-    // Stap 1: Zoek alle teams waar de member een admin is
-    const memberTeams = await prisma.memeberTeam.findMany({
-      where: { memberID: id, type: 'Admin' },
-      select: { teamID: true },
+const checkIfMemberIsLastAdminInOtherTeams = async (memberID: number) => {
+  const memberTeams = await prisma.memeberTeam.findMany({
+    where: {
+      memberID,
+      type: 'Admin',
+    },
+    select: {
+      teamID: true,
+    },
+  });
+
+  for (const team of memberTeams) {
+    const adminCount = await prisma.memeberTeam.count({
+      where: {
+        teamID: team.teamID,
+        type: 'Admin',
+      },
     });
 
-    // Stap 2: Controleer per team of de member de enige admin is
-    for (const team of memberTeams) {
-      const adminCount = await prisma.memeberTeam.count({
-        where: {
-          teamID: team.teamID,
-          type: 'Admin',
-        },
-      });
-
-      // Als de member de enige admin is, gooi een error
-      if (adminCount === 1) {
-        throw ServiceError.conflict('Cannot delete this member because they are the only admin of the team.');
-      }
+    if (adminCount === 1) {
+      throw ServiceError.conflict('Cannot delete this member because they are the only admin in one of their teams.');
     }
+  }
+};
 
-    // Stap 3: Verwijder de member
+export const deleteById = async (id: number): Promise<void> => {
+  try {
+    const existinMember = await prisma.memeber.findUnique({
+      where: {id},
+    });
+
+    if(!existinMember){
+      throw ServiceError.notFound('No member with this id found');
+    }
+    await checkIfMemberIsLastAdminInOtherTeams(id);
+    
     await prisma.memeber.delete({
       where: { id },
     });
   } catch (error: any) {
-    // Stap 4: Foutafhandeling
     throw handleDBError(error);
   }
 };
 
 export const getMembersByTeamId = async (teamId: number): Promise<GetMembersByTeamIdResponse> => {
   try {
+    const exsistingTeam = await prisma.team.findUnique({
+      where: {
+        id: teamId,
+      },
+    });
+
+    if(!exsistingTeam){
+      throw ServiceError.notFound('No team found with this id');
+    }
     const teamMembers = await prisma.memeberTeam.findMany({
       where: {
         teamID: teamId,
@@ -220,6 +240,16 @@ export const getMembersByTeamId = async (teamId: number): Promise<GetMembersByTe
 export const getSpecificMemberByTeamId = async (teamId: number, memberId: number): 
 Promise<GetSpecificMemberByTeamIdResponse> => {
   try {
+    const exsistingTeam = await prisma.team.findUnique({
+      where: {
+        id: teamId,
+      },
+    });
+
+    if(!exsistingTeam){
+      throw ServiceError.notFound('No team found with this id');
+    }
+
     const teamMember = await prisma.memeberTeam.findFirst({
       where: {
         teamID: teamId,
@@ -247,16 +277,20 @@ Promise<GetSpecificMemberByTeamIdResponse> => {
   }
 };
 
-const VALID_MEMBER_TYPES = ['Player', 'Coach', 'Manager', 'Support'] as const;
-
 export const registerMemberInTeam = async (
   teamID: number,
   memberID: number,
   type: string,
 ): Promise<{ message: string }> => {
   try {
-    if (!VALID_MEMBER_TYPES.includes(type as typeof VALID_MEMBER_TYPES[number])) {
-      throw ServiceError.badRequest('Invalid member type.');
+    const exsistingTeam = await prisma.team.findUnique({
+      where: {
+        id: teamID,
+      },
+    });
+
+    if(!exsistingTeam){
+      throw ServiceError.notFound('No team found with this id');
     }
 
     const existingMemberTeam = await prisma.memeberTeam.findFirst({
@@ -284,8 +318,19 @@ export const registerMemberInTeam = async (
   }
 };
 
-export async function updateMemberInTeam(teamID:number, memberID: number, type:string) {
+export async function updateMemberInTeam(teamID:number, memberID: number,type:string, loggedInMemberID:number) {
   try {
+
+    const exsistingTeam = await prisma.team.findUnique({
+      where: {
+        id: teamID,
+      },
+    });
+
+    if(!exsistingTeam){
+      throw ServiceError.notFound('No team found with this id');
+    }
+
     const existingMemberTeam = await prisma.memeberTeam.findFirst({
       where: {
         teamID,
@@ -295,6 +340,18 @@ export async function updateMemberInTeam(teamID:number, memberID: number, type:s
 
     if (!existingMemberTeam) {
       throw ServiceError.conflict('No member with this id found in this team.');
+    }
+
+    const isAdminInTeam = await prisma.memeberTeam.findFirst({
+      where: {
+        teamID,
+        memberID: loggedInMemberID,
+        type: 'Admin',
+      },
+    });
+
+    if (!isAdminInTeam) {
+      throw ServiceError.forbidden('Only admins can update the member type');
     }
 
     const updatedMember = await prisma.memeberTeam.update({
@@ -316,6 +373,16 @@ export async function updateMemberInTeam(teamID:number, memberID: number, type:s
 
 export async function checkMemberOutOfTeam(teamID: number, memberId: number): Promise<{message: string}> {
   try {
+
+    const existingTeam = await prisma.team.findUnique({
+      where: {
+        id: teamID,
+      },
+    });
+
+    if(!existingTeam){
+      throw ServiceError.notFound('No Team with this id was found.');
+    }
     const existingMemberTeam = await prisma.memeberTeam.findFirst({
       where: {
         teamID,
@@ -325,6 +392,10 @@ export async function checkMemberOutOfTeam(teamID: number, memberId: number): Pr
 
     if (!existingMemberTeam) {
       throw ServiceError.conflict('No member with this id found in this team.');
+    }
+
+    if(existingMemberTeam.type === 'Admin'){
+      await checkIfMemberIsLastAdminInSpecificTeam(teamID);
     }
 
     await prisma.memeberTeam.delete({
@@ -338,3 +409,18 @@ export async function checkMemberOutOfTeam(teamID: number, memberId: number): Pr
     throw handleDBError(error);
   }
 }
+
+const checkIfMemberIsLastAdminInSpecificTeam = async (teamID: number) => {
+  // Controleer of de member de enige admin is in dit specifieke team
+  const adminCount = await prisma.memeberTeam.count({
+    where: {
+      teamID,
+      type: 'Admin',
+    },
+  });
+
+  if (adminCount === 1) {
+    throw ServiceError.conflict('Cannot delete this member because they are the only admin in the team.');
+  }
+};
+

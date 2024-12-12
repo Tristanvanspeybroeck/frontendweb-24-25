@@ -145,7 +145,8 @@ const updateMemberInTeam = async (
 ) => {
   const { id: teamId, memberId } = ctx.params;
 
-  ctx.body = await memberService.updateMemberInTeam(Number(teamId),Number(memberId), ctx.request.body.type);
+  ctx.body = await memberService.updateMemberInTeam(Number(teamId),Number(memberId), ctx.request.body.type,
+    ctx.state.session.memberId);
 };
 
 updateMemberInTeam.validationScheme = {
@@ -186,8 +187,8 @@ export default (parent: KoaRouter) => {
   // router.use(requireAuthentication);
 
   router.get('/',validate(getAllTeams.validationSheme) ,getAllTeams);
-  router.post('/', requireAuthentication, validate(createTeams.validationSheme),createTeams);
   router.get('/:id', validate(getTeamsById.validationSheme),getTeamsById);
+  router.post('/', requireAuthentication, validate(createTeams.validationSheme),createTeams);
   router.put('/:id', requireAuthentication, validate(updateTeamsById.validationSheme),updateTeamsById);
   router.delete('/:id', requireAuthentication, validate(deleteTeams.validationSheme),deleteTeams);
   // MemberTeam
@@ -196,7 +197,8 @@ export default (parent: KoaRouter) => {
   router.post('/:id/members', requireAuthentication,
     validate(registerMemberInTeam.validationScheme),registerMemberInTeam);
   //
-  router.put('/:id/members/:memberId', validate(updateMemberInTeam.validationScheme),updateMemberInTeam);
+  router.put('/:id/members/:memberId', requireAuthentication
+    ,validate(updateMemberInTeam.validationScheme),updateMemberInTeam);
   router.delete('/:id/members', requireAuthentication, validate(checkMemberOutOfTeam.validationScheme)
     ,checkMemberOutOfTeam);
 
