@@ -59,7 +59,7 @@ getTeamsById.validationSheme = {
 const updateTeamsById = async (
   ctx: KoaContext<UpdateTeamResponse,IdParams,UpdateTeamRequest> ) => {
   ctx.body = await TeamService.updateById(
-    Number(ctx.params.id),{...ctx.request.body,
+    Number(ctx.params.id),ctx.state.session.memberId,{...ctx.request.body,
     });
 };
 
