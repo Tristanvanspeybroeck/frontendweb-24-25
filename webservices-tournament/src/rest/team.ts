@@ -16,7 +16,9 @@ import * as memberService from '../service/member';
 import type { GetMembersByTeamIdResponse, 
   GetSpecificMemberByTeamIdResponse, 
   RegisterMemberInTeamRequest, 
-  RegisterMemberInTeamResponse } from '../types/member';
+  RegisterMemberInTeamResponse, 
+  UpdateMemberInTeamRequest,
+  UpdateMemberInTeamResponse} from '../types/member';
 import Joi from 'joi';
 import { requireAuthentication } from '../core/auth';
 
@@ -138,6 +140,25 @@ registerMemberInTeam.validationScheme = {
   },
 };
 
+const updateMemberInTeam = async (
+  ctx: KoaContext<UpdateMemberInTeamRequest, IdParams, UpdateMemberInTeamResponse>,
+) => {
+  const { id: teamId, memberId } = ctx.params;
+
+  ctx.body = await memberService.updateMemberInTeam(Number(teamId),Number(memberId), ctx.request.body.type);
+};
+
+updateMemberInTeam.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+    memberId: Joi.number().integer().positive(),
+  },
+
+  body: {
+    type: Joi.string().valid('Player', 'Coach', 'Manager', 'Support', 'Admin'),
+  },
+};
+
 const checkMemberOutOfTeam = async (
   ctx: KoaContext<RegisterMemberInTeamResponse, IdParams, RegisterMemberInTeamRequest>,
 ) => {
@@ -174,6 +195,8 @@ export default (parent: KoaRouter) => {
   router.get('/:id/members/:memberId', validate(getSpecificMemberInTeam.validationSheme), getSpecificMemberInTeam);
   router.post('/:id/members', requireAuthentication,
     validate(registerMemberInTeam.validationScheme),registerMemberInTeam);
+  //
+  router.put('/:id/members/:memberId', validate(updateMemberInTeam.validationScheme),updateMemberInTeam);
   router.delete('/:id/members', requireAuthentication, validate(checkMemberOutOfTeam.validationScheme)
     ,checkMemberOutOfTeam);
 

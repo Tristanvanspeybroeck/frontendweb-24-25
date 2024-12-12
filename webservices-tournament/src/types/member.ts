@@ -46,9 +46,13 @@ export interface GetSpecificMemberByTeamIdResponse extends PublicMember {
 
 // te vragen
 export interface RegisterMemberInTeamRequest {
-  memberId: number;
   type: string;
 }
+
+export interface UpdateMemberInTeamRequest extends Entity{
+  type: string
+}
+export interface UpdateMemberInTeamResponse extends GetSpecificMemberByTeamIdResponse{}
 
 export interface RegisterMemberInTeamResponse {
   message: string;

@@ -157,13 +157,34 @@ export const updateById = async (
 };
 
 export const deleteById = async (id: number): Promise<void> => {
-  try{
-    await prisma.memeber.delete({
-      where: {
-        id,
-      },
+  try {
+    // Stap 1: Zoek alle teams waar de member een admin is
+    const memberTeams = await prisma.memeberTeam.findMany({
+      where: { memberID: id, type: 'Admin' },
+      select: { teamID: true },
     });
-  }catch(error:any){
+
+    // Stap 2: Controleer per team of de member de enige admin is
+    for (const team of memberTeams) {
+      const adminCount = await prisma.memeberTeam.count({
+        where: {
+          teamID: team.teamID,
+          type: 'Admin',
+        },
+      });
+
+      // Als de member de enige admin is, gooi een error
+      if (adminCount === 1) {
+        throw ServiceError.conflict('Cannot delete this member because they are the only admin of the team.');
+      }
+    }
+
+    // Stap 3: Verwijder de member
+    await prisma.memeber.delete({
+      where: { id },
+    });
+  } catch (error: any) {
+    // Stap 4: Foutafhandeling
     throw handleDBError(error);
   }
 };
@@ -226,7 +247,7 @@ Promise<GetSpecificMemberByTeamIdResponse> => {
   }
 };
 
-const VALID_MEMBER_TYPES = ['Player', 'Coach', 'Manager', 'Support','Admin'] as const;
+const VALID_MEMBER_TYPES = ['Player', 'Coach', 'Manager', 'Support'] as const;
 
 export const registerMemberInTeam = async (
   teamID: number,
@@ -262,6 +283,36 @@ export const registerMemberInTeam = async (
     throw handleDBError(error);
   }
 };
+
+export async function updateMemberInTeam(teamID:number, memberID: number, type:string) {
+  try {
+    const existingMemberTeam = await prisma.memeberTeam.findFirst({
+      where: {
+        teamID,
+        memberID,
+      },
+    });
+
+    if (!existingMemberTeam) {
+      throw ServiceError.conflict('No member with this id found in this team.');
+    }
+
+    const updatedMember = await prisma.memeberTeam.update({
+      where: {
+        id: existingMemberTeam.id,
+      },
+
+      data: {
+        type,
+      },
+    });
+
+    return updatedMember;
+
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
+}
 
 export async function checkMemberOutOfTeam(teamID: number, memberId: number): Promise<{message: string}> {
   try {
