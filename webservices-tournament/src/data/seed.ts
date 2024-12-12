@@ -100,23 +100,39 @@ async function main() {
         memberID: 1,
         teamID: 1,
         regDate: new Date(2024,10,27),
-        type: 'Maker',
+        type: 'Admin',
+      },
+
+      {
+        id: 2,
+        memberID: 1,
+        teamID: 1,
+        regDate: new Date(2024,10,27),
+        type: 'Admin',
+      },
+
+      {
+        id: 3,
+        memberID: 1,
+        teamID: 1,
+        regDate: new Date(2024,10,27),
+        type: 'Admin',
       },
       // member Japer in team Faze
       {
-        id: 2,
+        id: 4,
         memberID: 2,
         teamID: 2,
         regDate: new Date(2024,10,27),
-        type: 'member',
+        type: 'Player',
       },
       // member giel in team Harde kern
       {
-        id: 3,
+        id: 5,
         memberID: 3,
         teamID: 3,
         regDate: new Date(2024,10,27),
-        type: 'Leader',
+        type: 'Coach',
       },
     ],
   });
