@@ -85,14 +85,31 @@ export const updateById = async (
   }
 };
 
-export const deleteById = async (id: number): Promise<void> => {
+export const deleteById = async (teamId: number, memberId: number): Promise<void> => {
   try {
-    await prisma.team.delete({
+    const memberTeam = await prisma.memeberTeam.findFirst({
       where: {
-        id,
+        teamID: teamId,
+        memberID: memberId,
       },
     });
+
+    if (!memberTeam) {
+      throw ServiceError.notFound('The member is not part of this team.');
+    }
+
+    if (memberTeam.type !== 'Admin') {
+      throw ServiceError.forbidden('Only admins can delete this team.');
+    }
+
+    await prisma.team.delete({
+      where: {
+        id: teamId,
+      },
+    });
+
   } catch (error) {
     throw handleDBError(error);
   }
 };
+

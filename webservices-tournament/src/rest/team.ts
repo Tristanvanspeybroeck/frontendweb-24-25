@@ -73,7 +73,7 @@ updateTeamsById.validationSheme = {
 };
 
 const deleteTeams = async (ctx: KoaContext<void, IdParams>) => {
-  await TeamService.deleteById(Number(ctx.params.id));
+  await TeamService.deleteById(Number(ctx.params.id), ctx.state.session.memberId);
   ctx.status = 204;
 };
 
