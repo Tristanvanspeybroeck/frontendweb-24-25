@@ -1,50 +1,98 @@
+import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { Team, TeamCreateInput, TeamUpdateInput } from '../types/team';
+import handleDBError from './_handleDBError';
 
 const TEAM_SELECT = {
   id: true,
   name: true,
 };
+
 export const getAll = async (): Promise<Team[]> => {
-  return prisma.team.findMany({
-    select: TEAM_SELECT,
-  });
+  try {
+    const teams = await prisma.team.findMany({
+      select: TEAM_SELECT,
+    });
+
+    if(teams.length === 0){
+      throw ServiceError.notFound('No teams were found.');
+    }
+
+    return teams;
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };
 
 export const getById = async (id: number): Promise<Team> => {
-  const Team = await prisma.team.findUnique({
-    where: {
-      id,
-    },
-  });
+  try {
+    const team = await prisma.team.findUnique({
+      where: {
+        id,
+      },
+    });
 
-  if (!Team) {
-    throw new Error('No Team with this id exists');
+    if (!team) {
+      throw  ServiceError.notFound('No Team with this id exists');
+    }
+
+    return team;
+  } catch (error) {
+    throw handleDBError(error);
   }
-
-  return Team;
 };
 
-export const create = async (Team: TeamCreateInput): Promise<Team> => {
-  return prisma.team.create({
-    data: Team,
-  });
+export const create = async (team: TeamCreateInput): Promise<Team> => {
+  try {
+    const existingTeamName = await prisma.team.findFirst({
+      where: {
+        name:team.name,
+      },
+    });
+
+    if(existingTeamName){
+      throw ServiceError.conflict('A team with this name already exists.');
+    }
+    return await prisma.team.create({
+      data: team,
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };
 
 export const updateById = async (
-  id: number, changes: TeamUpdateInput): Promise<Team> => {
-  return prisma.team.update({
-    where: {
-      id,
-    },
-    data: changes,
-  });
+  id: number, changes: TeamUpdateInput,
+): Promise<Team> => {
+  try {
+    const existingTeamName = await prisma.team.findFirst({
+      where: {
+        name:changes.name,
+      },
+    });
+
+    if(existingTeamName){
+      throw ServiceError.conflict('A team with this name already exists.');
+    }
+    return await prisma.team.update({
+      where: {
+        id,
+      },
+      data: changes,
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };
 
 export const deleteById = async (id: number): Promise<void> => {
-  await prisma.team.delete({
-    where: {
-      id,
-    },
-  });
+  try {
+    await prisma.team.delete({
+      where: {
+        id,
+      },
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };
