@@ -38,8 +38,11 @@ export interface GetMemberRequest {
   id: number | 'me'
 }
 
-export interface GetMembersByTeamIdResponse extends ListResponse<PublicMember>{}
-export interface GetSpecificMemberByTeamIdResponse extends PublicMember {}
+export interface GetMembersByTeamIdResponse extends ListResponse<GetSpecificMemberByTeamIdResponse>{}
+export interface GetSpecificMemberByTeamIdResponse extends PublicMember {
+  type: string
+  regDate: Date
+}
 
 // te vragen
 export interface RegisterMemberInTeamRequest {

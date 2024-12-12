@@ -5,15 +5,29 @@ import Role from '../core/roles';
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { SessionInfo } from '../types/auth';
-import type { Member, MemberUpdateInput, PublicMember, MemberCreateInput } from '../types/member';
+import type { Member, MemberUpdateInput, PublicMember, MemberCreateInput, 
+  GetSpecificMemberByTeamIdResponse, 
+  GetMembersByTeamIdResponse} from '../types/member';
 import handleDBError from './_handleDBError';
+// const MEMBERTEAM_SELECT = {
+//   id: true,
+//   name: true,
+//   email: true,
+//   birthdate: true,
+//   memberTeam: {
+//     select: {
+//       type: true,
+//       regDate: true,
+//     },
+//   },
+// };
+
 const MEMBER_SELECT = {
   id: true,
   name: true,
   email: true,
   birthdate: true,
 };
-
 export const checkAndParseSession = async(authHeader?:string):Promise<SessionInfo> => {
   if(!authHeader){
     throw ServiceError.unauthorized('you need to be signed in');
@@ -154,7 +168,7 @@ export const deleteById = async (id: number): Promise<void> => {
   }
 };
 
-export const getMembersByTeamId = async (teamId: number): Promise<PublicMember[]> => {
+export const getMembersByTeamId = async (teamId: number): Promise<GetMembersByTeamIdResponse> => {
   try {
     const teamMembers = await prisma.memeberTeam.findMany({
       where: {
@@ -164,16 +178,26 @@ export const getMembersByTeamId = async (teamId: number): Promise<PublicMember[]
         member: {
           select: MEMBER_SELECT,
         },
+        type: true,
+        regDate: true,
       },
     });
-  
-    return teamMembers.map((teamMember) => teamMember.member);
-  } catch (error:any) {
+
+    // Wrap the mapped members in an `items` property
+    return {
+      items: teamMembers.map((teamMember) => ({
+        ...teamMember.member,
+        type: teamMember.type,
+        regDate: teamMember.regDate,
+      })),
+    };
+  } catch (error: any) {
     throw handleDBError(error);
   }
 };
 
-export const getSpecificMemberByTeamId = async (teamId: number, memberId: number): Promise<PublicMember> => {
+export const getSpecificMemberByTeamId = async (teamId: number, memberId: number): 
+Promise<GetSpecificMemberByTeamIdResponse> => {
   try {
     const teamMember = await prisma.memeberTeam.findFirst({
       where: {
@@ -184,6 +208,8 @@ export const getSpecificMemberByTeamId = async (teamId: number, memberId: number
         member: {
           select: MEMBER_SELECT,
         },
+        type: true,
+        regDate: true,
       },
     });
 
@@ -191,7 +217,10 @@ export const getSpecificMemberByTeamId = async (teamId: number, memberId: number
       throw ServiceError.notFound('No member with this ID found in this team');
     }
 
-    return teamMember.member;
+    return {... teamMember.member,
+      type: teamMember.type,
+      regDate: teamMember.regDate,
+    };
   } catch (error:any) {
     throw handleDBError(error);
   }

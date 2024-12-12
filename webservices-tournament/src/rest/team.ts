@@ -83,7 +83,7 @@ const getMembersByTeamId = async (ctx: KoaContext<GetMembersByTeamIdResponse, Id
   const members = await memberService.getMembersByTeamId(Number(ctx.params.id));
 
   ctx.body = {
-    items: members,
+    items: members.items,
   };
 };
 
