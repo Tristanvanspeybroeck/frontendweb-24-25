@@ -148,6 +148,23 @@ const checkIfTournamentExists = async (id: number): Promise<void> => {
     throw handleDBError(error);
   }
 };
+
+export const checkIfMemberCanManageTeam = async (memberId: number, teamId: number): Promise<void> => {
+  const isAdmin = await prisma.memeberTeam.findFirst({
+    where: {
+      teamID: teamId,
+      memberID: memberId,
+      OR: [
+        {type: 'Admin'},
+        {type: 'Coach'},
+      ],
+    },
+  });
+  if (!isAdmin) {
+    throw ServiceError.forbidden('You do not have permission to manage this team.');
+  }
+};
+
 export const getAllTeamsInTournament = async (id: number):Promise<GetAllTeamsInTournamentResponse> => {
   try {
     await checkIfTournamentExists(id);
@@ -174,14 +191,14 @@ export const getAllTeamsInTournament = async (id: number):Promise<GetAllTeamsInT
   }
 };
 
-export const getSpecificTeamInTournament = async (id: number, teamId:number): 
+export const getSpecificTeamInTournament = async (tournamentId: number, teamId:number): 
 Promise<GetSpecificTeamInTournamentResponse> => {
   try {
-    await checkIfTournamentExists(id);
+    await checkIfTournamentExists(tournamentId);
 
     const teamTournament = await prisma.teamTournament.findFirst({
       where: {
-        tournamentID: id,
+        tournamentID: tournamentId,
         teamID:teamId,
       },
       select: {
@@ -202,5 +219,55 @@ Promise<GetSpecificTeamInTournamentResponse> => {
   } catch (error:any) {
     throw handleDBError(error);
   }
+};
+
+export const registerTeamToTournament = async (tournamentId: number, teamId: number): Promise<{message: string}> => {
+  try {
+    await checkIfTournamentExists(tournamentId);
+    // Controleer of het team al is geregistreerd
+    const existingEntry = await prisma.teamTournament.findFirst({
+      where: {
+        tournamentID: tournamentId,
+        teamID: teamId,
+      },
+    });
+    if (existingEntry) {
+      throw ServiceError.conflict('Team is already registered in this tournament.');
+    }
+
+    // Registreer het team
+    await prisma.teamTournament.create({
+      data: {
+        tournamentID: tournamentId,
+        teamID: teamId,
+      },
+    });
+
+    return { message: 'Team successfully added to the tournament.' };
+  } catch (error) {
+    throw handleDBError(error);
+  }
+};
+
+export const checkTeamOutOfTournament = async (tournamentId: number, teamID: number): Promise<void> => {
+  await checkIfTournamentExists(tournamentId);
+  const existingEntry = await prisma.teamTournament.findFirst({
+    where: {
+      tournamentID: tournamentId,
+      teamID,
+    },
+    select: {
+      id: true,
+    },
+  });
+  if (!existingEntry) {
+    throw ServiceError.conflict('Team is not registered in this tournament.');
+  }
+
+  await prisma.teamTournament.delete({
+    where: {
+      id: existingEntry.id,
+    },
+  });
 };
 

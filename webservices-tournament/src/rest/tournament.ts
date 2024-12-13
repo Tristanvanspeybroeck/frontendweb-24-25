@@ -118,6 +118,39 @@ getSpecificTeamByTournamentId.validationScheme = {
   },
 };
 
+const registerTeamToTournament = async (ctx: KoaContext<{message: string},IdParams>) =>  {
+  const {id: tournamentId, teamId: teamId} = ctx.params;
+  await TeamService.checkIfMemberCanManageTeam(ctx.state.session.memberId, Number(teamId));
+
+  const response = await TeamService.registerTeamToTournament(tournamentId,Number(teamId));
+
+  ctx.status = 200;
+  ctx.body = response;
+};
+
+registerTeamToTournament.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+    teamId: Joi.number().integer().positive().required(),
+  },
+};
+
+const checkTeamOutOfTournament = async (ctx: KoaContext<{message: string}, IdParams>) => {
+  const { id: tournamentId, teamId } = ctx.params;
+
+  await TeamService.checkIfMemberCanManageTeam(ctx.state.session.memberId, Number(teamId));
+  await TeamService.checkTeamOutOfTournament(Number(tournamentId), Number(teamId));
+
+  ctx.status = 200;
+};
+
+checkTeamOutOfTournament.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+    teamId: Joi.number().integer().positive(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/tournaments',
@@ -134,6 +167,8 @@ export default (parent: KoaRouter) => {
   router.get('/:id/teams', validate(getAllTeamsInTournament.validationScheme),getAllTeamsInTournament);
   router.get('/:id/teams/:teamId', validate(getSpecificTeamByTournamentId.validationScheme)
     ,getSpecificTeamByTournamentId);
+  router.post('/:id/teams/:teamId', validate(registerTeamToTournament.validationScheme),registerTeamToTournament);
+  router.delete('/:id/teams/:teamId', validate(checkTeamOutOfTournament.validationScheme),checkTeamOutOfTournament);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
