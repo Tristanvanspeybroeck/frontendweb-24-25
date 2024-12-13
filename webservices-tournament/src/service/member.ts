@@ -97,6 +97,15 @@ export const register = async ({
   birthdate,
   password}:MemberCreateInput):Promise<string> => {
   try {
+    const existingMember = await prisma.memeber.findFirst({
+      where: {
+        name,
+      },
+    });
+
+    if(existingMember){
+      throw ServiceError.conflict('This name is already in use');
+    }
     const passwordHash = await hashPassword(password);
   
     const member = await prisma.memeber.create({
