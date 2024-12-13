@@ -45,10 +45,11 @@ createTournaments.validationScheme = {
 };
 
 const getTournamentsById = async (ctx: KoaContext<GetTournamentByIdResponse, IdParams>) => {
+  console.log(`Getting tournament with ID: ${ctx.params.id}`);
   const memberId = ctx.state.session.memberId;
 
   const response = await tournamentService.getById(Number(ctx.params.id),memberId);
-  return response;
+  ctx.body = response;
 };
 
 getTournamentsById.validationScheme = {
