@@ -142,16 +142,24 @@ export const getById = async (id: number): Promise<PublicMember> => {
 
 export const updateById = async (
   id: number, changes: MemberUpdateInput): Promise<PublicMember> => {
-  try{
-    const member = prisma.memeber.update({
-      where: {
-        id,
-      },
-      data: changes,
+  try {
+    const updates: any = { ...changes }; // Maak een kopie van de wijzigingen
+  
+    // Controleer of er een wachtwoord wordt meegegeven
+    if (changes.password) {
+      // Hash het wachtwoord en sla het op onder de juiste database-kolom
+      updates.password_hash = await hashPassword(changes.password);
+      delete updates.password; // Verwijder de ruwe password-string
+    }
+  
+    const member = await prisma.memeber.update({
+      where: { id },
+      data: updates, // Gebruik het updates-object
       select: MEMBER_SELECT,
     });
+  
     return member;
-  }catch(error:any){
+  } catch (error: any) {
     throw handleDBError(error);
   }
 };

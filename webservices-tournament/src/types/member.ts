@@ -25,7 +25,7 @@ export interface MemberCreateInput {
   birthdate: Date;
   password:string;
 }
-export interface MemberUpdateInput extends Pick<MemberCreateInput, 'name'|'email'> {}
+export interface MemberUpdateInput extends Partial<Pick<MemberCreateInput, 'name'|'email'|'password'>> {}
 
 export interface RegisterMemberRequest extends MemberCreateInput {}
 export interface UpdateMemberRequest extends Pick<RegisterMemberRequest, 'name'|'email'> {}

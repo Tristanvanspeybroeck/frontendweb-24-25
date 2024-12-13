@@ -16,8 +16,6 @@ import { requireAuthentication, makeRequireRole } from '../core/auth';
 import Role from '../core/roles';
 import type { Next } from 'koa';
 import { authDelay } from '../core/auth';
-// eerst validatie en fout afhandeling toevoegen
-// vooral Registreren af werken
 
 const checkMemberId = (ctx: KoaContext<unknown, GetMemberRequest>, next: Next) => {
   const { memberId, roles } = ctx.state.session;
@@ -93,9 +91,9 @@ updateMembersById.validationScheme = {
   body:{
     name: Joi.string()
       .alphanum()
-      .min(3),
+      .min(3).optional(),
     email: Joi.string()
-      .email({ minDomainSegments: 2, tlds: { allow: ['be','com', 'net'] } }),
+      .email({ minDomainSegments: 2, tlds: { allow: ['be','com', 'net'] } }).optional(),
     password: Joi.string()
       .pattern(new RegExp('^[a-zA-Z0-9]{3,30}$')).optional(),
   },
