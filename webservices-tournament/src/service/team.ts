@@ -170,7 +170,7 @@ export const getAllTeamsInTournament = async (id: number):Promise<GetAllTeamsInT
     await checkIfTournamentExists(id);
     const teams = await prisma.teamTournament.findMany({
       where: {
-        id,
+        tournamentID: id,
       },
       select: {
         team: {
