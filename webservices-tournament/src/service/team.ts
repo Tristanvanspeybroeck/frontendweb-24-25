@@ -64,6 +64,16 @@ export const create = async (team: TeamCreateInput): Promise<Team> => {
 export const updateById = async (
   teamId: number, memberId: number, changes: TeamUpdateInput): Promise<Team> => {
   try {
+    const existingTeamName = await prisma.team.findFirst({
+      where: {
+        name:changes.name,
+      },
+    });
+
+    if(existingTeamName){
+      throw ServiceError.conflict('A team with this name already exists.');
+    }
+    
     const memberTeam = await prisma.memeberTeam.findFirst({
       where: {
         teamID: teamId,
