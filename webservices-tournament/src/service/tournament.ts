@@ -1,6 +1,7 @@
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { Tournament,TournamentCreateInput,TournamentUpdateInput } from '../types/tournament';
+import handleDBError from './_handleDBError';
 // import Role from '../core/roles';
 
 const TOURNAMENT_SELECT = {
@@ -18,65 +19,108 @@ const TOURNAMENT_SELECT = {
   },
 };
 export const getAll = async (memberId: number): Promise<Tournament[]> => {
-  return prisma.tournament.findMany({
-    where: {makerID: memberId},
-    select: TOURNAMENT_SELECT,
-  });
+  try {
+    return prisma.tournament.findMany({
+      where: {makerID: memberId},
+      select: TOURNAMENT_SELECT,
+    });
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
 };
 
 export const getById = async (id: number,memberId: number): Promise<Tournament> => {
-  const tournaments = await prisma.tournament.findUnique({
-    where: {
-      id,
-      makerID: memberId,
-    },
-    select: TOURNAMENT_SELECT,
-  });
-
-  if (!tournaments) {
-    throw ServiceError.notFound('No tournament with this id exists');
+  try {
+    const tournaments = await prisma.tournament.findUnique({
+      where: {
+        id,
+        makerID: memberId,
+      },
+      select: TOURNAMENT_SELECT,
+    });
+  
+    if (!tournaments) {
+      throw ServiceError.notFound('No tournament found');
+    }
+  
+    return tournaments;
+  } catch (error:any) {
+    throw handleDBError(error);
   }
-
-  return tournaments;
 };
 
 export const create = async (Tournament: TournamentCreateInput): Promise<Tournament> => {
-  return await prisma.tournament.create({
-    data: Tournament,
-    include: {
-      maker: {
-        select: {
-          id: true,
-          name: true,
+  try {
+    return await prisma.tournament.create({
+      data: Tournament,
+      include: {
+        maker: {
+          select: {
+            id: true,
+            name: true,
+          },
         },
       },
-    },
-  });
+    });
+  } catch (error: any) {
+    throw handleDBError(error);
+  }
 };
 
 export const updateById = async (
-  id: number, changes: TournamentUpdateInput): Promise<Tournament> => {
-  return prisma.tournament.update({
-    where: {
-      id,
-    },
-    data: changes,
-    include: {
-      maker: {
-        select: {
-          id: true,
-          name: true,
+  id: number, makerID: number ,changes: TournamentUpdateInput): Promise<Tournament> => {
+  try {
+
+    const tournaments = await prisma.tournament.findFirst({
+      where: {
+        id,
+        makerID,
+      },
+    });
+  
+    if (!tournaments) {
+      throw ServiceError.notFound('No tournament found');
+    }
+
+    return prisma.tournament.update({
+      where: {
+        id,
+        makerID,
+      },
+      data: changes,
+      include: {
+        maker: {
+          select: {
+            id: true,
+            name: true,
+          },
         },
       },
-    },
-  });
+    });
+  } catch (error: any) {
+    throw handleDBError(error);
+  }
 };
 
 export const deleteById = async (id: number, memberId:number): Promise<void> => {
-  await prisma.tournament.delete({
-    where: {
-      id,
-      makerID: memberId,
-    },
-  });
+  try {
+    const existingTournament = await prisma.tournament.findUnique({
+      where: {
+        id,
+        makerID: memberId,
+      },
+    });
+
+    if(!existingTournament){
+      throw ServiceError.notFound('No tournament was found');
+    }
+    await prisma.tournament.delete({
+      where: {
+        id,
+        makerID: memberId,
+      },
+    });
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
 };
