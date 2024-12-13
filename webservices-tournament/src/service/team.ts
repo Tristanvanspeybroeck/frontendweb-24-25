@@ -1,6 +1,10 @@
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
-import type { Team, TeamCreateInput, TeamUpdateInput } from '../types/team';
+import type { GetAllTeamsInTournamentResponse
+  , GetSpecificTeamInTournamentResponse
+  , Team
+  , TeamCreateInput
+  , TeamUpdateInput } from '../types/team';
 import handleDBError from './_handleDBError';
 
 const TEAM_SELECT = {
@@ -73,7 +77,7 @@ export const updateById = async (
     if(existingTeamName){
       throw ServiceError.conflict('A team with this name already exists.');
     }
-    
+
     const memberTeam = await prisma.memeberTeam.findFirst({
       where: {
         teamID: teamId,
@@ -124,6 +128,78 @@ export const deleteById = async (teamId: number, memberId: number): Promise<void
     });
 
   } catch (error) {
+    throw handleDBError(error);
+  }
+};
+
+//TeamTournament
+const checkIfTournamentExists = async (id: number): Promise<void> => {
+  try {
+    const existingTournament = await prisma.tournament.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    if(!existingTournament){
+      throw ServiceError.notFound('No tournament found with this id');
+    }
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
+};
+export const getAllTeamsInTournament = async (id: number):Promise<GetAllTeamsInTournamentResponse> => {
+  try {
+    await checkIfTournamentExists(id);
+    const teams = await prisma.teamTournament.findMany({
+      where: {
+        id,
+      },
+      select: {
+        team: {
+          select: TEAM_SELECT,
+        },
+        registrationDate:true,
+      },
+    });
+    return {
+      items: teams.map((teamTournament) => ({
+        ...teamTournament.team,
+        registrationDate: teamTournament.registrationDate,
+      })),
+    };
+
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
+};
+
+export const getSpecificTeamInTournament = async (id: number, teamId:number): 
+Promise<GetSpecificTeamInTournamentResponse> => {
+  try {
+    await checkIfTournamentExists(id);
+
+    const teamTournament = await prisma.teamTournament.findFirst({
+      where: {
+        tournamentID: id,
+        teamID:teamId,
+      },
+      select: {
+        team: {
+          select: TEAM_SELECT,
+        },
+        registrationDate: true,
+      },
+    });
+
+    if (!teamTournament) {
+      throw ServiceError.notFound('Team not found in this tournament');
+    }
+
+    return {... teamTournament.team,
+      registrationDate: teamTournament?.registrationDate,
+    };
+  } catch (error:any) {
     throw handleDBError(error);
   }
 };

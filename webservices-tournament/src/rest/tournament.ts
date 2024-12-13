@@ -13,6 +13,8 @@ import type { IdParams } from '../types/common';
 import Joi from 'joi';
 import validate from '../core/validation';
 import { requireAuthentication } from '../core/auth';
+import type { GetAllTeamsInTournamentResponse, GetSpecificTeamInTournamentResponse } from '../types/team';
+import * as TeamService from '../service/team';
 
 const getAllTournamentsFromLogedInMember = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
   const tournaments = await tournamentService.getAll(ctx.state.session.memberId);
@@ -90,6 +92,32 @@ deleteTournaments.validationScheme = {
   },
 };
 
+const getAllTeamsInTournament = async (ctx: KoaContext<GetAllTeamsInTournamentResponse,IdParams>) => {
+  const teams = await TeamService.getAllTeamsInTournament(Number(ctx.params.id));
+
+  ctx.body = {
+    items: teams.items,
+  };
+};
+
+getAllTeamsInTournament.validationScheme = {
+  params: {
+    id:Joi.number().integer().positive(),
+  },
+};
+
+const getSpecificTeamByTournamentId = async (ctx: KoaContext<GetSpecificTeamInTournamentResponse,IdParams>) => {
+  
+  ctx.body = await TeamService.getSpecificTeamInTournament(Number(ctx.params.id), Number(ctx.params.teamId));
+};
+
+getSpecificTeamByTournamentId.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+    teamId: Joi.number().integer().positive().required(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/tournaments',
@@ -102,6 +130,10 @@ export default (parent: KoaRouter) => {
   router.get('/:id',validate(getTournamentsById.validationScheme),getTournamentsById);
   router.put('/:id',validate(updateTournamentsById.validationScheme), updateTournamentsById);
   router.delete('/:id',validate(deleteTournaments.validationScheme),deleteTournaments);
+  // TeamMember
+  router.get('/:id/teams', validate(getAllTeamsInTournament.validationScheme),getAllTeamsInTournament);
+  router.get('/:id/teams/:teamId', validate(getSpecificTeamByTournamentId.validationScheme)
+    ,getSpecificTeamByTournamentId);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };
