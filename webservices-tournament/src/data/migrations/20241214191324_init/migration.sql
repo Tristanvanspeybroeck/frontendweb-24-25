@@ -27,7 +27,7 @@ CREATE TABLE `tournaments` (
     `description` VARCHAR(191) NULL DEFAULT 'None',
     `game` VARCHAR(255) NOT NULL,
     `date` DATETIME(0) NOT NULL,
-    `priceMoney` DECIMAL(65, 30) NULL DEFAULT 0,
+    `priceMoney` DOUBLE NULL DEFAULT 0,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

@@ -54,7 +54,7 @@ export default function validate(scheme: RequestValidationSchemeInput|null){
 
     if (errors.size > 0){
       ctx.throw(400, 'Validation failed, check details for more information',{
-        code: 'VALIDATION FAILED',
+        code: 'VALIDATION_FAILED',
         details: Object.fromEntries(errors),
       });
     }

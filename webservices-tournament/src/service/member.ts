@@ -35,7 +35,7 @@ const MEMBER_SELECT = {
 };
 export const checkAndParseSession = async(authHeader?:string):Promise<SessionInfo> => {
   if(!authHeader){
-    throw ServiceError.unauthorized('you need to be signed in');
+    throw ServiceError.unauthorized('You need to be signed in');
   }
   if(!authHeader.startsWith('Bearer')){
     throw ServiceError.unauthorized('Invalid authentication token');

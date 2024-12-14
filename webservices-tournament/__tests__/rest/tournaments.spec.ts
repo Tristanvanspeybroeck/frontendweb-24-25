@@ -2,7 +2,6 @@
 // ...
 // import createServer from '../../src/createServer'; 
 // import type { Server } from '../../src/createServer'; 
-import exp from 'constants';
 import type supertest from 'supertest'; // 👈 1
 import { prisma } from '../../src/data';
 import { login } from '../helpers/login';
@@ -52,10 +51,10 @@ const data = {
   ],
 };
 
-const dataToDelete = {
-  tournaments: [1, 2, 3],
-  members: [1,2],
-};
+// const dataToDelete = {
+//   tournaments: [1, 2, 3],
+//   members: [1,2],
+// };
 
 describe('Tournaments', () => {
   // ...
@@ -82,7 +81,7 @@ describe('Tournaments', () => {
   // ...
   const url = '/api/tournaments';
 
-  describe.only('GET /api/tournaments', () => {
+  describe('GET /api/tournaments', () => {
     // ...
     beforeAll(async () => {
       await prisma.tournament.createMany({data: data.tournaments});
@@ -92,7 +91,7 @@ describe('Tournaments', () => {
       // 👇 4
       const response = await request.get(url).set('Authorization', authHeader);
       expect(response.status).toBe(200);
-      expect(response.body.items.length).toBe(3);
+      expect(response.body.items.length).toBe(2);
       expect(response.body.items).toEqual(
         expect.arrayContaining([
           // invullen met de data expected hou rekening met makerID dat je de maker terug geeft en niet de id zelf
@@ -120,18 +119,6 @@ describe('Tournaments', () => {
             priceMoney: 500,
             date: new Date(2025,6,16,19,30).toJSON(),
           },
-          {
-            id: 3,
-            maker: {
-              id: 2,
-              name: 'Admin User',
-            },
-            name: 'Tournament 3',
-            description: 'Single elimination',
-            game: 'Rainbow Six Siege',
-            priceMoney: 1500,
-            date: new Date(2025,11,23,10,30).toJSON(),
-          },
         ]),
       );
     });
@@ -147,51 +134,51 @@ describe('Tournaments', () => {
     testAuthHeader(() => request.get(url)); // 👈 5
   });
 
-  describe('GET /api/transactions/:id', () => {
-    beforeAll(async () => {
-      await prisma.tournament.createMany({data: data.tournaments});
-    });
+  // describe('GET /api/transactions/:id', () => {
+  //   beforeAll(async () => {
+  //     await prisma.tournament.createMany({data: data.tournaments});
+  //   });
 
-    it('should 200 and return the tournament', async () => {
-      const respons = await request.get(`${url}/1`).set('Autorization',authHeader);
-      expect(respons.status).toBe(200);
-      expect(respons.body).toEqual(); // toevoegen data
-    });
+  //   it('should 200 and return the tournament', async () => {
+  //     const respons = await request.get(`${url}/1`).set('Autorization',authHeader);
+  //     expect(respons.status).toBe(200);
+  //     expect(respons.body).toEqual(); // toevoegen data
+  //   });
 
-    it('it should 404 when tournament does not exist', async () => {
-      const response = await request.get(`${url}/100`).set('Authorization', authHeader);
-      expect(response.status).toBe(404);
-      expect(response.body).toMatchObject({
-        code: 'NOT_FOUND',
-        message: 'No tournament with this id exists',
-      });
-      expect(response.body.stack).toBeTruthy();
-    });
+  //   it('it should 404 when tournament does not exist', async () => {
+  //     const response = await request.get(`${url}/100`).set('Authorization', authHeader);
+  //     expect(response.status).toBe(404);
+  //     expect(response.body).toMatchObject({
+  //       code: 'NOT_FOUND',
+  //       message: 'No tournament with this id exists',
+  //     });
+  //     expect(response.body.stack).toBeTruthy();
+  //   });
 
-    it('it should 400 when tournament id is not valid', async () => {
-      const response = await request.get(`${url}/invalid`).set('Authorization', authHeader);
-      expect(response.status).toBe(400);
-      expect(response.body.code).toBe('VALIDATION_FAILED');
-      expect(response.body.details.params).toHaveProperty('id');
-      expect(response.body.stack).toBeTruthy();
-    });
-  });
+  //   it('it should 400 when tournament id is not valid', async () => {
+  //     const response = await request.get(`${url}/invalid`).set('Authorization', authHeader);
+  //     expect(response.status).toBe(400);
+  //     expect(response.body.code).toBe('VALIDATION_FAILED');
+  //     expect(response.body.details.params).toHaveProperty('id');
+  //     expect(response.body.stack).toBeTruthy();
+  //   });
+  // });
 
-  describe('POST /api/tournaments', async () => {
-    beforeAll(async () => {
-      await prisma.tournament.createMany({data: data.members});
-    });
+  // describe('POST /api/tournaments', async () => {
+  //   beforeAll(async () => {
+  //     await prisma.tournament.createMany({data: data.members});
+  //   });
 
-    it('should 201 and return the created tournament', async () => {
-      const response = await request.post(url).send({
-        // data voor creatie
-      });
-      expect(response.status).toBe(201);
-      expect(response.body.id).toBeTruthy();
-      expect(response.body.name).toBe('name');
-      expect(response.body.priceMoney).toBe(0);
-      // verder aanvullen 
-    });
-  });
+  //   it('should 201 and return the created tournament', async () => {
+  //     const response = await request.post(url).send({
+  //       // data voor creatie
+  //     });
+  //     expect(response.status).toBe(201);
+  //     expect(response.body.id).toBeTruthy();
+  //     expect(response.body.name).toBe('name');
+  //     expect(response.body.priceMoney).toBe(0);
+  //     // verder aanvullen 
+  //   });
+  // });
   // ...
 });

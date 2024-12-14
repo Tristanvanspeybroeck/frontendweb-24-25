@@ -6,17 +6,17 @@ import handleDBError from './_handleDBError';
 
 const TOURNAMENT_SELECT = {
   id: true,
-  name: true,
-  description: true,
-  game: true,
-  date: true,
-  priceMoney: true,
   maker: {
     select: {
       id: true,
       name: true,
     },
   },
+  name: true,
+  description: true,
+  game: true,
+  priceMoney: true,
+  date: true,
 };
 export const getAll = async (memberId: number): Promise<Tournament[]> => {
   try {

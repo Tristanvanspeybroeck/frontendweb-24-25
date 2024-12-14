@@ -47,7 +47,7 @@ model Tournament {
   description String? @default("None")
   game String @db.VarChar(255)
   date DateTime @db.DateTime(0)
-  priceMoney Decimal? @default(0)
+  priceMoney Float? @default(0)
 
   maker  Member @relation(fields: [makerID], references: [id])
   teams TeamTournament[]
