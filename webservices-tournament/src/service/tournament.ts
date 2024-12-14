@@ -51,14 +51,7 @@ export const create = async (Tournament: TournamentCreateInput): Promise<Tournam
   try {
     return await prisma.tournament.create({
       data: Tournament,
-      include: {
-        maker: {
-          select: {
-            id: true,
-            name: true,
-          },
-        },
-      },
+      select: TOURNAMENT_SELECT,
     });
   } catch (error: any) {
     throw handleDBError(error);

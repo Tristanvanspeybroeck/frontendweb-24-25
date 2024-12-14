@@ -51,10 +51,10 @@ const data = {
   ],
 };
 
-// const dataToDelete = {
-//   tournaments: [1, 2, 3],
-//   members: [1,2],
-// };
+const dataToDelete = {
+  tournaments: [1, 2, 3],
+  members: [1,2],
+};
 
 describe('Tournaments', () => {
   // ...
@@ -85,6 +85,12 @@ describe('Tournaments', () => {
     // ...
     beforeAll(async () => {
       await prisma.tournament.createMany({data: data.tournaments});
+    });
+
+    afterAll(async () => {
+      await prisma.tournament.deleteMany({
+        where: { id: { in: dataToDelete.tournaments } },
+      });    
     });
 
     it('it should 200 and return all tournaments', async () => {
@@ -146,9 +152,15 @@ describe('Tournaments', () => {
     testAuthHeader(() => request.get(url)); // 👈 5
   });
 
-  describe.only('GET /api/transactions/:id', () => {
+  describe('GET /api/transactions/:id', () => {
     beforeAll(async () => {
       await prisma.tournament.createMany({data: data.tournaments});
+    });
+
+    afterAll(async () => {
+      await prisma.tournament.deleteMany({
+        where: { id: { in: dataToDelete.tournaments } },
+      });    
     });
 
     it('should 200 and return the requested tournament', async () => {
@@ -185,23 +197,89 @@ describe('Tournaments', () => {
       expect(response.body.details.params).toHaveProperty('id');
       expect(response.body.stack).toBeTruthy();
     });
+
+    testAuthHeader(() => request.get(`${url}/1`));
   });
 
-  // describe('POST /api/tournaments', async () => {
-  //   beforeAll(async () => {
-  //     await prisma.tournament.createMany({data: data.members});
-  //   });
+  describe.only('POST /api/tournaments', () => {
+    const tournamentsToDelete: number[] = [];
 
-  //   it('should 201 and return the created tournament', async () => {
-  //     const response = await request.post(url).send({
-  //       // data voor creatie
-  //     });
-  //     expect(response.status).toBe(201);
-  //     expect(response.body.id).toBeTruthy();
-  //     expect(response.body.name).toBe('name');
-  //     expect(response.body.priceMoney).toBe(0);
-  //     // verder aanvullen 
-  //   });
-  // });
+    beforeAll(async () => {
+      await prisma.tournament.createMany({data: data.tournaments});
+    });
+
+    afterAll(async () => {
+      await prisma.tournament.deleteMany({
+        where: { id: { in: dataToDelete.tournaments } },
+      });    
+    });
+
+    it('should 201 and return the created tournament', async () => {
+      const response = await request.post(url).send({
+        // data voor creatie
+        name: 'Test',
+        description: 'Best out of 3',
+        game: 'Game',
+        priceMoney: 2000,
+        date: '2025-05-08T00:00:00.000Z',
+      }).set('Authorization', authHeader);
+
+      expect(response.status).toBe(201);
+      expect(response.body.id).toBeTruthy();
+      expect(response.body.name).toBe('Test');
+      expect(response.body.description).toBe('Best out of 3');
+      expect(response.body.game).toBe('Game');
+      expect(response.body.priceMoney).toBe(2000);
+      expect(response.body.date).toBe('2025-05-08T00:00:00.000Z');
+      expect(response.body.maker).toEqual({
+        id: 1,
+        name: 'Test User',
+      });
+
+      tournamentsToDelete.push(response.body.id);
+    });
+
+    it('should 400 when missing name', async () => {
+      const response = await request.post(url).send({
+        // data voor creatie
+        description: 'Best out of 3',
+        game: 'Game',
+        priceMoney: 2000,
+        date: '2025-05-08T00:00:00.000Z',
+      }).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('name');
+    });
+
+    it('should 400 when missing game', async () => {
+      const response = await request.post(url).send({
+        // data voor creatie
+        name: 'Test',
+        description: 'Best out of 3',
+        priceMoney: 2000,
+        date: '2025-05-08T00:00:00.000Z',
+      }).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('game');
+    });
+
+    it('should 400 when missing date', async () => {
+      const response = await request.post(url).send({
+        // data voor creatie
+        name: 'Test',
+        description: 'Best out of 3',
+        game: 'Game',
+        priceMoney: 2000,
+      }).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('date');
+    });
+  });
   // ...
 });

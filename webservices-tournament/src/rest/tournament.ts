@@ -35,6 +35,7 @@ const createTournaments = async (
     ...ctx.request.body,
     makerID: ctx.state.session.memberId,
   });
+  ctx.status = 201;
   ctx.body = newTournament;
 };
 
@@ -42,7 +43,6 @@ const createTournaments = async (
 createTournaments.validationScheme = {
   body:{
     name: Joi.string(),
-    makerID: Joi.number().integer().positive(),
     description: Joi.string().optional(),
     game: Joi.string(),
     date: Joi.date().iso().greater('now'),
