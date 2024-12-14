@@ -1,23 +1,28 @@
-// src/rest/health.ts
 import Router from '@koa/router';
 import * as healthService from '../service/health';
-import type { Context } from 'koa';
+import type { TournamentAppContext, TournamentAppState} from '../types/koa';
+import type { KoaContext, KoaRouter } from '../types/koa';
+import type { PingResponse, VersionResponse } from '../types/health';
+import validate from '../core/validation';
 
-const ping = async (ctx: Context) => {
+const ping = async (ctx: KoaContext<PingResponse>) => {
   ctx.status = 200;
   ctx.body = healthService.ping();
 };
-
-const getVersion = async (ctx: Context) => {
+ping.validationScheme = null;
+const getVersion = async (ctx: KoaContext<VersionResponse>) => {
   ctx.status = 200;
   ctx.body = healthService.getVersion();
 };
+getVersion.validationScheme = null;
 
-export default (parent: Router) => {
-  const router = new Router({ prefix: '/health' });
+export default function installPlacesRoutes(parent: KoaRouter) {
+  const router = new Router<TournamentAppState, TournamentAppContext>({ prefix: '/health' });
 
-  router.get('/ping', ping);
-  router.get('/version', getVersion);
+  router.get('/ping', validate(ping.validationScheme), ping);
+  router.get('/version', validate(getVersion.validationScheme), getVersion);
 
-  parent.use(router.routes()).use(router.allowedMethods());
+  parent
+    .use(router.routes())
+    .use(router.allowedMethods());
 };
