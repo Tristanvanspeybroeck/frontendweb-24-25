@@ -7,7 +7,12 @@ import { prisma } from '../data';
 import type { SessionInfo } from '../types/auth';
 import type { Member, MemberUpdateInput, PublicMember, MemberCreateInput, 
   GetSpecificMemberByTeamIdResponse, 
-  GetMembersByTeamIdResponse} from '../types/member';
+  GetMembersByTeamIdResponse,
+  UpdateMemberInTeamResponse,
+  GetAllMembersInTournamentResponse,
+  GetSpecificMemberInTournamentResponse,
+  RegisterMemberInTournamentResponse,
+  checkMemberOutOfTournamentResponse} from '../types/member';
 import handleDBError from './_handleDBError';
 // const MEMBERTEAM_SELECT = {
 //   id: true,
@@ -217,6 +222,7 @@ export const deleteById = async (id: number): Promise<void> => {
   }
 };
 
+//TeamMember
 export const getMembersByTeamId = async (teamId: number): Promise<GetMembersByTeamIdResponse> => {
   try {
     const exsistingTeam = await prisma.team.findUnique({
@@ -241,7 +247,6 @@ export const getMembersByTeamId = async (teamId: number): Promise<GetMembersByTe
       },
     });
 
-    // Wrap the mapped members in an `items` property
     return {
       items: teamMembers.map((teamMember) => ({
         ...teamMember.member,
@@ -335,7 +340,8 @@ export const registerMemberInTeam = async (
   }
 };
 
-export async function updateMemberInTeam(teamID:number, memberID: number,type:string, loggedInMemberID:number) {
+export async function updateMemberInTeam(teamID:number, memberID: number,type:string, loggedInMemberID:number)
+  :Promise<UpdateMemberInTeamResponse> {
   try {
 
     const exsistingTeam = await prisma.team.findUnique({
@@ -375,13 +381,22 @@ export async function updateMemberInTeam(teamID:number, memberID: number,type:st
       where: {
         id: existingMemberTeam.id,
       },
-
+      select: {
+        member: {
+          select: MEMBER_SELECT,
+        },
+        type: true,
+        regDate: true,
+      },
       data: {
         type,
       },
     });
 
-    return updatedMember;
+    return {... updatedMember.member,
+      type: updatedMember.type,
+      regDate: updatedMember.regDate,
+    };
 
   } catch (error:any) {
     throw handleDBError(error);
@@ -427,7 +442,7 @@ export async function checkMemberOutOfTeam(teamID: number, memberId: number): Pr
   }
 }
 
-const checkIfMemberIsLastAdminInSpecificTeam = async (teamID: number) => {
+const checkIfMemberIsLastAdminInSpecificTeam = async (teamID: number): Promise<void> => {
   // Controleer of de member de enige admin is in dit specifieke team
   const adminCount = await prisma.memeberTeam.count({
     where: {
@@ -441,3 +456,132 @@ const checkIfMemberIsLastAdminInSpecificTeam = async (teamID: number) => {
   }
 };
 
+//MemberTournament
+export async function GetAllMembersInTournament(tournamentID: number): Promise<GetAllMembersInTournamentResponse> {
+  try {
+    const memberTournamnts = await prisma.memeberTournament.findMany({
+      where: {
+        tournamentID,
+      },
+      select: {
+        member: {
+          select: MEMBER_SELECT,
+        },
+        registrationDate: true,
+      },
+    });
+
+    return {
+      items: memberTournamnts.map((memberTourn) => ({
+        ...memberTourn.member,
+        registrationDate: memberTourn.registrationDate,
+      })),
+    };
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
+}
+
+export async function GetSpecificMemberInTournament(tournamentID:number, memberID: number): 
+Promise<GetSpecificMemberInTournamentResponse> {
+  try {
+    const existingMember = await prisma.memeber.findFirst({
+      where: {
+        id: memberID,
+      },
+    });
+
+    if(!existingMember){
+      throw ServiceError.notFound('Member with this id does not exist');
+    }
+    const memberTourn = await prisma.memeberTournament.findFirst({
+      where: {
+        tournamentID,
+        memberID,
+      },
+      select: {
+        member: {
+          select: MEMBER_SELECT,
+        },
+        registrationDate: true,
+      },
+    });
+
+    if(!memberTourn){
+      throw ServiceError.notFound('No member with this id found in tournament');
+    }
+
+    return {
+      ...memberTourn.member,
+      registrationDate: memberTourn?.registrationDate,
+    };
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
+}
+
+export const registerMemberInTournament = async (
+  tournamentID: number,
+  memberID: number,
+): Promise<RegisterMemberInTournamentResponse> => {
+  try {
+    const existingMemberTournament = await prisma.memeberTournament.findFirst({
+      where: {
+        tournamentID,
+        memberID,
+      },
+    });
+
+    if (existingMemberTournament) {
+      throw ServiceError.conflict('This member already exists in this team.');
+    }
+
+    await prisma.memeberTournament.create({
+      data: {
+        tournamentID,
+        memberID,
+      },
+    });
+
+    return { message: 'Member successfully added to the team.' };
+  } catch (error: any) {
+    throw handleDBError(error);
+  }
+};
+
+export const checkMemberOutOfTournament = async (tournamentID:number, memberID:number):
+Promise<checkMemberOutOfTournamentResponse> => {
+  try {
+    //overbodig want je moet ingelogd zijn dus member bestaat zeker en vast al
+    // const exsistingMember = await prisma.memeber.findUnique({
+    //   where: {
+    //     id: memberID,
+    //   },
+    // });
+
+    // if(!exsistingMember){
+    //   throw ServiceError.notFound('No member found with this id');
+    // }
+
+    const existingMemberTournament = await prisma.memeberTournament.findFirst({
+      where: {
+        tournamentID,
+        memberID,
+      },
+    });
+
+    if (!existingMemberTournament) {
+      throw ServiceError.notFound('No member with this id found in tournament');
+    }
+
+    await prisma.memeberTournament.delete({
+      where: {
+        id: existingMemberTournament.id,
+      },
+    });
+
+    return {message: 'Member succesfully checked out of tournament'};
+  } catch (error:any) {
+    throw handleDBError(error);
+  }
+};

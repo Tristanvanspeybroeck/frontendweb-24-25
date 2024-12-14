@@ -39,21 +39,28 @@ export interface GetMemberRequest {
 }
 
 export interface GetMembersByTeamIdResponse extends ListResponse<GetSpecificMemberByTeamIdResponse>{}
+//TeamMember
 export interface GetSpecificMemberByTeamIdResponse extends PublicMember {
   type: string
   regDate: Date
 }
-
-// te vragen
 export interface RegisterMemberInTeamRequest {
   type: string;
 }
-
 export interface UpdateMemberInTeamRequest extends Entity{
   type: string
 }
 export interface UpdateMemberInTeamResponse extends GetSpecificMemberByTeamIdResponse{}
-
 export interface RegisterMemberInTeamResponse {
   message: string;
 }
+//MemberTournament
+export interface GetSpecificMemberInTournamentResponse extends PublicMember{
+  registrationDate: Date
+}
+
+export interface GetAllMembersInTournamentResponse extends ListResponse<GetSpecificMemberInTournamentResponse>{}
+export interface RegisterMemberInTournamentResponse {
+  message: string;
+}
+export interface checkMemberOutOfTournamentResponse extends RegisterMemberInTournamentResponse {}

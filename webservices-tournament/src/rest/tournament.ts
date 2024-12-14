@@ -15,6 +15,10 @@ import validate from '../core/validation';
 import { requireAuthentication } from '../core/auth';
 import type { GetAllTeamsInTournamentResponse, GetSpecificTeamInTournamentResponse } from '../types/team';
 import * as TeamService from '../service/team';
+import * as MemberService from '../service/member';
+import type { checkMemberOutOfTournamentResponse, GetAllMembersInTournamentResponse
+  , GetSpecificMemberInTournamentResponse
+  , RegisterMemberInTournamentResponse } from '../types/member';
 
 const getAllTournamentsFromLogedInMember = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
   const tournaments = await tournamentService.getAll(ctx.state.session.memberId);
@@ -151,6 +155,62 @@ checkTeamOutOfTournament.validationScheme = {
   },
 };
 
+//MemberTournament
+const getAllMembersInTournament = async (ctx: KoaContext<GetAllMembersInTournamentResponse,IdParams>) => {
+  const tournamentId = ctx.params.id;
+  await TeamService.checkIfTournamentExists(Number(tournamentId));
+
+  ctx.body = await MemberService.GetAllMembersInTournament(tournamentId);
+};
+
+getAllMembersInTournament.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
+const getSpecificMemberInTournament = async (ctx: KoaContext<GetSpecificMemberInTournamentResponse, IdParams>) => {
+  const {id: tournamentId, memberId} = ctx.params;
+  await TeamService.checkIfTournamentExists(Number(tournamentId));
+
+  ctx.body = await MemberService.GetSpecificMemberInTournament(Number(tournamentId),Number(memberId));
+};
+
+getSpecificMemberInTournament.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+    memberId: Joi.number().integer().positive(),
+  },
+};
+
+const registerMemberInTournament = async (ctx: KoaContext<RegisterMemberInTournamentResponse,IdParams>) => {
+  const tournId = ctx.params.id;
+  const memberId = ctx.state.session.memberId;
+  await TeamService.checkIfTournamentExists(Number(tournId));
+
+  ctx.body = await MemberService.registerMemberInTournament(Number(tournId), memberId);
+};
+
+registerMemberInTournament.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
+const checkMemberOutOfTournament = async (ctx: KoaContext<checkMemberOutOfTournamentResponse, IdParams>) => {
+  const tournId = ctx.params.id;
+  const memberId = ctx.state.session.memberId;
+  await TeamService.checkIfTournamentExists(Number(tournId));
+
+  ctx.body = await MemberService.checkMemberOutOfTournament(Number(tournId),memberId);
+};
+
+checkMemberOutOfTournament.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<TournamentAppState,TournamentAppContext>({
     prefix: '/tournaments',
@@ -163,12 +223,18 @@ export default (parent: KoaRouter) => {
   router.get('/:id',validate(getTournamentsById.validationScheme),getTournamentsById);
   router.put('/:id',validate(updateTournamentsById.validationScheme), updateTournamentsById);
   router.delete('/:id',validate(deleteTournaments.validationScheme),deleteTournaments);
-  // TeamMember
+  // TeamTournament
   router.get('/:id/teams', validate(getAllTeamsInTournament.validationScheme),getAllTeamsInTournament);
   router.get('/:id/teams/:teamId', validate(getSpecificTeamByTournamentId.validationScheme)
     ,getSpecificTeamByTournamentId);
   router.post('/:id/teams/:teamId', validate(registerTeamToTournament.validationScheme),registerTeamToTournament);
   router.delete('/:id/teams/:teamId', validate(checkTeamOutOfTournament.validationScheme),checkTeamOutOfTournament);
+  //MemberTournament
+  router.get('/:id/members', validate(getAllMembersInTournament.validationScheme), getAllMembersInTournament);
+  router.get('/:id/members/:memberId', validate(getSpecificMemberInTournament.validationScheme)
+    , getSpecificMemberInTournament);
+  router.post('/:id/members', validate(registerMemberInTournament.validationScheme), registerMemberInTournament);
+  router.delete('/:id/members', validate(checkMemberOutOfTournament.validationScheme), checkMemberOutOfTournament);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

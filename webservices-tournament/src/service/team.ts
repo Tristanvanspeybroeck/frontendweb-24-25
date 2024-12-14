@@ -133,7 +133,7 @@ export const deleteById = async (teamId: number, memberId: number): Promise<void
 };
 
 //TeamTournament
-const checkIfTournamentExists = async (id: number): Promise<void> => {
+export const checkIfTournamentExists = async (id: number): Promise<void> => {
   try {
     const existingTournament = await prisma.tournament.findUnique({
       where: {
