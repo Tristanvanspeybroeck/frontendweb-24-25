@@ -6,7 +6,7 @@ import { initializeData, shutdownData } from './data';
 import type { KoaApplication, TournamentAppContext, TournamentAppState } from './types/koa';
 import installMiddelware from './core/installMidelware';
 
-interface Server{
+export interface Server{
   getApp(): KoaApplication,
   start(): Promise<void>,
   stop():Promise<void>

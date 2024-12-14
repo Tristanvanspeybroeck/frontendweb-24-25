@@ -1,6 +1,6 @@
 // __tests__/helpers/withServer.ts
 import supertest from 'supertest';
-import  {type Server } from '../../src/createServer';
+import type {Server}  from '../../src/createServer';
 import createServer from '../../src/createServer';
 import { prisma } from '../../src/data';
 import { hashPassword } from '../../src/core/password';
@@ -21,7 +21,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
           id: 1,
           name: 'Test User',
           email: 'test.user@hogent.be',
-          birthdate: new Date('23-10-2003'),
+          birthdate: new Date(2003,10,23),
           password_hash: passwordHash,
           roles: JSON.stringify([Role.MEMBER]),
         },
@@ -29,7 +29,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
           id: 2,
           name: 'Admin User',
           email: 'admin.user@hogent.be',
-          birthdate: new Date('23-09-2005'),
+          birthdate: new Date(2003,10,23),
           password_hash: passwordHash,
           roles: JSON.stringify([Role.ADMIN, Role.MEMBER]),
         },
