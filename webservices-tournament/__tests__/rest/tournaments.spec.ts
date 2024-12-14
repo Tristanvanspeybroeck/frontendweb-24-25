@@ -3,25 +3,58 @@
 // import createServer from '../../src/createServer'; 
 // import type { Server } from '../../src/createServer'; 
 import exp from 'constants';
+import type supertest from 'supertest'; // 👈 1
 import { prisma } from '../../src/data';
 import { login } from '../helpers/login';
 import testAuthHeader from '../helpers/testAuthHeader';
-
+import withServer from '../helpers/withServer';
 // ...
 const data = {
-  // ...
-  // 👇 1
-  // users: [
-  //   {
-  //     id: 1,
-  //     name: 'Test User',
-  //   },
-  // ],
+  members: [
+    {
+      id: 1,
+      name: 'Tristan',
+    },
+    {
+      id: 2,
+      name: 'Alex',
+    },
+  ],
+  
+  tournaments: [
+    {
+      id: 1,
+      makerID: 1,
+      name: 'Tournament 1',
+      description: 'Best out of 3',
+      game: 'Rainbow Six Siege',
+      priceMoney: 2000,
+      date: new Date(2025,5,8,19,0),
+    },
+    {
+      id: 2,
+      makerID: 1,
+      name: 'Tournament 2',
+      description: 'Knockout rounds',
+      game: 'Rocket League',
+      priceMoney: 500,
+      date: new Date(2025,6,16,19,30),
+    },
+    {
+      id: 3,
+      makerID: 2,
+      name: 'Tournament 3',
+      description: 'Single elimination',
+      game: 'Rainbow Six Siege',
+      priceMoney: 1500,
+      date: new Date(2025,11,23,10,30),
+    },
+  ],
 };
 
 const dataToDelete = {
-  // ...
-  // users: [1]  👈 1
+  tournaments: [1, 2, 3],
+  members: [1,2],
 };
 
 describe('Tournaments', () => {
@@ -49,7 +82,7 @@ describe('Tournaments', () => {
   // ...
   const url = '/api/tournaments';
 
-  describe('GET /api/tournaments', () => {
+  describe.only('GET /api/tournaments', () => {
     // ...
     beforeAll(async () => {
       await prisma.tournament.createMany({data: data.tournaments});
@@ -59,12 +92,56 @@ describe('Tournaments', () => {
       // 👇 4
       const response = await request.get(url).set('Authorization', authHeader);
       expect(response.status).toBe(200);
-      expect(response.body.items,length).toBe(3);
+      expect(response.body.items.length).toBe(3);
       expect(response.body.items).toEqual(
         expect.arrayContaining([
           // invullen met de data expected hou rekening met makerID dat je de maker terug geeft en niet de id zelf
+          {
+            id: 1,
+            maker: {
+              id: 1,
+              name: 'Test User',
+            },
+            name: 'Tournament 1',
+            description: 'Best out of 3',
+            game: 'Rainbow Six Siege',
+            priceMoney: 2000,
+            date: new Date(2025,5,8,19,0).toJSON(),
+          },
+          {
+            id: 2,
+            maker: {
+              id: 1,
+              name: 'Test User',
+            },
+            name: 'Tournament 2',
+            description: 'Knockout rounds',
+            game: 'Rocket League',
+            priceMoney: 500,
+            date: new Date(2025,6,16,19,30).toJSON(),
+          },
+          {
+            id: 3,
+            maker: {
+              id: 2,
+              name: 'Admin User',
+            },
+            name: 'Tournament 3',
+            description: 'Single elimination',
+            game: 'Rainbow Six Siege',
+            priceMoney: 1500,
+            date: new Date(2025,11,23,10,30).toJSON(),
+          },
         ]),
       );
+    });
+
+    it('should 400 when given an argument', async () => {
+      const response = await request.get(`${url}?invalid=true`).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.query).toHaveProperty('invalid');
     });
 
     testAuthHeader(() => request.get(url)); // 👈 5
