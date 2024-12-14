@@ -7,7 +7,7 @@ import ServiceError from './serviceError';
 import koaHelmet from 'koa-helmet';
 import { koaSwagger } from 'koa2-swagger-ui';
 import swaggerJsdoc from 'swagger-jsdoc';
-import swaggerOptions from '../../swagger.config';
+import swaggerOptions from '../../Swagger.config';
 
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
 const CORS_MAX_AGE = config.get<number>('cors.maxAge'); 
