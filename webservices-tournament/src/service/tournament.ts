@@ -18,10 +18,9 @@ const TOURNAMENT_SELECT = {
   priceMoney: true,
   date: true,
 };
-export const getAll = async (memberId: number): Promise<Tournament[]> => {
+export const getAll = async (): Promise<Tournament[]> => {
   try {
     return prisma.tournament.findMany({
-      where: {makerID: memberId},
       select: TOURNAMENT_SELECT,
     });
   } catch (error:any) {
@@ -40,7 +39,7 @@ export const getById = async (id: number,memberId: number): Promise<Tournament> 
     });
   
     if (!tournaments) {
-      throw ServiceError.notFound('No tournament found');
+      throw ServiceError.notFound('No tournament with this id exists');
     }
   
     return tournaments;

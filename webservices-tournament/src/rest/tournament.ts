@@ -21,7 +21,7 @@ import type { checkMemberOutOfTournamentResponse, GetAllMembersInTournamentRespo
   , RegisterMemberInTournamentResponse } from '../types/member';
 
 const getAllTournamentsFromLogedInMember = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
-  const tournaments = await tournamentService.getAll(ctx.state.session.memberId);
+  const tournaments = await tournamentService.getAll();
   ctx.body = {
     items: tournaments,
   };
@@ -51,7 +51,6 @@ createTournaments.validationScheme = {
 };
 
 const getTournamentsById = async (ctx: KoaContext<GetTournamentByIdResponse, IdParams>) => {
-  console.log(`Getting tournament with ID: ${ctx.params.id}`);
   const memberId = ctx.state.session.memberId;
 
   const response = await tournamentService.getById(Number(ctx.params.id),memberId);
