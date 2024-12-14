@@ -27,8 +27,8 @@ export default async function createServer(): Promise<Server> {
       return new Promise<void>((resolve) => {
         app.listen(9000, () => {
           getLogger().info('🚀 Server listening on http://127.0.0.1:9000');
+          resolve();
         });
-        resolve();
       });
     },
     async stop() {
