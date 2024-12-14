@@ -13,7 +13,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Memeber {
+model Member {
   @@map("members")
   
   id Int @id @default(autoincrement()) @db.UnsignedInt
@@ -24,8 +24,8 @@ model Memeber {
   roles Json
 
   makedTournaments Tournament[]
-  teams MemeberTeam[]
-  tournaments MemeberTournament[]
+  teams MemberTeam[]
+  tournaments MemberTournament[]
 }
 
 model Team {
@@ -34,7 +34,7 @@ model Team {
   id Int @id @default(autoincrement()) @db.UnsignedInt
   name String @db.VarChar(255)
 
-  members MemeberTeam[]
+  members MemberTeam[]
   tournaments TeamTournament[]
 }
 
@@ -49,29 +49,29 @@ model Tournament {
   date DateTime @db.DateTime(0)
   priceMoney Decimal? @default(0)
 
-  maker  Memeber @relation(fields: [makerID], references: [id])
+  maker  Member @relation(fields: [makerID], references: [id])
   teams TeamTournament[]
-  members MemeberTournament[]
+  members MemberTournament[]
 }
 
-model MemeberTournament {
+model MemberTournament {
   id Int @id @default(autoincrement()) @db.UnsignedInt
   memberID Int @db.UnsignedInt
   tournamentID Int @db.UnsignedInt
   registrationDate DateTime @default(now())
 
-  member Memeber @relation(fields: [memberID],references: [id], onDelete: Cascade, onUpdate: Cascade)
+  member Member @relation(fields: [memberID],references: [id], onDelete: Cascade, onUpdate: Cascade)
   tournament Tournament @relation(fields: [tournamentID],references: [id],onDelete: Cascade, onUpdate: Cascade)
 }
 
-model MemeberTeam {
+model MemberTeam {
   id Int @id @default(autoincrement()) @db.UnsignedInt
   memberID Int @db.UnsignedInt
   teamID Int @db.UnsignedInt
   regDate DateTime @default(now())
   type String @db.VarChar(255)
 
-  member Memeber @relation(fields: [memberID], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  member Member @relation(fields: [memberID], references: [id], onDelete: Cascade, onUpdate: Cascade)
   team Team @relation(fields: [teamID], references: [id], onDelete: Cascade, onUpdate: Cascade)
 }
 

@@ -78,7 +78,7 @@ export const updateById = async (
       throw ServiceError.conflict('A team with this name already exists.');
     }
 
-    const memberTeam = await prisma.memeberTeam.findFirst({
+    const memberTeam = await prisma.memberTeam.findFirst({
       where: {
         teamID: teamId,
         memberID: memberId,
@@ -106,7 +106,7 @@ export const updateById = async (
 
 export const deleteById = async (teamId: number, memberId: number): Promise<void> => {
   try {
-    const memberTeam = await prisma.memeberTeam.findFirst({
+    const memberTeam = await prisma.memberTeam.findFirst({
       where: {
         teamID: teamId,
         memberID: memberId,
@@ -150,7 +150,7 @@ export const checkIfTournamentExists = async (id: number): Promise<void> => {
 };
 
 export const checkIfMemberCanManageTeam = async (memberId: number, teamId: number): Promise<void> => {
-  const isAdmin = await prisma.memeberTeam.findFirst({
+  const isAdmin = await prisma.memberTeam.findFirst({
     where: {
       teamID: teamId,
       memberID: memberId,

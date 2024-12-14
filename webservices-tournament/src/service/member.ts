@@ -75,7 +75,7 @@ export const login = async (
   email: string,
   password: string,
 ):Promise<string> => {
-  const member = await prisma.memeber.findUnique({where: {email}});
+  const member = await prisma.member.findUnique({where: {email}});
 
   if (!member) {
     // DO NOT expose we don't know the member
@@ -102,7 +102,7 @@ export const register = async ({
   birthdate,
   password}:MemberCreateInput):Promise<string> => {
   try {
-    const existingMember = await prisma.memeber.findFirst({
+    const existingMember = await prisma.member.findFirst({
       where: {
         name,
       },
@@ -113,7 +113,7 @@ export const register = async ({
     }
     const passwordHash = await hashPassword(password);
   
-    const member = await prisma.memeber.create({
+    const member = await prisma.member.create({
       data: {
         name,
         email,
@@ -136,12 +136,12 @@ export const register = async ({
 };
 
 export const getAll = async (): Promise<PublicMember[]> => {
-  const members = await prisma.memeber.findMany();
+  const members = await prisma.member.findMany();
   return members.map(makeExposedMember);
 };
 
 export const getById = async (id: number): Promise<PublicMember> => {
-  const member = await prisma.memeber.findUnique({
+  const member = await prisma.member.findUnique({
     where: {
       id,
     },
@@ -166,7 +166,7 @@ export const updateById = async (
       delete updates.password; // Verwijder de ruwe password-string
     }
   
-    const member = await prisma.memeber.update({
+    const member = await prisma.member.update({
       where: { id },
       data: updates, // Gebruik het updates-object
       select: MEMBER_SELECT,
@@ -179,7 +179,7 @@ export const updateById = async (
 };
 
 const checkIfMemberIsLastAdminInOtherTeams = async (memberID: number) => {
-  const memberTeams = await prisma.memeberTeam.findMany({
+  const memberTeams = await prisma.memberTeam.findMany({
     where: {
       memberID,
       type: 'Admin',
@@ -190,7 +190,7 @@ const checkIfMemberIsLastAdminInOtherTeams = async (memberID: number) => {
   });
 
   for (const team of memberTeams) {
-    const adminCount = await prisma.memeberTeam.count({
+    const adminCount = await prisma.memberTeam.count({
       where: {
         teamID: team.teamID,
         type: 'Admin',
@@ -205,7 +205,7 @@ const checkIfMemberIsLastAdminInOtherTeams = async (memberID: number) => {
 
 export const deleteById = async (id: number): Promise<void> => {
   try {
-    const existinMember = await prisma.memeber.findUnique({
+    const existinMember = await prisma.member.findUnique({
       where: {id},
     });
 
@@ -214,7 +214,7 @@ export const deleteById = async (id: number): Promise<void> => {
     }
     await checkIfMemberIsLastAdminInOtherTeams(id);
     
-    await prisma.memeber.delete({
+    await prisma.member.delete({
       where: { id },
     });
   } catch (error: any) {
@@ -234,7 +234,7 @@ export const getMembersByTeamId = async (teamId: number): Promise<GetMembersByTe
     if(!exsistingTeam){
       throw ServiceError.notFound('No team found with this id');
     }
-    const teamMembers = await prisma.memeberTeam.findMany({
+    const teamMembers = await prisma.memberTeam.findMany({
       where: {
         teamID: teamId,
       },
@@ -272,7 +272,7 @@ Promise<GetSpecificMemberByTeamIdResponse> => {
       throw ServiceError.notFound('No team found with this id');
     }
 
-    const teamMember = await prisma.memeberTeam.findFirst({
+    const teamMember = await prisma.memberTeam.findFirst({
       where: {
         teamID: teamId,
         memberID: memberId,
@@ -315,7 +315,7 @@ export const registerMemberInTeam = async (
       throw ServiceError.notFound('No team found with this id');
     }
 
-    const existingMemberTeam = await prisma.memeberTeam.findFirst({
+    const existingMemberTeam = await prisma.memberTeam.findFirst({
       where: {
         teamID,
         memberID,
@@ -326,7 +326,7 @@ export const registerMemberInTeam = async (
       throw ServiceError.conflict('This member already exists in this team.');
     }
 
-    await prisma.memeberTeam.create({
+    await prisma.memberTeam.create({
       data: {
         memberID,
         teamID,
@@ -354,7 +354,7 @@ export async function updateMemberInTeam(teamID:number, memberID: number,type:st
       throw ServiceError.notFound('No team found with this id');
     }
 
-    const existingMemberTeam = await prisma.memeberTeam.findFirst({
+    const existingMemberTeam = await prisma.memberTeam.findFirst({
       where: {
         teamID,
         memberID,
@@ -365,7 +365,7 @@ export async function updateMemberInTeam(teamID:number, memberID: number,type:st
       throw ServiceError.conflict('No member with this id found in this team.');
     }
 
-    const isAdminInTeam = await prisma.memeberTeam.findFirst({
+    const isAdminInTeam = await prisma.memberTeam.findFirst({
       where: {
         teamID,
         memberID: loggedInMemberID,
@@ -377,7 +377,7 @@ export async function updateMemberInTeam(teamID:number, memberID: number,type:st
       throw ServiceError.forbidden('Only admins can update the member type');
     }
 
-    const updatedMember = await prisma.memeberTeam.update({
+    const updatedMember = await prisma.memberTeam.update({
       where: {
         id: existingMemberTeam.id,
       },
@@ -415,7 +415,7 @@ export async function checkMemberOutOfTeam(teamID: number, memberId: number): Pr
     if(!existingTeam){
       throw ServiceError.notFound('No Team with this id was found.');
     }
-    const existingMemberTeam = await prisma.memeberTeam.findFirst({
+    const existingMemberTeam = await prisma.memberTeam.findFirst({
       where: {
         teamID,
         memberID: memberId,
@@ -430,7 +430,7 @@ export async function checkMemberOutOfTeam(teamID: number, memberId: number): Pr
       await checkIfMemberIsLastAdminInSpecificTeam(teamID);
     }
 
-    await prisma.memeberTeam.delete({
+    await prisma.memberTeam.delete({
       where: {
         id: existingMemberTeam.id,
       },
@@ -444,7 +444,7 @@ export async function checkMemberOutOfTeam(teamID: number, memberId: number): Pr
 
 const checkIfMemberIsLastAdminInSpecificTeam = async (teamID: number): Promise<void> => {
   // Controleer of de member de enige admin is in dit specifieke team
-  const adminCount = await prisma.memeberTeam.count({
+  const adminCount = await prisma.memberTeam.count({
     where: {
       teamID,
       type: 'Admin',
@@ -459,7 +459,7 @@ const checkIfMemberIsLastAdminInSpecificTeam = async (teamID: number): Promise<v
 //MemberTournament
 export async function GetAllMembersInTournament(tournamentID: number): Promise<GetAllMembersInTournamentResponse> {
   try {
-    const memberTournamnts = await prisma.memeberTournament.findMany({
+    const memberTournamnts = await prisma.memberTournament.findMany({
       where: {
         tournamentID,
       },
@@ -485,7 +485,7 @@ export async function GetAllMembersInTournament(tournamentID: number): Promise<G
 export async function GetSpecificMemberInTournament(tournamentID:number, memberID: number): 
 Promise<GetSpecificMemberInTournamentResponse> {
   try {
-    const existingMember = await prisma.memeber.findFirst({
+    const existingMember = await prisma.member.findFirst({
       where: {
         id: memberID,
       },
@@ -494,7 +494,7 @@ Promise<GetSpecificMemberInTournamentResponse> {
     if(!existingMember){
       throw ServiceError.notFound('Member with this id does not exist');
     }
-    const memberTourn = await prisma.memeberTournament.findFirst({
+    const memberTourn = await prisma.memberTournament.findFirst({
       where: {
         tournamentID,
         memberID,
@@ -525,7 +525,7 @@ export const registerMemberInTournament = async (
   memberID: number,
 ): Promise<RegisterMemberInTournamentResponse> => {
   try {
-    const existingMemberTournament = await prisma.memeberTournament.findFirst({
+    const existingMemberTournament = await prisma.memberTournament.findFirst({
       where: {
         tournamentID,
         memberID,
@@ -536,7 +536,7 @@ export const registerMemberInTournament = async (
       throw ServiceError.conflict('This member already exists in this team.');
     }
 
-    await prisma.memeberTournament.create({
+    await prisma.memberTournament.create({
       data: {
         tournamentID,
         memberID,
@@ -553,7 +553,7 @@ export const checkMemberOutOfTournament = async (tournamentID:number, memberID:n
 Promise<checkMemberOutOfTournamentResponse> => {
   try {
     //overbodig want je moet ingelogd zijn dus member bestaat zeker en vast al
-    // const exsistingMember = await prisma.memeber.findUnique({
+    // const exsistingMember = await prisma.member.findUnique({
     //   where: {
     //     id: memberID,
     //   },
@@ -563,7 +563,7 @@ Promise<checkMemberOutOfTournamentResponse> => {
     //   throw ServiceError.notFound('No member found with this id');
     // }
 
-    const existingMemberTournament = await prisma.memeberTournament.findFirst({
+    const existingMemberTournament = await prisma.memberTournament.findFirst({
       where: {
         tournamentID,
         memberID,
@@ -574,7 +574,7 @@ Promise<checkMemberOutOfTournamentResponse> => {
       throw ServiceError.notFound('No member with this id found in tournament');
     }
 
-    await prisma.memeberTournament.delete({
+    await prisma.memberTournament.delete({
       where: {
         id: existingMemberTournament.id,
       },

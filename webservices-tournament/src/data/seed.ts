@@ -8,7 +8,7 @@ async function main() {
   // seed member
   // ===========
   const passwordHash = await hashPassword('12345678');
-  await prisma.memeber.createMany({
+  await prisma.member.createMany({
     data:[
       {
         id: 1,
@@ -92,7 +92,7 @@ async function main() {
 
   //   // Seed memberteam
   //   // ===============
-  await prisma.memeberTeam.createMany({
+  await prisma.memberTeam.createMany({
     data: [
       // member Tristan in team adeleric
       {
@@ -162,7 +162,7 @@ async function main() {
     ],
   });
 
-  await prisma.memeberTournament.createMany({
+  await prisma.memberTournament.createMany({
     data: [
       {
         id: 1,
