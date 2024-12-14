@@ -28,12 +28,11 @@ export const getAll = async (): Promise<Tournament[]> => {
   }
 };
 
-export const getById = async (id: number,memberId: number): Promise<Tournament> => {
+export const getById = async (id: number): Promise<Tournament> => {
   try {
     const tournaments = await prisma.tournament.findUnique({
       where: {
         id,
-        makerID: memberId,
       },
       select: TOURNAMENT_SELECT,
     });

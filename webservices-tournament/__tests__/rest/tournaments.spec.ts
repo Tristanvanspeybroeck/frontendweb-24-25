@@ -81,7 +81,7 @@ describe('Tournaments', () => {
   // ...
   const url = '/api/tournaments';
 
-  describe.only('GET /api/tournaments', () => {
+  describe('GET /api/tournaments', () => {
     // ...
     beforeAll(async () => {
       await prisma.tournament.createMany({data: data.tournaments});
@@ -146,46 +146,46 @@ describe('Tournaments', () => {
     testAuthHeader(() => request.get(url)); // 👈 5
   });
 
-  // describe.only('GET /api/transactions/:id', () => {
-  //   beforeAll(async () => {
-  //     await prisma.tournament.createMany({data: data.tournaments});
-  //   });
+  describe.only('GET /api/transactions/:id', () => {
+    beforeAll(async () => {
+      await prisma.tournament.createMany({data: data.tournaments});
+    });
 
-  //   it('should 200 and return the requested tournament', async () => {
-  //     const respons = await request.get(`${url}/1`).set('Autorization',authHeader);
-  //     expect(respons.status).toBe(200);
-  //     expect(respons.body).toEqual({
-  //       id: 1,
-  //       maker: {
-  //         id: 1,
-  //         name: 'Test User',
-  //       },
-  //       name: 'Tournament 1',
-  //       description: 'Best out of 3',
-  //       game: 'Rainbow Six Siege',
-  //       priceMoney: 2000,
-  //       date: new Date(2025,5,8,19,0).toJSON(),
-  //     }); // toevoegen data
-  //   });
+    it('should 200 and return the requested tournament', async () => {
+      const respons = await request.get(`${url}/1`).set('Authorization',authHeader);
+      expect(respons.status).toBe(200);
+      expect(respons.body).toEqual({
+        id: 1,
+        maker: {
+          id: 1,
+          name: 'Test User',
+        },
+        name: 'Tournament 1',
+        description: 'Best out of 3',
+        game: 'Rainbow Six Siege',
+        priceMoney: 2000,
+        date: new Date(2025,5,8,19,0).toJSON(),
+      }); // toevoegen data
+    });
 
-  //   it('it should 404 when tournament does not exist', async () => {
-  //     const response = await request.get(`${url}/100`).set('Authorization', authHeader);
-  //     expect(response.status).toBe(404);
-  //     expect(response.body).toMatchObject({
-  //       code: 'NOT_FOUND',
-  //       message: 'No tournament with this id exists',
-  //     });
-  //     expect(response.body.stack).toBeTruthy();
-  //   });
+    it('it should 404 when tournament does not exist', async () => {
+      const response = await request.get(`${url}/100`).set('Authorization', authHeader);
+      expect(response.status).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No tournament with this id exists',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
 
-  //   it('it should 400 when tournament id is not valid', async () => {
-  //     const response = await request.get(`${url}/invalid`).set('Authorization', authHeader);
-  //     expect(response.status).toBe(400);
-  //     expect(response.body.code).toBe('VALIDATION_FAILED');
-  //     expect(response.body.details.params).toHaveProperty('id');
-  //     expect(response.body.stack).toBeTruthy();
-  //   });
-  // });
+    it('it should 400 when tournament id is not valid', async () => {
+      const response = await request.get(`${url}/invalid`).set('Authorization', authHeader);
+      expect(response.status).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.params).toHaveProperty('id');
+      expect(response.body.stack).toBeTruthy();
+    });
+  });
 
   // describe('POST /api/tournaments', async () => {
   //   beforeAll(async () => {
