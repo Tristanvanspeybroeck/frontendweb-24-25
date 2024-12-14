@@ -34,7 +34,7 @@ export default async function createServer(): Promise<Server> {
     async stop() {
       app.removeAllListeners();
       await shutdownData();
-      getLogger().info('Bye');
+      getLogger().info('Goodbye! 👋');
     },
   };
 

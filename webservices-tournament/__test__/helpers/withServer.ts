@@ -15,7 +15,7 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
 
     // 👇 4
     const passwordHash = await hashPassword('12345678');
-    await prisma.memeber.createMany({
+    await prisma.member.createMany({
       data: [
         {
           id: 1,
@@ -43,9 +43,8 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
   afterAll(async () => {
     // 👇 6
     await prisma.tournament.deleteMany();
-    await prisma.memeber.deleteMany();
-    // await prisma.place.deleteMany();
-
+    await prisma.member.deleteMany();
+    await prisma.team.deleteMany();
     // 👇 7
     await server.stop();
   });

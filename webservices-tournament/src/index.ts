@@ -12,7 +12,7 @@ async function main(){
     process.on('SIGTERM', onClose);
     process.on('SIGQUIT', onClose);
   } catch (error) {
-    console.log(error);
+    console.log('\n', error);
     process.exit(-1);
   }
 }
