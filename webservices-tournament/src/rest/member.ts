@@ -25,7 +25,7 @@ const checkMemberId = (ctx: KoaContext<unknown, GetMemberRequest>, next: Next) =
   if (id !== 'me' && id !== memberId && !roles.includes(Role.ADMIN)) {
     return ctx.throw(
       403,
-      'You are not allowed to view this user\'s information',
+      'You are not allowed to view this members information',
       { code: 'FORBIDDEN' },
     );
   }

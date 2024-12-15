@@ -210,7 +210,7 @@ export const deleteById = async (id: number): Promise<void> => {
     });
 
     if(!existinMember){
-      throw ServiceError.notFound('No member with this id found');
+      throw ServiceError.notFound('No member with this id exists');
     }
     await checkIfMemberIsLastAdminInOtherTeams(id);
     
