@@ -29,6 +29,15 @@ export const getAll = async (): Promise<Tournament[]> => {
   }
 };
 
+export const getTournamentsByMakerId = async (makerId: number) => {
+  return prisma.tournament.findMany({
+    where: {
+      makerID: makerId,
+    },
+    select: TOURNAMENT_SELECT,
+  });
+};
+
 export const getById = async (id: number): Promise<Tournament> => {
   try {
     const tournaments = await prisma.tournament.findUnique({

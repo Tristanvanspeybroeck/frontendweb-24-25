@@ -20,14 +20,23 @@ import type { checkMemberOutOfTournamentResponse, GetAllMembersInTournamentRespo
   , GetSpecificMemberInTournamentResponse
   , RegisterMemberInTournamentResponse } from '../types/member';
 
-const getAllTournamentsFromLogedInMember = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
+const getAllTournaments = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
   const tournaments = await tournamentService.getAll();
   ctx.body = {
     items: tournaments,
   };
 };
 
-getAllTournamentsFromLogedInMember.validationScheme = null;
+getAllTournaments.validationScheme = null;
+
+const getMyTournaments = async (ctx: KoaContext<GetAllTournamentsResponse>) => {
+  const tournaments = await tournamentService.getTournamentsByMakerId(ctx.state.session.memberId);
+  ctx.body = {
+    items: tournaments,
+  };
+};
+
+getMyTournaments.validationScheme = null;
 
 const createTournaments = async (
   ctx: KoaContext<CreateTournamentResponse, void, CreateTournamentRequest> ) => {
@@ -213,25 +222,30 @@ export default (parent: KoaRouter) => {
     prefix: '/tournaments',
   });
 
-  router.use(requireAuthentication);
+  // router.use(requireAuthentication);
 
-  router.get('/', validate(getAllTournamentsFromLogedInMember.validationScheme), getAllTournamentsFromLogedInMember);
-  router.post('/',validate(createTournaments.validationScheme), createTournaments);
+  router.get('/', validate(getAllTournaments.validationScheme), getAllTournaments);
+  router.get('/me', requireAuthentication, validate(getMyTournaments.validationScheme), getMyTournaments);
+  router.post('/',requireAuthentication,validate(createTournaments.validationScheme), createTournaments);
   router.get('/:id',validate(getTournamentsById.validationScheme),getTournamentsById);
-  router.put('/:id',validate(updateTournamentsById.validationScheme), updateTournamentsById);
-  router.delete('/:id',validate(deleteTournaments.validationScheme),deleteTournaments);
+  router.put('/:id',requireAuthentication,validate(updateTournamentsById.validationScheme), updateTournamentsById);
+  router.delete('/:id',requireAuthentication,validate(deleteTournaments.validationScheme),deleteTournaments);
   // TeamTournament
   router.get('/:id/teams', validate(getAllTeamsInTournament.validationScheme),getAllTeamsInTournament);
   router.get('/:id/teams/:teamId', validate(getSpecificTeamByTournamentId.validationScheme)
     ,getSpecificTeamByTournamentId);
-  router.post('/:id/teams/:teamId', validate(registerTeamToTournament.validationScheme),registerTeamToTournament);
-  router.delete('/:id/teams/:teamId', validate(checkTeamOutOfTournament.validationScheme),checkTeamOutOfTournament);
+  router.post('/:id/teams/:teamId', requireAuthentication
+    ,validate(registerTeamToTournament.validationScheme),registerTeamToTournament);
+  router.delete('/:id/teams/:teamId', requireAuthentication
+    ,validate(checkTeamOutOfTournament.validationScheme),checkTeamOutOfTournament);
   //MemberTournament
   router.get('/:id/members', validate(getAllMembersInTournament.validationScheme), getAllMembersInTournament);
   router.get('/:id/members/:memberId', validate(getSpecificMemberInTournament.validationScheme)
     , getSpecificMemberInTournament);
-  router.post('/:id/members', validate(registerMemberInTournament.validationScheme), registerMemberInTournament);
-  router.delete('/:id/members', validate(checkMemberOutOfTournament.validationScheme), checkMemberOutOfTournament);
+  router.post('/:id/members', requireAuthentication
+    ,validate(registerMemberInTournament.validationScheme), registerMemberInTournament);
+  router.delete('/:id/members', requireAuthentication
+    ,validate(checkMemberOutOfTournament.validationScheme), checkMemberOutOfTournament);
 
   parent.use(router.routes()).use(router.allowedMethods());
 };

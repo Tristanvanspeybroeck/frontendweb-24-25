@@ -1,7 +1,3 @@
-// __tests__/rest/transactions.spec.ts
-// ...
-// import createServer from '../../src/createServer'; 
-// import type { Server } from '../../src/createServer'; 
 import type supertest from 'supertest'; // 👈 1
 import { prisma } from '../../src/data';
 import { login } from '../helpers/login';
@@ -65,20 +61,8 @@ describe('Tournaments', () => {
   withServer((r) => (request = r));
 
   beforeAll(async () => {
-    /* 👇 2
-    server = await createServer();
-    request = supertest(server.getApp().callback());
-    */
     authHeader = await login(request); // 👈 3
   });
-
-  /* 👇 2
-  afterAll(async () => {
-    await server.stop();
-  });
-  */
-
-  // ...
   const url = '/api/tournaments';
 
   describe('GET /api/tournaments', () => {
@@ -95,7 +79,7 @@ describe('Tournaments', () => {
 
     it('it should 200 and return all tournaments', async () => {
       // 👇 4
-      const response = await request.get(url).set('Authorization', authHeader);
+      const response = await request.get(url);
       expect(response.status).toBe(200);
       expect(response.body.items.length).toBe(3);
       expect(response.body.items).toEqual(
@@ -142,14 +126,71 @@ describe('Tournaments', () => {
     });
 
     it('should 400 when given an argument', async () => {
-      const response = await request.get(`${url}?invalid=true`).set('Authorization', authHeader);
+      const response = await request.get(`${url}?invalid=true`);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.query).toHaveProperty('invalid');
+    });
+  });
+
+  describe.only('GET /api/tournaments/me', () => {
+    // ...
+    beforeAll(async () => {
+      await prisma.tournament.createMany({data: data.tournaments});
+    });
+
+    afterAll(async () => {
+      await prisma.tournament.deleteMany({
+        where: { id: { in: dataToDelete.tournaments } },
+      });    
+    });
+
+    it('it should 200 and return all tournaments', async () => {
+      // 👇 4
+      const response = await request.get(`${url}/me`).set('Authorization', authHeader);
+      expect(response.status).toBe(200);
+      expect(response.body.items.length).toBe(2);
+      expect(response.body.items).toEqual(
+        expect.arrayContaining([
+          // invullen met de data expected hou rekening met makerID dat je de maker terug geeft en niet de id zelf
+          {
+            id: 1,
+            maker: {
+              id: 1,
+              name: 'Test User',
+            },
+            name: 'Tournament 1',
+            description: 'Best out of 3',
+            game: 'Rainbow Six Siege',
+            priceMoney: 2000,
+            date: new Date(2025,5,8,19,0).toJSON(),
+          },
+          {
+            id: 2,
+            maker: {
+              id: 1,
+              name: 'Test User',
+            },
+            name: 'Tournament 2',
+            description: 'Knockout rounds',
+            game: 'Rocket League',
+            priceMoney: 500,
+            date: new Date(2025,6,16,19,30).toJSON(),
+          },
+        ]),
+      );
+    });
+
+    it('should 400 when given an argument', async () => {
+      const response = await request.get(`${url}/me?invalid=true`).set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(400);
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.query).toHaveProperty('invalid');
     });
 
-    testAuthHeader(() => request.get(url)); // 👈 5
+    testAuthHeader(() => request.get(`${url}/me`));
   });
 
   describe('GET /api/transactions/:id', () => {
@@ -177,7 +218,7 @@ describe('Tournaments', () => {
         game: 'Rainbow Six Siege',
         priceMoney: 2000,
         date: new Date(2025,5,8,19,0).toJSON(),
-      }); // toevoegen data
+      });
     });
 
     it('it should 404 when tournament does not exist', async () => {
@@ -197,8 +238,6 @@ describe('Tournaments', () => {
       expect(response.body.details.params).toHaveProperty('id');
       expect(response.body.stack).toBeTruthy();
     });
-
-    testAuthHeader(() => request.get(`${url}/1`));
   });
 
   describe('POST /api/tournaments', () => {
