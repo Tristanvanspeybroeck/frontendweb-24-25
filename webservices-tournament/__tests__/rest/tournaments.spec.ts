@@ -134,7 +134,7 @@ describe('Tournaments', () => {
     });
   });
 
-  describe.only('GET /api/tournaments/me', () => {
+  describe('GET /api/tournaments/me', () => {
     // ...
     beforeAll(async () => {
       await prisma.tournament.createMany({data: data.tournaments});
