@@ -238,6 +238,8 @@ describe('Teams', () => {
         name: 'Changed name',
       });
     });
+
+    testAuthHeader(() => request.put(`${url}/1`));
   });
   
   describe('DELETE /api/teams/:id', () => {
@@ -268,6 +270,8 @@ describe('Teams', () => {
   
       expect(response.statusCode).toBe(204); // Successful deletion
     });
+
+    testAuthHeader(() => request.delete(`${url}/1`));
   });
   
 });
