@@ -2,6 +2,7 @@ import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 import type { Tournament,TournamentCreateInput,TournamentUpdateInput } from '../types/tournament';
 import handleDBError from './_handleDBError';
+import { checkIfTournamentExists } from './team';
 // import Role from '../core/roles';
 
 const TOURNAMENT_SELECT = {
@@ -61,7 +62,7 @@ export const create = async (Tournament: TournamentCreateInput): Promise<Tournam
 export const updateById = async (
   id: number, makerID: number ,changes: TournamentUpdateInput): Promise<Tournament> => {
   try {
-
+    await checkIfTournamentExists(id);
     const tournaments = await prisma.tournament.findFirst({
       where: {
         id,
@@ -70,7 +71,7 @@ export const updateById = async (
     });
   
     if (!tournaments) {
-      throw ServiceError.notFound('No tournament found');
+      throw ServiceError.validationFailed('You are not the maker of this tournament');
     }
 
     return prisma.tournament.update({

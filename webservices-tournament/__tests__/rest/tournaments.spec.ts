@@ -201,7 +201,7 @@ describe('Tournaments', () => {
     testAuthHeader(() => request.get(`${url}/1`));
   });
 
-  describe.only('POST /api/tournaments', () => {
+  describe('POST /api/tournaments', () => {
     const tournamentsToDelete: number[] = [];
 
     beforeAll(async () => {
@@ -239,6 +239,113 @@ describe('Tournaments', () => {
       tournamentsToDelete.push(response.body.id);
     });
 
+    it('should 400 when missing name', async () => {
+      const response = await request.post(url).send({
+        // data voor creatie
+        description: 'Best out of 3',
+        game: 'Game',
+        priceMoney: 2000,
+        date: '2025-05-08T00:00:00.000Z',
+      }).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('name');
+    });
+
+    it('should 400 when missing game', async () => {
+      const response = await request.post(url).send({
+        // data voor creatie
+        name: 'Test',
+        description: 'Best out of 3',
+        priceMoney: 2000,
+        date: '2025-05-08T00:00:00.000Z',
+      }).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('game');
+    });
+
+    it('should 400 when missing date', async () => {
+      const response = await request.post(url).send({
+        // data voor creatie
+        name: 'Test',
+        description: 'Best out of 3',
+        game: 'Game',
+        priceMoney: 2000,
+      }).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.body).toHaveProperty('date');
+    });
+    testAuthHeader(() => request.post(url));
+  });
+    
+  describe.only('PUT /api/tournaments/:id', () => {
+    beforeAll(async ()=> {
+      await prisma.tournament.createMany({data: data.tournaments});
+    });
+
+    afterAll(async ()=>{
+      await prisma.tournament.deleteMany({
+        where:{id:{in: dataToDelete.tournaments}},
+      });
+    });
+
+    it('should 200 and return the created tournament', async () => {
+      const response = await request.put(`${url}/1`).send({
+        name: 'Testing',
+        description: 'Best out of 5',
+        game: 'Civ6',
+        priceMoney: 300,
+        date: '2026-05-08T00:00:00.000Z',
+      }).set('Authorization', authHeader);
+  
+      expect(response.status).toBe(200);
+      expect(response.body.id).toEqual(1);
+      expect(response.body.name).toBe('Testing');
+      expect(response.body.description).toBe('Best out of 5');
+      expect(response.body.game).toBe('Civ6');
+      expect(response.body.priceMoney).toBe(300);
+      expect(response.body.date).toBe('2026-05-08T00:00:00.000Z');
+      expect(response.body.maker).toEqual({
+        id: 1,
+        name: 'Test User',
+      });
+    });
+    it('should 400 when not the maker', async () => {
+      const response = await request.put(`${url}/3`).send({
+        name: 'Testing',
+        description: 'Best out of 5',
+        game: 'Civ6',
+        priceMoney: 300,
+        date: '2026-05-08T00:00:00.000Z',
+      }).set('Authorization', authHeader);
+      expect(response.statusCode).toBe(400);
+      expect(response.body).toMatchObject({
+        code: 'VALIDATION_FAILED',
+        message: 'You are not the maker of this tournament',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
+
+    it('should 404 when tournament does not exsist', async () => {
+      const response = await request.put(`${url}/200`).send({
+        name: 'Testing',
+        description: 'Best out of 5',
+        game: 'Civ6',
+        priceMoney: 300,
+        date: '2026-05-08T00:00:00.000Z',
+      }).set('Authorization', authHeader);
+      expect(response.statusCode).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No tournament found with this id',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
     it('should 400 when missing name', async () => {
       const response = await request.post(url).send({
         // data voor creatie
