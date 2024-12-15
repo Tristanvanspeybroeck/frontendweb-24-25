@@ -39,12 +39,13 @@ const createTeams = async (
   const memberId = ctx.state.session.memberId;
 
   await memberService.registerMemberInTeam(newTeam.id,memberId, 'Admin');
+  ctx.status = 201;
   ctx.body = newTeam;
 };
 
 createTeams.validationSheme = {
   body: {
-    name: Joi.string().alphanum().min(3).max(30),
+    name: Joi.string().min(3).max(30),
   },
 };
 
@@ -70,7 +71,7 @@ updateTeamsById.validationSheme = {
     id: Joi.number().integer().positive(),
   },
   body: {
-    name: Joi.string().alphanum().min(3).max(30),
+    name: Joi.string().min(3).max(30),
   },
 };
 

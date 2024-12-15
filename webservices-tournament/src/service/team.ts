@@ -34,10 +34,11 @@ export const getById = async (id: number): Promise<Team> => {
       where: {
         id,
       },
+      select: TEAM_SELECT,
     });
 
     if (!team) {
-      throw  ServiceError.notFound('No Team with this id exists');
+      throw  ServiceError.notFound('No team with this id exists');
     }
 
     return team;
@@ -55,7 +56,7 @@ export const create = async (team: TeamCreateInput): Promise<Team> => {
     });
 
     if(existingTeamName){
-      throw ServiceError.conflict('A team with this name already exists.');
+      throw ServiceError.conflict('A team with this name already exists');
     }
     return await prisma.team.create({
       data: team,
@@ -90,7 +91,7 @@ export const updateById = async (
     }
 
     if (memberTeam.type !== 'Admin') {
-      throw ServiceError.forbidden('Only admins can update this team.');
+      throw ServiceError.forbidden('You are not authorized to perform this action.');
     }
 
     return await prisma.team.update({
@@ -118,7 +119,7 @@ export const deleteById = async (teamId: number, memberId: number): Promise<void
     }
 
     if (memberTeam.type !== 'Admin') {
-      throw ServiceError.forbidden('Only admins can delete this team.');
+      throw ServiceError.forbidden('You are not authorized to perform this action.');
     }
 
     await prisma.team.delete({
