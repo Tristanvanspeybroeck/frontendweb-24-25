@@ -136,28 +136,47 @@ describe('Teams', () => {
 
   describe('POST /api/teams', () => {
     const teamsToDelete: number[] = [];
+    const memberTeamsToDelete: number[] = [];
 
     afterAll(async () => {
+      await prisma.memberTeam.deleteMany({ where: { id: { in: memberTeamsToDelete } } });
       await prisma.team.deleteMany({ where: { id: { in: teamsToDelete } } });
     });
 
-    it('should 201 and return the created team', async () => {
+    it('should 201, return the created team, and make the logged-in member an Admin for the team', async () => {
       const response = await request.post(url)
         .send({
-          name: 'TestTeam',
+          name: 'TeamWithAdmin',
         })
         .set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(201);
       expect(response.body.id).toBeTruthy();
-      expect(response.body.name).toBe('TestTeam');
+      expect(response.body.name).toBe('TeamWithAdmin');
 
-      teamsToDelete.push(response.body.id);
+      const createdTeamId = response.body.id;
+      teamsToDelete.push(createdTeamId);
+
+      const memberTeam = await prisma.memberTeam.findFirst({
+        where: {
+          memberID: 1,
+          teamID: createdTeamId,
+          type: 'Admin',
+        },
+      });
+
+      expect(memberTeam).toBeTruthy();
+      memberTeamsToDelete.push(memberTeam!.id);
+      expect(memberTeam).toMatchObject({
+        memberID: 1,
+        teamID: createdTeamId,
+        type: 'Admin',
+      });
     });
 
-    it('should 400 for duplicate team name', async () => {
+    it('should 409 for duplicate team name', async () => {
       const response = await request.post(url)
-        .send({ name: 'TestTeam' })
+        .send({ name: 'TeamWithAdmin' })
         .set('Authorization', authHeader);
 
       expect(response.statusCode).toBe(409);
