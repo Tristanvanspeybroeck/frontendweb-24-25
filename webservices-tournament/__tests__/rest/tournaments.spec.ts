@@ -283,7 +283,7 @@ describe('Tournaments', () => {
     testAuthHeader(() => request.post(url));
   });
     
-  describe.only('PUT /api/tournaments/:id', () => {
+  describe('PUT /api/tournaments/:id', () => {
     beforeAll(async ()=> {
       await prisma.tournament.createMany({data: data.tournaments});
     });
@@ -387,6 +387,47 @@ describe('Tournaments', () => {
       expect(response.body.code).toBe('VALIDATION_FAILED');
       expect(response.body.details.body).toHaveProperty('date');
     });
+    testAuthHeader(() => request.put(`${url}/1`));
+  });
+
+  describe('DELETE /api/tournaments/:id',() => {
+    beforeAll(async ()=> {
+      await prisma.tournament.createMany({data: data.tournaments});
+    });
+
+    afterAll(async ()=>{
+      await prisma.tournament.deleteMany({
+        where:{id:{in: dataToDelete.tournaments}},
+      });
+    });
+
+    it('should 204 and return nothing', async () => {
+      const response = await request.delete(`${url}/1`)
+        .set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(204);
+      expect(response.body).toEqual({});
+    });
+
+    it('should 404 when tournament does not exsist', async () => {
+      const response = await request.delete(`${url}/200`).set('Authorization', authHeader);
+      expect(response.statusCode).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No tournament found with this id',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
+
+    it('should 400 with invalid tournament id', async () => {
+      const response = await request.delete(`${url}/invalid`)
+        .set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.params).toHaveProperty('id');
+    });
+    testAuthHeader(() => request.delete(`${url}/1`));
   });
   // ...
 });

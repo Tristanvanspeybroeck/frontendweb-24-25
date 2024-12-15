@@ -96,16 +96,7 @@ export const updateById = async (
 
 export const deleteById = async (id: number, memberId:number): Promise<void> => {
   try {
-    const existingTournament = await prisma.tournament.findUnique({
-      where: {
-        id,
-        makerID: memberId,
-      },
-    });
-
-    if(!existingTournament){
-      throw ServiceError.notFound('No tournament was found');
-    }
+    await checkIfTournamentExists(id);
     await prisma.tournament.delete({
       where: {
         id,
