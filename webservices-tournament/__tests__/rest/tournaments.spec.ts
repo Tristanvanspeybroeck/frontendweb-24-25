@@ -419,6 +419,16 @@ describe('Tournaments', () => {
       expect(response.body.stack).toBeTruthy();
     });
 
+    it('should 400 when not the maker', async () => {
+      const response = await request.delete(`${url}/3`).set('Authorization', authHeader);
+      expect(response.statusCode).toBe(400);
+      expect(response.body).toMatchObject({
+        code: 'VALIDATION_FAILED',
+        message: 'You are not the maker of this tournament',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
+
     it('should 400 with invalid tournament id', async () => {
       const response = await request.delete(`${url}/invalid`)
         .set('Authorization', authHeader);

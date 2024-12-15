@@ -97,6 +97,17 @@ export const updateById = async (
 export const deleteById = async (id: number, memberId:number): Promise<void> => {
   try {
     await checkIfTournamentExists(id);
+    const tournaments = await prisma.tournament.findFirst({
+      where: {
+        id,
+        makerID: memberId,
+      },
+    });
+  
+    if (!tournaments) {
+      throw ServiceError.validationFailed('You are not the maker of this tournament');
+    }
+
     await prisma.tournament.delete({
       where: {
         id,
