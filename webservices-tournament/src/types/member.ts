@@ -61,7 +61,7 @@ export interface GetSpecificMemberInTournamentResponse extends PublicMember{
 }
 
 export interface GetAllMembersInTournamentResponse extends ListResponse<GetSpecificMemberInTournamentResponse>{}
-export interface RegisterMemberInTournamentResponse {
-  message: string;
+export interface RegisterMemberInTournamentResponse extends GetSpecificMemberInTournamentResponse{}
+export interface checkMemberOutOfTournamentResponse {
+  message: string
 }
-export interface checkMemberOutOfTournamentResponse extends RegisterMemberInTournamentResponse {}

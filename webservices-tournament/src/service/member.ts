@@ -522,7 +522,7 @@ Promise<GetSpecificMemberInTournamentResponse> {
     });
 
     if(!existingMember){
-      throw ServiceError.notFound('Member with this id does not exist');
+      throw ServiceError.notFound('No member with this id exists in the tournament');
     }
     const memberTourn = await prisma.memberTournament.findFirst({
       where: {
@@ -563,17 +563,26 @@ export const registerMemberInTournament = async (
     });
 
     if (existingMemberTournament) {
-      throw ServiceError.conflict('This member already exists in this team.');
+      throw ServiceError.conflict('This member is already part of the tournament');
     }
 
-    await prisma.memberTournament.create({
+    const memberTourn = await prisma.memberTournament.create({
       data: {
         tournamentID,
         memberID,
       },
+      select: {
+        member: {
+          select: MEMBER_SELECT,
+        },
+        registrationDate: true,
+      },
     });
 
-    return { message: 'Member successfully added to the team.' };
+    return {
+      ...memberTourn.member,
+      registrationDate: memberTourn?.registrationDate,
+    };
   } catch (error: any) {
     throw handleDBError(error);
   }
@@ -601,7 +610,7 @@ Promise<checkMemberOutOfTournamentResponse> => {
     });
 
     if (!existingMemberTournament) {
-      throw ServiceError.notFound('No member with this id found in tournament');
+      throw ServiceError.notFound('No member with this id exists in the tournament');
     }
 
     await prisma.memberTournament.delete({

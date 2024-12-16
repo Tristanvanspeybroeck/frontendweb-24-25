@@ -194,6 +194,7 @@ const registerMemberInTournament = async (ctx: KoaContext<RegisterMemberInTourna
   const memberId = ctx.state.session.memberId;
   await TeamService.checkIfTournamentExists(Number(tournId));
 
+  ctx.status = 201;
   ctx.body = await MemberService.registerMemberInTournament(Number(tournId), memberId);
 };
 
