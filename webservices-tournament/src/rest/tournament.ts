@@ -128,13 +128,13 @@ getSpecificTeamByTournamentId.validationScheme = {
   },
 };
 
-const registerTeamToTournament = async (ctx: KoaContext<{message: string},IdParams>) =>  {
+const registerTeamToTournament = async (ctx: KoaContext<GetSpecificTeamInTournamentResponse,IdParams>) =>  {
   const {id: tournamentId, teamId: teamId} = ctx.params;
   await TeamService.checkIfMemberCanManageTeam(ctx.state.session.memberId, Number(teamId));
 
   const response = await TeamService.registerTeamToTournament(tournamentId,Number(teamId));
 
-  ctx.status = 200;
+  ctx.status = 201;
   ctx.body = response;
 };
 

@@ -143,7 +143,7 @@ export const checkIfTournamentExists = async (id: number): Promise<void> => {
     });
 
     if(!existingTournament){
-      throw ServiceError.notFound('No tournament found with this id');
+      throw ServiceError.notFound('No tournament with this id exists');
     }
   } catch (error:any) {
     throw handleDBError(error);
@@ -211,7 +211,7 @@ Promise<GetSpecificTeamInTournamentResponse> => {
     });
 
     if (!teamTournament) {
-      throw ServiceError.notFound('Team not found in this tournament');
+      throw ServiceError.notFound('No team with this id exists in the tournament');
     }
 
     return {... teamTournament.team,
@@ -222,7 +222,8 @@ Promise<GetSpecificTeamInTournamentResponse> => {
   }
 };
 
-export const registerTeamToTournament = async (tournamentId: number, teamId: number): Promise<{message: string}> => {
+export const registerTeamToTournament = 
+async (tournamentId: number, teamId: number): Promise<GetSpecificTeamInTournamentResponse> => {
   try {
     await checkIfTournamentExists(tournamentId);
     // Controleer of het team al is geregistreerd
@@ -233,18 +234,26 @@ export const registerTeamToTournament = async (tournamentId: number, teamId: num
       },
     });
     if (existingEntry) {
-      throw ServiceError.conflict('Team is already registered in this tournament.');
+      throw ServiceError.conflict('This team is already part of the tournament');
     }
 
     // Registreer het team
-    await prisma.teamTournament.create({
+    const teamTournament = await prisma.teamTournament.create({
       data: {
         tournamentID: tournamentId,
         teamID: teamId,
       },
+      select: {
+        team: {
+          select: TEAM_SELECT,
+        },
+        registrationDate: true,
+      },
     });
 
-    return { message: 'Team successfully added to the tournament.' };
+    return {... teamTournament.team,
+      registrationDate: teamTournament?.registrationDate,
+    };
   } catch (error) {
     throw handleDBError(error);
   }
@@ -262,7 +271,7 @@ export const checkTeamOutOfTournament = async (tournamentId: number, teamID: num
     },
   });
   if (!existingEntry) {
-    throw ServiceError.conflict('Team is not registered in this tournament.');
+    throw ServiceError.notFound('Team is not registered in this tournament.');
   }
 
   await prisma.teamTournament.delete({
