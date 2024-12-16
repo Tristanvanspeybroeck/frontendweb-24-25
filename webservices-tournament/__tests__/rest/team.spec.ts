@@ -31,7 +31,7 @@ const data = {
       id:2,
       memberID: 1,
       teamID: 1,
-      type: 'Member',
+      type: 'Player',
     },
   ],
 };
@@ -112,7 +112,7 @@ describe('Teams', () => {
       );
     });
 
-    it('should 404 when requesting not existing place', async () => {
+    it('should 404 when requesting not existing team', async () => {
       const response = await request.get(`${url}/200`);
 
       expect(response.statusCode).toBe(404);
