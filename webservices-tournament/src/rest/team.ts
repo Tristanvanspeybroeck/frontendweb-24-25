@@ -13,7 +13,7 @@ import type { IdParams } from '../types/common';
 import validate from '../core/validation';
 // import { requireAuthentication } from '../core/auth';
 import * as memberService from '../service/member';
-import type { GetMembersByTeamIdResponse, 
+import type { CheckOutMemberInTeamResponse, GetMembersByTeamIdResponse, 
   GetSpecificMemberByTeamIdResponse, 
   RegisterMemberInTeamRequest, 
   RegisterMemberInTeamResponse, 
@@ -127,7 +127,7 @@ const registerMemberInTeam = async (
   const response = await memberService.registerMemberInTeam(teamID, 
     memberId, type);
 
-  ctx.status = 200;
+  ctx.status = 201;
   ctx.body = response;
 };
 
@@ -162,13 +162,12 @@ updateMemberInTeam.validationScheme = {
 };
 
 const checkMemberOutOfTeam = async (
-  ctx: KoaContext<RegisterMemberInTeamResponse, IdParams, RegisterMemberInTeamRequest>,
+  ctx: KoaContext<CheckOutMemberInTeamResponse, IdParams>,
 ) => {
-  const teamID = Number(ctx.params.id);
-  const memberId = ctx.state.session.memberId;
+  const { id: teamID, memberId } = ctx.params;
 
-  const response = await memberService.checkMemberOutOfTeam(teamID, 
-    memberId);
+  const response = await memberService.checkMemberOutOfTeam(Number(teamID), 
+    Number(memberId), ctx.state.session.memberId);
 
   ctx.status = 200;
   ctx.body = response;
@@ -177,6 +176,7 @@ const checkMemberOutOfTeam = async (
 checkMemberOutOfTeam.validationScheme = {
   params: {
     id: Joi.number().integer().positive(),
+    memberId: Joi.number().integer().positive(),
   },
 };
 
@@ -200,7 +200,7 @@ export default (parent: KoaRouter) => {
   //
   router.put('/:id/members/:memberId', requireAuthentication
     ,validate(updateMemberInTeam.validationScheme),updateMemberInTeam);
-  router.delete('/:id/members', requireAuthentication, validate(checkMemberOutOfTeam.validationScheme)
+  router.delete('/:id/members/:memberId', requireAuthentication, validate(checkMemberOutOfTeam.validationScheme)
     ,checkMemberOutOfTeam);
 
   parent.use(router.routes()).use(router.allowedMethods());

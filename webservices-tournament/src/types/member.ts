@@ -51,7 +51,8 @@ export interface UpdateMemberInTeamRequest extends Entity{
   type: string
 }
 export interface UpdateMemberInTeamResponse extends GetSpecificMemberByTeamIdResponse{}
-export interface RegisterMemberInTeamResponse {
+export interface RegisterMemberInTeamResponse extends GetSpecificMemberByTeamIdResponse{}
+export interface CheckOutMemberInTeamResponse {
   message: string;
 }
 //MemberTournament
