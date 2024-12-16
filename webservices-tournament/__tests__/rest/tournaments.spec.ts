@@ -381,7 +381,7 @@ describe('Tournaments', () => {
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No tournament found with this id',
+        message: 'No tournament with this id exists',
       });
       expect(response.body.stack).toBeTruthy();
     });
@@ -453,7 +453,7 @@ describe('Tournaments', () => {
       expect(response.statusCode).toBe(404);
       expect(response.body).toMatchObject({
         code: 'NOT_FOUND',
-        message: 'No tournament found with this id',
+        message: 'No tournament with this id exists',
       });
       expect(response.body.stack).toBeTruthy();
     });
