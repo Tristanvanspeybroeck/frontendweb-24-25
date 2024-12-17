@@ -1,7 +1,12 @@
 {
-  "naam": "Tournament",
+  "name": "Tournament API with apiDoc",
   "version": "1.0.0",
-  "description": "API docs",
-  "title": "Projects API",
-  "url": "http://localhost:9000/"
+  "description": "API documentation for Tournament application made with Koa.",
+  "title": "Tournament API Documentation",
+  "url": "http://localhost:9000/",
+  "src": "./src/rest",
+  "dest": "./apidoc",
+  "template": "node_modules/apidoc/template", 
+  "verbose": true, 
+  "exclude": ["test", "tests"]
 }
