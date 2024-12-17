@@ -5,9 +5,6 @@ import koaCors from '@koa/cors';
 import { getLogger } from './logging';
 import ServiceError from './serviceError';
 import koaHelmet from 'koa-helmet';
-import { koaSwagger } from 'koa2-swagger-ui';
-import swaggerJsdoc from 'swagger-jsdoc';
-import swaggerOptions from '../../Swagger.config';
 
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
 const CORS_MAX_AGE = config.get<number>('cors.maxAge'); 
@@ -102,19 +99,6 @@ export default function installMiddelware(app:KoaApplication){
       ctx.body = errorBody;
     }
   });
-
-  if (isDevelopment) {
-    const spec = swaggerJsdoc(swaggerOptions) as Record<string, unknown>;
-    
-    app.use(
-      koaSwagger({
-        routePrefix: '/swagger',
-        specPrefix: '/swagger.json',
-        exposeSpec: true,
-        swaggerOptions: { spec },
-      }),
-    );
-  }
   
   // // 👇 9
   app.use(async (ctx, next) => {
