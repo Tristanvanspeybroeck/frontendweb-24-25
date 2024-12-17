@@ -16,55 +16,26 @@ export default (app: KoaApplication) => {
   });
 
   /**
- * @swagger
- * components:
- *  schemas:
- *    Base:
- *      properties:
- *          id:
- *            type: integer
- *            format: "int32"
- *      required: 
- *        -id 
- */
+   * @apiDefine Base
+   * @apiSuccess {Integer} id Unique identifier for the item.
+   */
 
   /**
- * @swagger
- * components:
- *   parameters:
- *     idParam:
- *       in: path
- *       name: id
- *       description: Id of the item to fetch/update/delete
- *       required: true
- *       schema:
- *         type: integer
- *         format: "int32"
- */
+   * @api {get} /api/:id Get Item
+   * @apiName GetItem
+   * @apiGroup Item
+   * @apiParam {Integer} id The ID of the item to fetch.
+   * @apiSuccess {Object} item The requested item.
+   * @apiError (Error 400) BadRequest You provided invalid data.
+   * @apiError (Error 401) Unauthorized You need to be authenticated to access this resource.
+   * @apiError (Error 403) Forbidden You don't have access to this resource.
+   * @apiError (Error 404) NotFound The requested resource could not be found.
+   */
 
   /**
- * @swagger
- * components:
- *  securitySchemes:
- *    bearerAuth: # arbitrary name for the security scheme
- *      type: http
- *      scheme: bearer
- *      bearerFormat: JWT # optional, arbitrary value for documentation purposes
- */
-
-  /**
- * @swagger
- * components:
- *   responses:
- *     400BadRequest:
- *       description: You provided invalid data
- *     401Unauthorized:
- *       description: You need to be authenticated to access this resource
- *     403Forbidden:
- *       description: You don't have access to this resource
- *     404NotFound:
- *       description: The requested resource could not be found
- */
+   * @apiDefine AuthHeader
+   * @apiHeader {String} Authorization Bearer token for authentication.
+   */
 
   installTournamentRouter(router);
   installMemberRouter(router);
