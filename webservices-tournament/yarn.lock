@@ -6135,12 +6135,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"koa-helmet@npm:^7.1.0":
-  version: 7.1.0
-  resolution: "koa-helmet@npm:7.1.0"
+"koa-helmet@npm:^8.0.1":
+  version: 8.0.1
+  resolution: "koa-helmet@npm:8.0.1"
   peerDependencies:
     helmet: ">= 6"
-  checksum: 10c0/48c4c7ebd59960230c37a4ed545a5a54867f6ddba23d932b897e8d7c4f66848471f35ade547320851b0f6c9ad2c03838a2fd59dd033104299ad735f8408b48bf
+  checksum: 10c0/21ec916ce30bbc239bc9c909941f075d53ec2e1c806fad4b7da2e6f53a0002535c5965b93a7be61c5517fd15d1aad1de1b013369008f53680301750604cff6e1
   languageName: node
   linkType: hard
 
@@ -8898,7 +8898,7 @@ __metadata:
     jsonwebtoken: "npm:^9.0.2"
     koa: "npm:^2.15.3"
     koa-bodyparser: "npm:^4.4.1"
-    koa-helmet: "npm:^7.1.0"
+    koa-helmet: "npm:^8.0.1"
     koa2-swagger-ui: "npm:^5.11.0"
     prisma: "npm:^5.21.1"
     supertest: "npm:^7.0.0"
