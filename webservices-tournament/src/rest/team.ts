@@ -174,7 +174,7 @@ getTeamsById.validationSheme = {
  * 
  * @apiParam {Number} id The unique ID of the team to be updated.
  * 
- * @apiParam {String} name The new name for the team (3-30 characters).
+ * @apiBody {String} name The new name for the team (3-30 characters).
  * 
  * @apiSuccess {Number} id The unique ID of the updated team.
  * @apiSuccess {String} name The updated name of the team.
