@@ -1,6 +1,6 @@
 # Examenopdracht Front-end Web Development & Web Services
 
-> Schrap hierboven eventueel wat niet past
+<!-- > Schrap hierboven eventueel wat niet past -->
 
 - Student: Tristan Van Speybroeck
 - Studentennummer: 202300368
@@ -47,7 +47,11 @@ AUTH_JWT_SECRET=<YOUR-JWT-SECRET>
 - Run the migrations: `yarn migrate:dev`
 - Start the development server: `yarn start:dev`
 
-> Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
+<!-- > Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...) -->
+
+### Documentation
+
+To see the documention apiDoc online preform the command `yarn grunt`.
 
 ## Testen
 
@@ -64,4 +68,4 @@ This server will create the given database when the server is started.
   - This will generate a coverage report in the `__tests__/coverage` folder.
   - Open `__tests__/coverage/lcov-report/index.html` in your browser to see the coverage report.
   
-> Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...)
+<!-- > Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...) -->
