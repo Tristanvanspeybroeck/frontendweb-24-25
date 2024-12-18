@@ -25,20 +25,20 @@ import type { checkMemberOutOfTournamentResponse, GetAllMembersInTournamentRespo
  * @apiName GetAllTournaments
  * @apiGroup Tournaments
  * @apiVersion 1.0.0
- * @apiDescription Haalt een lijst op van alle toernooien.
+ * @apiDescription Retrieves a list of all tournaments.
  *
- * @apiHeader {String} Authorization Bearer-token voor authenticatie (indien nodig).
+ * @apiHeader {String} Authorization Bearer token for authentication (if required).
  *
- * @apiSuccess {Object[]} items Lijst van toernooien.
- * @apiSuccess {Number} items.id Uniek ID van het toernooi.
- * @apiSuccess {Object} items.maker Maker van het toernooi.
- * @apiSuccess {Number} items.maker.id ID van de maker.
- * @apiSuccess {String} items.maker.name Naam van de maker.
- * @apiSuccess {String} items.name Naam van het toernooi.
- * @apiSuccess {String} items.description Beschrijving van het toernooi.
- * @apiSuccess {String} items.game Naam van het spel dat gespeeld wordt.
- * @apiSuccess {Number} items.priceMoney Prijzengeld van het toernooi.
- * @apiSuccess {String} items.date Datum en tijd van het toernooi (ISO-formaat).
+ * @apiSuccess {Object[]} items List of tournaments.
+ * @apiSuccess {Number} items.id Unique ID of the tournament.
+ * @apiSuccess {Object} items.maker Maker of the tournament.
+ * @apiSuccess {Number} items.maker.id ID of the maker.
+ * @apiSuccess {String} items.maker.name Name of the maker.
+ * @apiSuccess {String} items.name Name of the tournament.
+ * @apiSuccess {String} items.description Description of the tournament.
+ * @apiSuccess {String} items.game Name of the game being played.
+ * @apiSuccess {Number} items.priceMoney Prize money of the tournament.
+ * @apiSuccess {String} items.date Date and time of the tournament (ISO format).
  *
  * @apiSuccessExample {json} Success-Response:
  * HTTP/1.1 200 OK
@@ -71,7 +71,7 @@ import type { checkMemberOutOfTournamentResponse, GetAllMembersInTournamentRespo
  *   ]
  * }
  *
- * @apiError (Error 400) BAD_REQUEST Validatiefout in de request (indien van toepassing).
+ * @apiError (Error 400) BAD_REQUEST Validation error in the request (if applicable).
  * @apiErrorExample {json} BAD_REQUEST:
  * HTTP/1.1 400 Bad Request
  * {
@@ -79,7 +79,7 @@ import type { checkMemberOutOfTournamentResponse, GetAllMembersInTournamentRespo
  *   "message": "Invalid query parameters."
  * }
  *
- * @apiError (Error 500) INTERNAL_SERVER_ERROR Onverwachte serverfout.
+ * @apiError (Error 500) INTERNAL_SERVER_ERROR Unexpected server error.
  * @apiErrorExample {json} INTERNAL_SERVER_ERROR:
  * HTTP/1.1 500 Internal Server Error
  * {
@@ -102,20 +102,20 @@ getAllTournaments.validationScheme = null;
  * @apiName GetMyTournaments
  * @apiGroup Tournaments
  * @apiVersion 1.0.0
- * @apiDescription Haalt een lijst op van alle toernooien die door de ingelogde gebruiker zijn aangemaakt.
+ * @apiDescription Retrieves a list of all tournaments created by the logged-in user.
  *
- * @apiHeader {String} Authorization Bearer-token voor authenticatie.
+ * @apiHeader {String} Authorization Bearer token for authentication.
  *
- * @apiSuccess {Object[]} items Lijst van aangemaakte toernooien.
- * @apiSuccess {Number} items.id Uniek ID van het toernooi.
- * @apiSuccess {Object} items.maker Gegevens van de maker.
- * @apiSuccess {Number} items.maker.id ID van de maker.
- * @apiSuccess {String} items.maker.name Naam van de maker.
- * @apiSuccess {String} items.name Naam van het toernooi.
- * @apiSuccess {String} items.description Beschrijving van het toernooi.
- * @apiSuccess {String} items.game Naam van het spel dat gespeeld wordt.
- * @apiSuccess {Number} items.priceMoney Prijzengeld van het toernooi.
- * @apiSuccess {String} items.date Datum en tijd van het toernooi (ISO-formaat).
+ * @apiSuccess {Object[]} items List of tournaments created.
+ * @apiSuccess {Number} items.id Unique ID of the tournament.
+ * @apiSuccess {Object} items.maker Maker information of the tournament.
+ * @apiSuccess {Number} items.maker.id ID of the maker.
+ * @apiSuccess {String} items.maker.name Name of the maker.
+ * @apiSuccess {String} items.name Name of the tournament.
+ * @apiSuccess {String} items.description Description of the tournament.
+ * @apiSuccess {String} items.game Name of the game being played.
+ * @apiSuccess {Number} items.priceMoney Prize money of the tournament.
+ * @apiSuccess {String} items.date Date and time of the tournament (ISO format).
  *
  * @apiSuccessExample {json} Success-Response:
  * HTTP/1.1 200 OK
@@ -148,7 +148,7 @@ getAllTournaments.validationScheme = null;
  *   ]
  * }
  *
- * @apiError (Error 401) UNAUTHORIZED Token ontbreekt of is ongeldig.
+ * @apiError (Error 401) UNAUTHORIZED Token is missing or invalid.
  * @apiErrorExample {json} UNAUTHORIZED:
  * HTTP/1.1 401 Unauthorized
  * {
@@ -156,7 +156,7 @@ getAllTournaments.validationScheme = null;
  *   "message": "You are not logged in or token has expired."
  * }
  *
- * @apiError (Error 500) INTERNAL_SERVER_ERROR Onverwachte serverfout.
+ * @apiError (Error 500) INTERNAL_SERVER_ERROR Unexpected server error.
  * @apiErrorExample {json} INTERNAL_SERVER_ERROR:
  * HTTP/1.1 500 Internal Server Error
  * {
@@ -179,25 +179,25 @@ getMyTournaments.validationScheme = null;
  * @apiName CreateTournament
  * @apiGroup Tournaments
  * @apiVersion 1.0.0
- * @apiDescription Maak een nieuw toernooi aan met de opgegeven gegevens in de request body.
+ * @apiDescription Creates a new tournament with the specified data in the request body.
  *
- * @apiHeader {String} Authorization Bearer-token voor authenticatie.
+ * @apiHeader {String} Authorization Bearer token for authentication.
  *
- * @apiBody {String} name Naam van het toernooi.
- * @apiBody {String} [description] Optionele beschrijving van het toernooi.
- * @apiBody {String} game Naam van het spel dat in het toernooi wordt gespeeld.
- * @apiBody {String} date Datum en tijd van het toernooi (ISO-formaat, moet in de toekomst liggen).
- * @apiBody {Number} [priceMoney] Optioneel bedrag prijzengeld voor het toernooi (moet positief zijn).
+ * @apiBody {String} name Name of the tournament.
+ * @apiBody {String} [description] Optional description of the tournament.
+ * @apiBody {String} game Name of the game played in the tournament.
+ * @apiBody {String} date Date and time of the tournament (ISO format, must be in the future).
+ * @apiBody {Number} [priceMoney] Optional prize money for the tournament (must be positive).
  *
- * @apiSuccess {Number} id Uniek ID van het toernooi.
- * @apiSuccess {String} name Naam van het toernooi.
- * @apiSuccess {String} description Beschrijving van het toernooi.
- * @apiSuccess {String} game Naam van het spel dat wordt gespeeld in het toernooi.
- * @apiSuccess {String} date Datum en tijd van het toernooi (ISO-formaat).
- * @apiSuccess {Number} priceMoney Prijzengeld voor het toernooi (optioneel).
- * @apiSuccess {Object} maker Informatie over de maker van het toernooi.
- * @apiSuccess {Number} maker.id ID van de maker van het toernooi.
- * @apiSuccess {String} maker.name Naam van de maker van het toernooi.
+ * @apiSuccess {Number} id Unique ID of the tournament.
+ * @apiSuccess {String} name Name of the tournament.
+ * @apiSuccess {String} description Description of the tournament.
+ * @apiSuccess {String} game Name of the game played in the tournament.
+ * @apiSuccess {String} date Date and time of the tournament (ISO format).
+ * @apiSuccess {Number} priceMoney Prize money for the tournament (optional).
+ * @apiSuccess {Object} maker Information about the tournament maker.
+ * @apiSuccess {Number} maker.id ID of the tournament maker.
+ * @apiSuccess {String} maker.name Name of the tournament maker.
  *
  * @apiSuccessExample {json} Success-Response:
  * HTTP/1.1 201 Created
@@ -214,8 +214,8 @@ getMyTournaments.validationScheme = null;
  *   "date": "2025-05-08T00:00:00.000Z"
  * }
  *
- * @apiError (Error 400) BAD_REQUEST Onjuiste of ontbrekende gegevens in de request body.
- * @apiError (Error 401) UNAUTHORIZED Gebruiker is niet ingelogd of token is verlopen.
+ * @apiError (Error 400) BAD_REQUEST Incorrect or missing data in the request body.
+ * @apiError (Error 401) UNAUTHORIZED User is not logged in or token has expired.
  *
  * @apiErrorExample {json} BAD_REQUEST:
  * HTTP/1.1 400 Bad Request
@@ -262,19 +262,19 @@ createTournaments.validationScheme = {
  * @apiName GetTournamentById
  * @apiGroup Tournaments
  * @apiVersion 1.0.0
- * @apiDescription Haal een toernooi op op basis van het opgegeven toernooi-ID.
+ * @apiDescription Retrieve a tournament based on the provided tournament ID.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi.
+ * @apiParam {Number} id The unique ID of the tournament.
  *
- * @apiSuccess {Number} id Het ID van het toernooi.
- * @apiSuccess {Object} maker Gegevens over de maker van het toernooi.
- * @apiSuccess {Number} maker.id Het ID van de maker.
- * @apiSuccess {String} maker.name Naam van de maker.
- * @apiSuccess {String} name Naam van het toernooi.
- * @apiSuccess {String} description Beschrijving van het toernooi.
- * @apiSuccess {String} game Het spel dat wordt gespeeld in het toernooi.
- * @apiSuccess {Number} priceMoney Het prijzengeld voor het toernooi.
- * @apiSuccess {String} date Datum en tijd van het toernooi (ISO-formaat).
+ * @apiSuccess {Number} id The ID of the tournament.
+ * @apiSuccess {Object} maker Information about the maker of the tournament.
+ * @apiSuccess {Number} maker.id The ID of the maker.
+ * @apiSuccess {String} maker.name Name of the maker.
+ * @apiSuccess {String} name Name of the tournament.
+ * @apiSuccess {String} description Description of the tournament.
+ * @apiSuccess {String} game The game played in the tournament.
+ * @apiSuccess {Number} priceMoney Prize money for the tournament.
+ * @apiSuccess {String} date Date and time of the tournament (ISO format).
  *
  * @apiSuccessExample {json} Success-Response:
  * HTTP/1.1 200 OK
@@ -291,8 +291,8 @@ createTournaments.validationScheme = {
  *   "date": "2025-06-08T17:00:00.000Z"
  * }
  *
- * @apiError (Error 400) BAD_REQUEST Onjuiste gegevens in de request (bijv. onjuist ID-formaat).
- * @apiError (Error 404) NOT_FOUND Geen toernooi gevonden met het opgegeven ID.
+ * @apiError (Error 400) BAD_REQUEST Incorrect data in the request (e.g., invalid ID format).
+ * @apiError (Error 404) NOT_FOUND No tournament found with the provided ID.
  *
  * @apiErrorExample {json} BAD_REQUEST:
  * HTTP/1.1 400 Bad Request
@@ -325,26 +325,26 @@ getTournamentsById.validationScheme = {
  * @apiName UpdateTournamentById
  * @apiGroup Tournaments
  * @apiVersion 1.0.0
- * @apiDescription Update de details van een bestaand toernooi op basis van het opgegeven toernooi-ID.
+ * @apiDescription Update the details of an existing tournament based on the provided tournament ID.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi dat geüpdatet moet worden.
+ * @apiParam {Number} id The unique ID of the tournament to be updated.
  *
- * @apiBody {String} name Naam van het toernooi.
- * @apiBody {String} [description] Beschrijving van het toernooi (optioneel).
- * @apiBody {String} game Het spel dat wordt gespeeld in het toernooi.
- * @apiBody {Date} date Datum en tijd van het toernooi (ISO-formaat, moet in de toekomst liggen).
- * @apiBody {Number} [priceMoney] Het prijzengeld voor het toernooi (optioneel).
+ * @apiBody {String} name The name of the tournament.
+ * @apiBody {String} [description] Optional description of the tournament.
+ * @apiBody {String} game The game played in the tournament.
+ * @apiBody {Date} date Date and time of the tournament (ISO format, must be in the future).
+ * @apiBody {Number} [priceMoney] Optional prize money for the tournament.
  *
- * @apiSuccess {Number} id Het ID van het toernooi.
- * @apiSuccess {Number} makerID Het ID van de maker van het toernooi.
- * @apiSuccess {String} name Naam van het toernooi.
- * @apiSuccess {String} description Beschrijving van het toernooi.
- * @apiSuccess {String} game Het spel dat wordt gespeeld in het toernooi.
- * @apiSuccess {Number} priceMoney Het prijzengeld voor het toernooi.
- * @apiSuccess {String} date Datum en tijd van het toernooi (ISO-formaat).
- * @apiSuccess {Object} maker Gegevens over de maker van het toernooi.
- * @apiSuccess {Number} maker.id Het ID van de maker.
- * @apiSuccess {String} maker.name Naam van de maker.
+ * @apiSuccess {Number} id The ID of the tournament.
+ * @apiSuccess {Number} makerID The ID of the maker of the tournament.
+ * @apiSuccess {String} name The name of the tournament.
+ * @apiSuccess {String} description The description of the tournament.
+ * @apiSuccess {String} game The game played in the tournament.
+ * @apiSuccess {Number} priceMoney The prize money for the tournament.
+ * @apiSuccess {String} date The date and time of the tournament (ISO format).
+ * @apiSuccess {Object} maker Information about the maker of the tournament.
+ * @apiSuccess {Number} maker.id The ID of the maker.
+ * @apiSuccess {String} maker.name The name of the maker.
  *
  * @apiSuccessExample {json} Success-Response:
  * HTTP/1.1 200 OK
@@ -362,9 +362,9 @@ getTournamentsById.validationScheme = {
  *   }
  * }
  *
- * @apiError (Error 400) VALIDATION_FAILED Fout in de validatie van de ingevoerde gegevens.
- * @apiError (Error 404) NOT_FOUND Geen toernooi gevonden met het opgegeven ID.
- * @apiError (Error 403) FORBIDDEN Je hebt geen toestemming om dit toernooi te bewerken.
+ * @apiError (Error 400) VALIDATION_FAILED Error in the validation of the provided data.
+ * @apiError (Error 404) NOT_FOUND No tournament found with the provided ID.
+ * @apiError (Error 403) FORBIDDEN You do not have permission to edit this tournament.
  *
  * @apiErrorExample {json} VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -414,16 +414,16 @@ updateTournamentsById.validationScheme = {
  * @apiName DeleteTournamentById
  * @apiGroup Tournaments
  * @apiVersion 1.0.0
- * @apiDescription Verwijder een toernooi op basis van het opgegeven toernooi-ID.
- *  Alleen de maker van het toernooi of een geautoriseerde gebruiker kan dit doen.
+ * @apiDescription Delete a tournament based on the provided tournament ID.
+ * Only the maker of the tournament or an authorized user can perform this action.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi dat verwijderd moet worden.
+ * @apiParam {Number} id The unique ID of the tournament to be deleted.
  *
- * @apiSuccess (Success 204) 204 No Content Het toernooi is succesvol verwijderd.
+ * @apiSuccess (Success 204) 204 No Content The tournament was successfully deleted.
  *
- * @apiError (Error 400) VALIDATION_FAILED Fout in de validatie van de ingevoerde gegevens,
- *  bijvoorbeeld als de gebruiker geen maker is van het toernooi.
- * @apiError (Error 404) NOT_FOUND Geen toernooi gevonden met het opgegeven ID.
+ * @apiError (Error 400) VALIDATION_FAILED Validation error in the input data,
+ *  for example if the user is not the maker of the tournament.
+ * @apiError (Error 404) NOT_FOUND No tournament found with the provided ID.
  *
  * @apiErrorExample {json} VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -455,11 +455,11 @@ deleteTournaments.validationScheme = {
  * @apiName GetAllTeamsInTournament
  * @apiGroup TeamTournament
  * @apiVersion 1.0.0
- * @apiDescription Haal alle teams op die zijn ingeschreven voor het opgegeven toernooi.
+ * @apiDescription Retrieve all teams registered for the specified tournament.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi waarvan de teams moeten worden opgehaald.
+ * @apiParam {Number} id The unique ID of the tournament whose teams need to be retrieved.
  *
- * @apiSuccess (Success 200) 200 OK Een lijst met alle teams die zich hebben ingeschreven voor het toernooi.
+ * @apiSuccess (Success 200) 200 OK A list of all teams that have registered for the tournament.
  * 
  * @apiSuccessExample {json} Success Response:
  * HTTP/1.1 200 OK
@@ -473,17 +473,17 @@ deleteTournaments.validationScheme = {
  *   ]
  * }
  *
- * @apiError (Error 400) VALIDATION_FAILED Foutmelding door Joi-validatie.
- * @apiError (Error 404) NOT_FOUND Geen toernooi gevonden met het opgegeven ID.
+ * @apiError (Error 400) VALIDATION_FAILED Error message due to Joi validation failure.
+ * @apiError (Error 404) NOT_FOUND No tournament found with the provided ID.
  *
- * @apiErrorExample {json} Error Response - VALIDATION_FAILED (fout in de `id`):
+ * @apiErrorExample {json} Error Response - VALIDATION_FAILED (invalid `id`):
  * HTTP/1.1 400 Bad Request
  * {
  *   "code": "VALIDATION_FAILED",
  *   "message": "'id' must be a positive number"
  * }
  *
- * @apiErrorExample {json} Error Response - VALIDATION_FAILED (ontbrekende `id`):
+ * @apiErrorExample {json} Error Response - VALIDATION_FAILED (missing `id`):
  * HTTP/1.1 400 Bad Request
  * {
  *   "code": "VALIDATION_FAILED",
@@ -517,12 +517,12 @@ getAllTeamsInTournament.validationScheme = {
  * @apiName GetSpecificTeamByTournamentId
  * @apiGroup TeamTournament
  * @apiVersion 1.0.0
- * @apiDescription Haal een specifiek team op voor een bepaald toernooi op basis van hun team-ID en toernooi-ID.
+ * @apiDescription Retrieve a specific team in a tournament based on the team ID and tournament ID.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi waar het team zich bevindt.
- * @apiParam {Number} teamId Het unieke ID van het team binnen het toernooi.
+ * @apiParam {Number} id The unique ID of the tournament where the team is located.
+ * @apiParam {Number} teamId The unique ID of the team within the tournament.
  *
- * @apiSuccess (Success 200) 200 OK De gegevens van het specifieke team.
+ * @apiSuccess (Success 200) 200 OK The details of the specific team.
  * 
  * @apiSuccessExample {json} Success Response:
  * HTTP/1.1 200 OK
@@ -532,8 +532,8 @@ getAllTeamsInTournament.validationScheme = {
  *   "registrationDate": "2024-11-26T23:00:00.000Z"
  * }
  *
- * @apiError (Error 400) VALIDATION_FAILED Foutmelding door Joi-validatie.
- * @apiError (Error 404) NOT_FOUND Geen team of geen toernooi gevonden met de opgegeven ID's.
+ * @apiError (Error 400) VALIDATION_FAILED Error message due to Joi validation failure.
+ * @apiError (Error 404) NOT_FOUND No team or tournament found with the provided IDs.
  *
  * @apiErrorExample {json} Error Response - VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -542,14 +542,14 @@ getAllTeamsInTournament.validationScheme = {
  *   "message": "'id' and 'teamId' must be positive numbers"
  * }
  *
- * @apiErrorExample {json} Error Response - NOT_FOUND (geen team):
+ * @apiErrorExample {json} Error Response - NOT_FOUND (no team):
  * HTTP/1.1 404 Not Found
  * {
  *   "code": "NOT_FOUND",
  *   "message": "No team with this id exists in the tournament"
  * }
  *
- * @apiErrorExample {json} Error Response - NOT_FOUND (geen toernooi):
+ * @apiErrorExample {json} Error Response - NOT_FOUND (no tournament):
  * HTTP/1.1 404 Not Found
  * {
  *   "code": "NOT_FOUND",
@@ -574,25 +574,25 @@ getSpecificTeamByTournamentId.validationScheme = {
  * @apiName RegisterTeamToTournament
  * @apiGroup TeamTournament
  * @apiVersion 1.0.0
- * @apiDescription Registreer een team voor een specifiek toernooi. Alleen teambeheerders of admins kunnen dit doen.
+ * @apiDescription Register a team for a specific tournament. Only team managers or admins can do this.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi waar je het team aan wilt toevoegen.
- * @apiParam {Number} teamId Het unieke ID van het team dat je wilt registreren in het toernooi.
+ * @apiParam {Number} id The unique ID of the tournament to which the team should be added.
+ * @apiParam {Number} teamId The unique ID of the team you want to register in the tournament.
  *
- * @apiSuccess (Success 201) 201 Created Het team is succesvol geregistreerd in het toernooi.
+ * @apiSuccess (Success 201) 201 Created The team has been successfully registered in the tournament.
  *
  * @apiSuccessExample {json} Success Response:
  * HTTP/1.1 201 Created
  * {
  *   "id": 3,
- *   "name": "Harde kern",
+ *   "name": "Hard Core",
  *   "registrationDate": "2024-12-17T15:47:24.903Z"
  * }
  *
- * @apiError (Error 400) VALIDATION_FAILED Foutmelding door Joi-validatie.
- * @apiError (Error 403) FORBIDDEN Het lid heeft geen toestemming om dit team te beheren.
- * @apiError (Error 409) CONFLICT Het team is al geregistreerd in het toernooi.
- * @apiError (Error 404) NOT_FOUND Het toernooi of team bestaat niet.
+ * @apiError (Error 400) VALIDATION_FAILED Error message due to Joi validation failure.
+ * @apiError (Error 403) FORBIDDEN The member does not have permission to manage this team.
+ * @apiError (Error 409) CONFLICT The team is already registered in the tournament.
+ * @apiError (Error 404) NOT_FOUND The tournament or team does not exist.
  *
  * @apiErrorExample {json} Error Response - VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -615,14 +615,14 @@ getSpecificTeamByTournamentId.validationScheme = {
  *   "message": "This team is already part of the tournament"
  * }
  *
- * @apiErrorExample {json} Error Response - NOT_FOUND (geen team):
+ * @apiErrorExample {json} Error Response - NOT_FOUND (no team):
  * HTTP/1.1 404 Not Found
  * {
  *   "code": "NOT_FOUND",
  *   "message": "No tournament with this id exists"
  * }
  *
- * @apiErrorExample {json} Error Response - NOT_FOUND (geen toernooi):
+ * @apiErrorExample {json} Error Response - NOT_FOUND (no tournament):
  * HTTP/1.1 404 Not Found
  * {
  *   "code": "NOT_FOUND",
@@ -652,19 +652,20 @@ registerTeamToTournament.validationScheme = {
  * @apiName CheckTeamOutOfTournament
  * @apiGroup TeamTournament
  * @apiVersion 1.0.0
- * @apiDescription Verwijder een team uit een toernooi. Alleen teambeheerders of admins kunnen dit doen.
+ * @apiDescription Remove a team from a tournament. Only team managers or admins can do this.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi van waaruit je het team wilt verwijderen.
- * @apiParam {Number} teamId Het unieke ID van het team dat je wilt verwijderen uit het toernooi.
+ * @apiParam {Number} id The unique ID of the tournament from which you want to remove the team.
+ * @apiParam {Number} teamId The unique ID of the team you want to remove from the tournament.
  *
- * @apiSuccess (Success 200) 200 OK Het team is succesvol verwijderd uit het toernooi.
+ * @apiSuccess (Success 200) 200 OK The team has been successfully removed from the tournament.
  *
  * @apiSuccessExample {json} Success Response:
  * HTTP/1.1 200 OK
  *
- * @apiError (Error 400) VALIDATION_FAILED Foutmelding door Joi-validatie.
- * @apiError (Error 403) FORBIDDEN Het lid heeft geen toestemming om dit team te beheren.
- * @apiError (Error 404) NOT_FOUND Het toernooi of team bestaat niet of het team is niet geregistreerd in het toernooi.
+ * @apiError (Error 400) VALIDATION_FAILED Error message due to Joi validation failure.
+ * @apiError (Error 403) FORBIDDEN The member does not have permission to manage this team.
+ * @apiError (Error 404) NOT_FOUND The tournament or team does 
+ * not exist or the team is not registered in the tournament.
  *
  * @apiErrorExample {json} Error Response - VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -680,14 +681,14 @@ registerTeamToTournament.validationScheme = {
  *   "message": "You do not have permission to manage this team"
  * }
  *
- * @apiErrorExample {json} Error Response - NOT_FOUND (geen team):
+ * @apiErrorExample {json} Error Response - NOT_FOUND (no team):
  * HTTP/1.1 404 Not Found
  * {
  *   "code": "NOT_FOUND",
  *   "message": "No tournament with this id exists"
  * }
  *
- * @apiErrorExample {json} Error Response - NOT_FOUND (team niet geregistreerd):
+ * @apiErrorExample {json} Error Response - NOT_FOUND (team not registered):
  * HTTP/1.1 404 Not Found
  * {
  *   "code": "NOT_FOUND",
@@ -718,11 +719,11 @@ checkTeamOutOfTournament.validationScheme = {
  * @apiName GetAllMembersInTournament
  * @apiGroup MemberTournament
  * @apiVersion 1.0.0
- * @apiDescription Verkrijg alle leden die zich hebben geregistreerd voor het opgegeven toernooi.
+ * @apiDescription Retrieve all members who have registered for the specified tournament.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi waarvoor je de leden wilt ophalen.
+ * @apiParam {Number} id The unique ID of the tournament for which you want to retrieve the members.
  *
- * @apiSuccess (Success 200) 200 OK De lijst met alle leden van het opgegeven toernooi.
+ * @apiSuccess (Success 200) 200 OK The list of all members for the specified tournament.
  *
  * @apiSuccessExample {json} Success Response:
  * HTTP/1.1 200 OK
@@ -752,8 +753,8 @@ checkTeamOutOfTournament.validationScheme = {
  *   ]
  * }
  *
- * @apiError (Error 400) VALIDATION_FAILED Foutmelding door Joi-validatie.
- * @apiError (Error 404) NOT_FOUND Het opgegeven toernooi bestaat niet.
+ * @apiError (Error 400) VALIDATION_FAILED Error message due to Joi validation failure.
+ * @apiError (Error 404) NOT_FOUND The specified tournament does not exist.
  *
  * @apiErrorExample {json} Error Response - VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -788,12 +789,12 @@ getAllMembersInTournament.validationScheme = {
  * @apiName GetSpecificMemberInTournament
  * @apiGroup MemberTournament
  * @apiVersion 1.0.0
- * @apiDescription Verkrijg specifieke informatie over een lid dat zich heeft geregistreerd voor een toernooi.
+ * @apiDescription Retrieve specific information about a member who has registered for a tournament.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi waarvoor je de gegevens van het lid wilt ophalen.
- * @apiParam {Number} memberId Het unieke ID van het lid binnen het toernooi.
+ * @apiParam {Number} id The unique ID of the tournament for which you want to retrieve the member's information.
+ * @apiParam {Number} memberId The unique ID of the member within the tournament.
  *
- * @apiSuccess (Success 200) 200 OK De gegevens van het opgegeven lid in het toernooi.
+ * @apiSuccess (Success 200) 200 OK The details of the specified member in the tournament.
  *
  * @apiSuccessExample {json} Success Response:
  * HTTP/1.1 200 OK
@@ -805,8 +806,8 @@ getAllMembersInTournament.validationScheme = {
  *   "registrationDate": "2024-11-20T12:00:00.000Z"
  * }
  *
- * @apiError (Error 400) VALIDATION_FAILED Foutmelding door Joi-validatie.
- * @apiError (Error 404) NOT_FOUND Het opgegeven lid of toernooi bestaat niet.
+ * @apiError (Error 400) VALIDATION_FAILED Error message due to Joi validation failure.
+ * @apiError (Error 404) NOT_FOUND The specified member or tournament does not exist.
  *
  * @apiErrorExample {json} Error Response - VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -847,11 +848,11 @@ getSpecificMemberInTournament.validationScheme = {
  * @apiName RegisterMemberInTournament
  * @apiGroup MemberTournament
  * @apiVersion 1.0.0
- * @apiDescription Registreer een lid voor een specifiek toernooi.
+ * @apiDescription Register a member for a specific tournament.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi waarin je het lid wilt registreren.
+ * @apiParam {Number} id The unique ID of the tournament in which you want to register the member.
  *
- * @apiSuccess (Success 201) 201 Created De gegevens van het lid na succesvolle registratie in het toernooi.
+ * @apiSuccess (Success 201) 201 Created The details of the member after successful registration in the tournament.
  *
  * @apiSuccessExample {json} Success Response:
  * HTTP/1.1 201 Created
@@ -863,9 +864,9 @@ getSpecificMemberInTournament.validationScheme = {
  *   "registrationDate": "2024-11-20T12:00:00.000Z"
  * }
  *
- * @apiError (Error 400) VALIDATION_FAILED Foutmelding door Joi-validatie.
- * @apiError (Error 404) NOT_FOUND Het opgegeven toernooi bestaat niet.
- * @apiError (Error 401) UNAUTHORIZED Foutmelding door verlopen of niet ingelogde sessie.
+ * @apiError (Error 400) VALIDATION_FAILED Error message due to Joi validation failure.
+ * @apiError (Error 404) NOT_FOUND The specified tournament does not exist.
+ * @apiError (Error 401) UNAUTHORIZED Error message due to expired or not logged-in session.
  *
  * @apiErrorExample {json} Error Response - VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -905,25 +906,26 @@ registerMemberInTournament.validationScheme = {
 };
 
 /**
- * @api {post} /tournaments/:id/members/checkout Check Member Out of Tournament
+ * @api {delete} /tournaments/:id/members/:memberId Check Member Out of Tournament
  * @apiName CheckMemberOutOfTournament
  * @apiGroup MemberTournament
  * @apiVersion 1.0.0
- * @apiDescription Verwijder een lid uit een specifiek toernooi.
+ * @apiDescription Remove a member from a specific tournament.
  *
- * @apiParam {Number} id Het unieke ID van het toernooi waar het lid uit verwijderd moet worden.
+ * @apiParam {Number} id The unique ID of the tournament from which the member should be removed.
+ * @apiParam {Number} memberId The unique ID of the member to be removed from the tournament.
  *
- * @apiSuccess (Success 200) 200 OK Bevestiging dat het lid succesvol uit het toernooi is verwijderd.
+ * @apiSuccess (Success 200) 200 OK Confirmation that the member has been successfully removed from the tournament.
  *
  * @apiSuccessExample {json} Success Response:
  * HTTP/1.1 200 OK
  * {
- *   "message": "Member succesfully checked out of tournament"
+ *   "message": "Member successfully checked out of tournament"
  * }
  *
- * @apiError (Error 400) VALIDATION_FAILED Foutmelding door Joi-validatie.
- * @apiError (Error 404) NOT_FOUND Het opgegeven toernooi of lid bestaat niet.
- * @apiError (Error 401) UNAUTHORIZED Foutmelding door verlopen of niet ingelogde sessie.
+ * @apiError (Error 400) VALIDATION_FAILED Error message due to Joi validation failure.
+ * @apiError (Error 404) NOT_FOUND The specified tournament or member does not exist.
+ * @apiError (Error 401) UNAUTHORIZED Error message due to expired or not logged-in session.
  *
  * @apiErrorExample {json} Error Response - VALIDATION_FAILED:
  * HTTP/1.1 400 Bad Request
@@ -932,14 +934,14 @@ registerMemberInTournament.validationScheme = {
  *   "message": "'id' must be a positive integer"
  * }
  *
- * @apiErrorExample {json} Error Response - NOT_FOUND (Toernooi):
+ * @apiErrorExample {json} Error Response - NOT_FOUND (Tournament):
  * HTTP/1.1 404 Not Found
  * {
  *   "code": "NOT_FOUND",
  *   "message": "No tournament with this id exists"
  * }
  *
- * @apiErrorExample {json} Error Response - NOT_FOUND (Lid):
+ * @apiErrorExample {json} Error Response - NOT_FOUND (Member):
  * HTTP/1.1 404 Not Found
  * {
  *   "code": "NOT_FOUND",
