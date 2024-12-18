@@ -773,8 +773,6 @@ checkTeamOutOfTournament.validationScheme = {
 
 const getAllMembersInTournament = async (ctx: KoaContext<GetAllMembersInTournamentResponse,IdParams>) => {
   const tournamentId = ctx.params.id;
-  await TeamService.checkIfTournamentExists(Number(tournamentId));
-
   ctx.body = await MemberService.GetAllMembersInTournament(tournamentId);
 };
 
@@ -831,8 +829,6 @@ getAllMembersInTournament.validationScheme = {
 
 const getSpecificMemberInTournament = async (ctx: KoaContext<GetSpecificMemberInTournamentResponse, IdParams>) => {
   const {id: tournamentId, memberId} = ctx.params;
-  await TeamService.checkIfTournamentExists(Number(tournamentId));
-
   ctx.body = await MemberService.GetSpecificMemberInTournament(Number(tournamentId),Number(memberId));
 };
 
@@ -893,7 +889,6 @@ getSpecificMemberInTournament.validationScheme = {
 const registerMemberInTournament = async (ctx: KoaContext<RegisterMemberInTournamentResponse,IdParams>) => {
   const tournId = ctx.params.id;
   const memberId = ctx.state.session.memberId;
-  await TeamService.checkIfTournamentExists(Number(tournId));
 
   ctx.status = 201;
   ctx.body = await MemberService.registerMemberInTournament(Number(tournId), memberId);
@@ -959,7 +954,6 @@ registerMemberInTournament.validationScheme = {
 const checkMemberOutOfTournament = async (ctx: KoaContext<checkMemberOutOfTournamentResponse, IdParams>) => {
   const tournId = ctx.params.id;
   const memberId = ctx.state.session.memberId;
-  await TeamService.checkIfTournamentExists(Number(tournId));
 
   ctx.body = await MemberService.checkMemberOutOfTournament(Number(tournId),memberId);
 };

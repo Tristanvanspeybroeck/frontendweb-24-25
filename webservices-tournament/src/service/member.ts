@@ -15,7 +15,7 @@ import type { Member, MemberUpdateInput, PublicMember, MemberCreateInput,
   checkMemberOutOfTournamentResponse,
   RegisterMemberInTeamResponse} from '../types/member';
 import handleDBError from './_handleDBError';
-import { checkIfMemberCanManageTeam } from './team';
+import { checkIfMemberCanManageTeam, checkIfTournamentExists } from './team';
 // const MEMBERTEAM_SELECT = {
 //   id: true,
 //   name: true,
@@ -489,6 +489,8 @@ const checkIfMemberIsLastAdminInSpecificTeam = async (teamID: number): Promise<v
 //MemberTournament
 export async function GetAllMembersInTournament(tournamentID: number): Promise<GetAllMembersInTournamentResponse> {
   try {
+
+    await checkIfTournamentExists(tournamentID);
     const memberTournamnts = await prisma.memberTournament.findMany({
       where: {
         tournamentID,
@@ -515,6 +517,7 @@ export async function GetAllMembersInTournament(tournamentID: number): Promise<G
 export async function GetSpecificMemberInTournament(tournamentID:number, memberID: number): 
 Promise<GetSpecificMemberInTournamentResponse> {
   try {
+    await checkIfTournamentExists(tournamentID);
     const existingMember = await prisma.member.findFirst({
       where: {
         id: memberID,
@@ -555,6 +558,8 @@ export const registerMemberInTournament = async (
   memberID: number,
 ): Promise<RegisterMemberInTournamentResponse> => {
   try {
+    await checkIfTournamentExists(tournamentID);
+
     const existingMemberTournament = await prisma.memberTournament.findFirst({
       where: {
         tournamentID,
@@ -601,6 +606,7 @@ Promise<checkMemberOutOfTournamentResponse> => {
     // if(!exsistingMember){
     //   throw ServiceError.notFound('No member found with this id');
     // }
+    await checkIfTournamentExists(tournamentID);
 
     const existingMemberTournament = await prisma.memberTournament.findFirst({
       where: {
