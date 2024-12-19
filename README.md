@@ -1,7 +1,5 @@
 # Examenopdracht Front-end Web Development & Web Services
 
-<!-- > Schrap hierboven eventueel wat niet past -->
-
 - Student: Tristan Van Speybroeck
 - Studentennummer: 202300368
 - E-mailadres: <mailto:tristan.vanspeybroeck@student.hogent.be>
@@ -15,23 +13,21 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 - [MySQL v8](https://dev.mysql.com/downloads/windows/installer/8.0.html)
 - [MySQL Workbench](https://dev.mysql.com/downloads/workbench/)
 
-> Vul eventueel aan
-
 ## Front-end
 
 ## Opstarten
 
-> Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
+(Dit wordt gegeven in augustus wanneer ik frontend maak.)
 
 ## Testen
 
-> Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...)
+(Dit wordt gegeven in augustus wanneer ik frontend maak.)
 
 ## Back-end
 
 ## Opstarten
 
-Create a `.env` (development) or `.env.test` (testing) file with the following template.
+Create a `.env` (development) or `.env.test` (testing) file with the following template in de root of the directory webservices-tournament.
 Complete the environment variables with your secrets, credentials, etc.
 
 ```bash
@@ -47,11 +43,9 @@ AUTH_JWT_SECRET=<YOUR-JWT-SECRET>
 - Run the migrations: `yarn migrate:dev`
 - Start the development server: `yarn start:dev`
 
-<!-- > Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...) -->
-
 ### Documentation
 
-To see the documention apiDoc online preform the command `yarn grunt`.
+To see the documention (`apiDoc`) online preform the command `yarn grunt`.
 
 ## Testen
 
@@ -68,4 +62,3 @@ This server will create the given database when the server is started.
   - This will generate a coverage report in the `__tests__/coverage` folder.
   - Open `__tests__/coverage/lcov-report/index.html` in your browser to see the coverage report.
   
-<!-- > Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...) -->
