@@ -214,7 +214,7 @@ De hoofdmap bevat alle belangrijke onderdelen van de applicatie en is georganise
   - **`service/`**: Bevat de businesslogica van de applicatie, die de controllers ondersteunt.
   - **`types/`**: Bevat alle TypeScript-typen en interfaces voor consistentie.
 
-  ### 2. Bestanden in de hoofdmap
+  ### 2. Bestanden in de `src/` map
 
 Naast de mappenstructuur bevat de hoofdmap van het project ook enkele belangrijke bestanden die de initiatie van de applicatie regelen:
 
