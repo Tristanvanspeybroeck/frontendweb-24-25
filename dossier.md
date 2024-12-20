@@ -143,9 +143,9 @@ Leden kunnen daarnaast teams aanmaken en beheren. Ze kunnen zichzelf inschrijven
 
 #### Repositorylaag
 
-- niet van toepassing [ ] definieert één repository per entiteit - indien van toepassing
-- niet van toepassing [ ] mapt OO-rijke data naar relationele tabellen en vice versa - indien van toepassing
-- niet van toepassing [ ] er worden kindrelaties opgevraagd (m.b.v. JOINs) - indien van toepassing
+- [ ] definieert één repository per entiteit - indien van toepassing (niet van toepassing)
+- [ ] mapt OO-rijke data naar relationele tabellen en vice versa - indien van toepassing (niet van toepassing)
+- [ ] er worden kindrelaties opgevraagd (m.b.v. JOINs) - indien van toepassing (niet van toepassing)
 
 #### Servicelaag met een zekere complexiteit
 
