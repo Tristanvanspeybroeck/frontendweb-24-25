@@ -27,38 +27,37 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 
 ## Opstarten
 
-Create a `.env` (development) or `.env.test` (testing) file with the following template in de root of the directory webservices-tournament.
-Complete the environment variables with your secrets, credentials, etc.
+- Maak allereerst een `.env` (development) of `.env.test` (testing) bestand aan in de root van de map webservices-tournament met de hieronder gezette code. Vul vervolgens de gecapitaliseerde gegevens tussen "< >" aan met de eigen overeenkomende gegevens in uw `.env` of `.env.test` bestand aan.
 
-```bash
+```
 NODE_ENV=development
 DATABASE_URL=mysql://<USERNAME>:<PASSWORD>@localhost:3306/<DATABASE_NAME>
 AUTH_JWT_SECRET=<YOUR-JWT-SECRET>
 ```
 
 ### Development
-- Enable Corepack: `corepack enable`
-- Install all dependencies: `yarn`
-- Make sure a `.env` exists (see above)
-- Run the migrations: `yarn migrate:dev`
+
+- Naar de juiste map navigeren: `cd .\webservices-tournament\`
+- Installeer alle dependencies van het project: `yarn`
+- Zorg ervoor dat er zeker een `.env` bestand bestaat (zoals hierboven wordt uitgelegd).
+- Voer de migraties uit: `yarn migrate:dev`
 - Start the development server: `yarn start:dev`
 
-### Documentation
+### Documentatie
 
-To see the documention (`apiDoc`) online preform the command `yarn grunt`.
+indien u de bijhorende apiDoc documentatie wilt raadplegen om extra verduidelijkingen bij de API calls van de web-applicatie te verkrijgen, voert u het commando `yarn grunt` uit.
 
 ## Testen
 
-This server will create the given database when the server is started.
-
-- Enable Corepack: `corepack enable`
-- Install all dependencies: `yarn`
-- Make sure `.env.test` exists (see above)
-- Run the migrations: `yarn migrate:test`
-- Run the tests: `yarn test`
-  - This will start a new server for each test suite that runs, you won't see any output as logging is disabled to make output more clean.
-  - The user suite will take 'long' (around 6s) to complete, this is normal as many cryptographic operations are being performed.
-- Run the tests with coverage: `yarn test:coverage`
-  - This will generate a coverage report in the `__tests__/coverage` folder.
-  - Open `__tests__/coverage/lcov-report/index.html` in your browser to see the coverage report.
+- Naar de juiste map navigeren: `cd .\webservices-tournament\`
+- Installeer alle dependencies van het project: `yarn`
+- Zorg ervoor dat er zeker een `.env.test` bestand bestaat (zoals hierboven wordt uitgelegd).
+- Voer de migraties uit: `yarn migrate:test`
+- Voer de testen uit: `yarn test`
+  - Telkens een testsuite uitgevoerd wordt zal een nieuwe server opgestart worden. U zal geen output zien, aangezien logging is uitgeschakeld om de output overzichtelijker te maken.
+  - De gebruikerssuite zal iets langer duren (ongeveer 6 seconden) voor deze volbracht wordt. Dit is normaal, aangezien er veel cryptografische bewerkingen worden uitgevoerd.
+  - Ook de projectsuite kan iets langer duren (ook ongeveer 6 seconden), dit is volkomen normaal.
+- Indien u de testen met dekking wil uitvoeren gebruikt u het commando: `yarn test:coverage`
+  - Hierdoor zal u een dekkingsrapport verkrijgen in de map: `__tests__/coverage`
+  - U kan het dekkingsrapport in uw browser bekijken door het bestand `__tests__/coverage/lcov-report/index.html` te openen.
   
