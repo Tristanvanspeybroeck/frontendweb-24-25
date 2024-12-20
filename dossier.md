@@ -3,7 +3,7 @@
 - Student: Tristan Van Speybroeck
 - Studentennummer: 202300368
 - E-mailadres: <mailto:tristan.vanspeybroeck@student.hogent.be>
-- Demo: <https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=fd5ae97c-ebdc-4a59-b989-b24b00fcdf7c>
+- Demo: <https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=3c24bf03-462d-4a9f-a0fa-b24c009f1936>
 - GitHub-repository: <https://github.com/HOGENT-frontendweb/frontendweb-2425-Tristanvanspeybroeck>
 - Front-end Web Development
   - Online versie: geen (voor in augustus)
@@ -253,7 +253,7 @@ Link naar het npm package:
 
 ### Front-end Web Development
 
-(Dit wordt gegeven in augustus wanneer ik frontend maak indien nodig.)
+(Dit wordt gegeven in augustus wanneer ik frontend maak, indien nodig.)
 
 ### Web Services
 
