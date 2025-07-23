@@ -1,14 +1,20 @@
-import Tournament from "../components/tournaments/Tournament";
-import {TOURNAMENT_DATA} from "../api/mock_data";
-import TournametsList from "../components/tournaments/TournamentsList";
+// src/App.jsx
+import { Link } from 'react-router-dom'; // 👈
 
 function App() {
-  // const tourn = TOURNAMENT_DATA[0];
   return (
-    <div >
-      <TournametsList/>
+    <div>
+      <h1>Welkom!</h1>
+      <p>Kies één van de volgende links:</p>
+      <ul>
+        <li>
+          <Link to='/tournaments'>Tournaments</Link> {/* 👈 */}
+        </li>
+        <li>
+          <Link to='/createTournaments'>CreateTournament</Link> {/* 👈 */}
+        </li>
+      </ul>
     </div>
   );
 }
-
 export default App;
