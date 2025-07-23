@@ -8,13 +8,13 @@ const TournametsList = () => {
   const [search, setSearch] = useState(''); 
 
   const filteredTournaments = useMemo(
-    () =>
-      TOURNAMENT_DATA.filter((t) => {
-        console.log('filtering...');
-        return t.name.toLowerCase().includes(search.toLowerCase());
-      }),
-    [search],[tournaments],
-  );
+  () =>
+    tournaments.filter((t) =>
+      t.name.toLowerCase().includes(search.toLowerCase())
+    ),
+  [search, tournaments]
+);
+
 
   const handleDeleteTournament = (id) => {
     setTournaments((tournaments) => tournaments.filter((t) => t.id !== id));
