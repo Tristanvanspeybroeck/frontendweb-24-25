@@ -1,7 +1,7 @@
 // src/App.jsx
 import { Link } from 'react-router-dom'; // 👈
 
-function App() {
+const App = () => {
   return (
     <div>
       <h1>Welkom!</h1>

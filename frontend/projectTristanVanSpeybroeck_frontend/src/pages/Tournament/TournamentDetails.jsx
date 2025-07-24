@@ -1,7 +1,7 @@
 import { useParams } from "react-router"
 import { TOURNAMENT_DATA } from "../../api/mock_data"
 
-function TournamentDetials () { 
+const TournamentDetials = () => { 
 
   const {id} = useParams
   const idAsNum = Number(id)

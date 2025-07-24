@@ -1,6 +1,6 @@
 import TournametsList from "../../components/tournaments/TournamentsList";
 
-function TournametsListPage() {
+const TournametsListPage = () => {
   // const tourn = TOURNAMENT_DATA[0];
   return (
     <div >

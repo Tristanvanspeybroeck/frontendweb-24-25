@@ -1,4 +1,4 @@
-function CreateTournament() {
+const CreateTournament =() => {
  return (
   <div>Create Tournament</div>
  )
