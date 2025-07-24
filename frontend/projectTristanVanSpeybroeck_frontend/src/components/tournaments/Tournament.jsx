@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const dateFormat = new Intl.DateTimeFormat('nl-BE', {
   day: '2-digit',
   month: '2-digit',
@@ -39,7 +41,10 @@ const Tournament = ({ id, name, maker, description = 'No description provided', 
         <button className="btn btn-primary" onClick={handleDelete}>
           Delete
         </button>
-        <button className="btn btn-primary">More Info</button>
+        <button className="btn btn-primary" >
+           <Link to={`/tournaments/${id}`} className="btn btn-primary">More info</Link>
+        </button>
+
       </div>
     </div>
   );

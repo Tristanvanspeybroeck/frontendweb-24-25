@@ -3,10 +3,10 @@ import { TOURNAMENT_DATA } from "../../api/mock_data"
 
 const TournamentDetials = () => { 
 
-  const {id} = useParams
+  const {id} = useParams()
   const idAsNum = Number(id)
 
-  const tournament = TOURNAMENT_DATA.find(p => p.id = idAsNum)
+  const tournament = TOURNAMENT_DATA.find(p => p.id === idAsNum)
 
   if(!tournament){
     return (

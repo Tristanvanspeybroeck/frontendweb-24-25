@@ -7,8 +7,12 @@ import TournamentDetails from './pages/Tournament/TournamentDetails.jsx';
 import './index.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'; // 👈
 import TournametsList from './pages/Tournament/TournamentsList.jsx';
+import Layout from './pages/Layout.jsx';
 
 const router = createBrowserRouter([
+  {
+  element: <Layout/>,
+  children: [
   {
     path: '/',
     element: <App />,
@@ -29,6 +33,7 @@ const router = createBrowserRouter([
   { path: 'createTournaments', element: <CreateTournament/> },
   { path: '*', element: <NotFound /> },
 
+  ]},
 ]);
 
 createRoot(document.getElementById('root')).render(
