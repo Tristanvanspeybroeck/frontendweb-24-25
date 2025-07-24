@@ -1,4 +1,4 @@
-import TournametsList from "../components/tournaments/TournamentsList";
+import TournametsList from "../../components/tournaments/TournamentsList";
 
 function TournametsListPage() {
   // const tourn = TOURNAMENT_DATA[0];
