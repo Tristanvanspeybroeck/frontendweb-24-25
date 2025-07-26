@@ -1,11 +1,21 @@
 import { TOURNAMENT_DATA } from "../../api/mock_data";
 import Tournament from "./Tournament";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import * as tournamentApi from '../../api/tournaments'
 
 const TournametsList = () => {
-  const [tournaments, setTournaments] = useState(TOURNAMENT_DATA);
+  const [tournaments, setTournaments] = useState([]);
   const [text, setText] = useState('');
   const [search, setSearch] = useState(''); 
+
+  useEffect(() => {
+    const fetchTournaments = async () => {
+      const data = await tournamentApi.getAll();
+      setTournaments(data)
+    };
+    fetchTournaments();
+
+  }, [])
 
   const filteredTournaments = useMemo(
   () =>
