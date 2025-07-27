@@ -17,7 +17,12 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 
 ## Opstarten
 
-(Dit wordt gegeven in augustus wanneer ik frontend maak.)
+- Maak allereerst een `.env` (development) of `.env.test` (testing) bestand aan in de root van de map projectTristanVanSpeybroeck_frontend met de hieronder gezette code. Pas vervolgens de link aan indiend nodig.
+
+```
+VITE_API_URL='http://localhost:9000/api'
+
+```
 
 ## Testen
 

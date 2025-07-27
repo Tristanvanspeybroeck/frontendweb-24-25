@@ -2,20 +2,21 @@ import { useState, useMemo} from 'react';
 import TournametsList from "../../components/tournaments/TournamentsList";
 import AsyncData from '../../components/AsyncData';
 import useSWR from 'swr';
-import { getAll } from '../../api';
+import { getAll, deleteById } from '../../api';
+import useSWRMutation from 'swr/mutation'; 
 
 export default function TournametsListPage (){
-  // const [tournaments, setTournaments] = useState([]);
   const [text, setText] = useState('');
   const [search, setSearch] = useState('');
-  // const [loading, setLoading] = useState(true);
-  // const [error, setError] = useState(null);
-
   const {
     data: tournaments = [],
     isLoading,
     error,
   } = useSWR('tournaments', getAll)
+  const { trigger: deleteTournament, error: deleteError } = useSWRMutation( 
+    'tournaments',
+    deleteById,
+  );
 
     const filteredTournaments = useMemo(
     () =>
@@ -47,9 +48,9 @@ export default function TournametsListPage (){
       </div>
 
       <div className='mt-4'>
-        <AsyncData loading={isLoading} error={error}>
+        <AsyncData loading={isLoading} error={error || deleteError}>
           {!error ? (
-            <TournametsList tournaments={filteredTournaments} />
+            <TournametsList tournaments={filteredTournaments} onDelete={deleteTournament} />
           ) : null}
         </AsyncData>
       </div>

@@ -13,7 +13,8 @@ const amountFormat = new Intl.NumberFormat('nl-BE', {
   minimumFractionDigits: 2,
 });
 
-const Tournament = ({ id, name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, onDelete = (f) => f }) => {
+function Tournament ({ id, name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, onDelete}){
+  
   const handleDelete = () => {
     onDelete(id);
   };
