@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import Button from '@mui/material/Button'
+import DeleteIcon from '@mui/icons-material/Delete';
+
 
 const dateFormat = new Intl.DateTimeFormat('nl-BE', {
   day: '2-digit',
@@ -13,8 +16,8 @@ const amountFormat = new Intl.NumberFormat('nl-BE', {
   minimumFractionDigits: 2,
 });
 
-function Tournament ({ id, name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, onDelete}){
-  
+function Tournament({ id, name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, onDelete }) {
+
   const handleDelete = () => {
     onDelete(id);
   };
@@ -39,13 +42,15 @@ function Tournament ({ id, name, maker, description = 'No description provided',
           <dt>Maker:</dt>
           <dd>{maker?.name || 'Unknown'}</dd>
         </dl>
-        <button className="btn btn-primary" onClick={handleDelete}>
+        <Button onClick={handleDelete} color="error" startIcon={<DeleteIcon />}>
           Delete
-        </button>
-        <button className="btn btn-primary" >
-           <Link to={`/tournaments/${id}`} className="btn btn-primary">More info</Link>
-        </button>
-
+        </Button>
+        <Button
+          variant="contained"
+          component={Link}
+          to={`/tournaments/${id}`}>
+          More info
+        </Button>
       </div>
     </div>
   );
