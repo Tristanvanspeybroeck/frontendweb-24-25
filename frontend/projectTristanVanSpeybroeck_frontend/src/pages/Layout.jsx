@@ -1,13 +1,14 @@
 // src/pages/Layout.jsx
 import { Outlet, ScrollRestoration } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import Box from '@mui/material/Box';
 
 export default function Layout() {
   return (
-    <div className='container-xl'>
+    <Box >
       <Navbar />
       <Outlet />
       <ScrollRestoration/>
-    </div>
+    </Box>
   );
 }

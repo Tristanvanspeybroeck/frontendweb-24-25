@@ -29,7 +29,7 @@ export default function Navbar() {
   };
 
   return (
-    <AppBar position="sticky" color="default" elevation={1}>
+    <AppBar position="static" color="default" elevation={1}>
       <Toolbar>
 
         <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
