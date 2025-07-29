@@ -7,7 +7,7 @@ import './index.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import TournametsList from './pages/Tournament/TournamentsList.jsx';
 import Layout from './pages/Layout.jsx';
-import AddOrEditTransaction from './pages/Tournament/AddOrEditTournament.jsx';
+import AddOrEditTournament from './pages/Tournament/AddOrEditTournament.jsx';
 
 const router = createBrowserRouter([
   {
@@ -30,11 +30,11 @@ const router = createBrowserRouter([
           },
           {
             path: 'add',
-            element: <AddOrEditTransaction />
+            element: <AddOrEditTournament />
           },
           {
             path: 'edit/:id',
-            element: <AddOrEditTransaction />
+            element: <AddOrEditTournament />
           },
         ],
       },
