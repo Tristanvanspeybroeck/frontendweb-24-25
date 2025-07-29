@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 
 export default function Layout() {
   return (
-    <Box >
+    <Box padding='15px' >
       <Navbar />
       <Outlet />
       <ScrollRestoration/>

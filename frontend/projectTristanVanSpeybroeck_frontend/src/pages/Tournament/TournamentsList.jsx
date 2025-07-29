@@ -1,59 +1,68 @@
-import { useState, useMemo} from 'react';
-import TournametsList from "../../components/tournaments/TournamentsList";
+import { useState, useMemo, useEffect } from 'react';
+import TournamentsList from "../../components/tournaments/TournamentsList";
 import AsyncData from '../../components/AsyncData';
 import useSWR from 'swr';
 import { getAll, deleteById } from '../../api';
-import useSWRMutation from 'swr/mutation'; 
+import useSWRMutation from 'swr/mutation';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
 
-export default function TournametsListPage (){
+export default function TournametsListPage() {
   const [text, setText] = useState('');
   const [search, setSearch] = useState('');
+
   const {
     data: tournaments = [],
     isLoading,
     error,
   } = useSWR('tournaments', getAll)
-  const { trigger: deleteTournament, error: deleteError } = useSWRMutation( 
+
+  const { trigger: deleteTournament, error: deleteError } = useSWRMutation(
     'tournaments',
     deleteById,
   );
 
-    const filteredTournaments = useMemo(
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSearch(text)
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [text])
+
+  const filteredTournaments = useMemo(
     () =>
       tournaments.filter((t) => {
         return t.name.toLowerCase().includes(search.toLowerCase());
       }),
     [search, tournaments],
   );
-  
+
   return (
-    <>
-      <h1>Tournaments</h1>
-      <div className='input-group mb-3 w-50'>
-        <input
-          type='search'
-          id='search'
-          className='form-control rounded'
-          placeholder='Search'
+    <Box sx={{ px: 2 }}>
+      <Typography variant="h4" component="h1" sx={{ padding: 1.5 }}>
+        Tournaments
+      </Typography>
+
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ maxWidth: 500 }}>
+        <TextField
+          label="Search"
+          variant="outlined"
           value={text}
           onChange={(e) => setText(e.target.value)}
+          fullWidth
         />
-        <button
-          type='button'
-          className='btn btn-outline-primary'
-          onClick={() => setSearch(text)}
-        >
-          Search
-        </button>
-      </div>
+      </Stack>
 
-      <div className='mt-4'>
+      <Box sx={{ mt: 4 }}>
         <AsyncData loading={isLoading} error={error || deleteError}>
-          {!error ? (
-            <TournametsList tournaments={filteredTournaments} onDelete={deleteTournament} />
-          ) : null}
+          {!error && (
+            <TournamentsList tournaments={filteredTournaments} onDelete={deleteTournament} />
+          )}
         </AsyncData>
-      </div>
-    </>
+      </Box>
+    </Box>
   );
 }
