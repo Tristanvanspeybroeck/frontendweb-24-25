@@ -1,23 +1,12 @@
-import { NavLink } from 'react-router-dom';
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Avatar from '@mui/material/Avatar';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import Divider from '@mui/material/Divider';
-import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
-import PersonAdd from '@mui/icons-material/PersonAdd';
-import Settings from '@mui/icons-material/Settings';
-import Logout from '@mui/icons-material/Logout';
-import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
+import NavbarButton from './UI/navbarButton';
+import { AppBar, Toolbar, Typography, Box, Button, Avatar, Menu, MenuItem, ListItemIcon, Divider, IconButton, Tooltip, Switch } from '@mui/material';
+import { Logout, SportsEsports as SportsEsportsIcon } from '@mui/icons-material';
+import { useTheme, useThemeColor } from '../contexts/Theme';
 import * as React from 'react';
 
 export default function Navbar() {
+  const { mode, toggleTheme } = useTheme();
+  const theme = useThemeColor();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
 
@@ -29,41 +18,40 @@ export default function Navbar() {
   };
 
   return (
-    <AppBar position="static" color="default" elevation={1}>
+    <AppBar
+      position="static"
+      color="default"
+      elevation={1}
+      sx={{ bgcolor: theme.palette.primary.main, color: theme.palette.text.primary }}
+    >
       <Toolbar>
-
         <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
-          <NavLink to="/" end>
-            {({ isActive }) => (
-              <Button
-                sx={{
-                  textTransform: 'none',
-                  borderBottom: isActive ? '2px solid #1976d2' : 'none',
-                  color: isActive ? '#1976d2' : 'black',
-                }}
-              >
-                Home
-              </Button>
-            )}
-          </NavLink>
-
-          <NavLink to="/tournaments">
-            {({ isActive }) => (
-              <Button
-                sx={{
-                  textTransform: 'none',
-                  borderBottom: isActive ? '2px solid #1976d2' : 'none',
-                  color: isActive ? '#1976d2' : 'black',
-                }}
-              >
-                Tournaments
-              </Button>
-            )}
-          </NavLink>
+          <NavbarButton link='/' name='Home'/>
+          <NavbarButton link='/tournaments' name='Tournaments'/>
         </Box>
 
         <Box sx={{ flexGrow: 1 }} />
 
+        <Switch
+          checked={mode === 'dark'}
+          onChange={toggleTheme}
+          sx={{
+            '& .MuiSwitch-switchBase.Mui-checked': {
+              color: theme.palette.primary.main,
+            },
+            '& .MuiSwitch-track': {
+              backgroundColor: mode === 'dark' ? '#2E2E2E' : '#BDBDBD',
+            },
+            '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
+              backgroundColor: theme.palette.primary.main,
+            },
+            '& .MuiSwitch-thumb': {
+              boxShadow: mode === 'dark'
+                ? '0 2px 6px rgba(0,0,0,0.5)'
+                : '0 2px 6px rgba(0,0,0,0.3)',
+            },
+          }}
+        />
         <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
           <Tooltip title="Account settings">
             <IconButton
@@ -74,7 +62,7 @@ export default function Navbar() {
               aria-haspopup="true"
               aria-expanded={open ? 'true' : undefined}
             >
-              <Avatar sx={{ width: 32, height: 32 }}></Avatar>
+              <Avatar sx={{ width: 32, height: 32 }} />
             </IconButton>
           </Tooltip>
         </Box>
@@ -92,6 +80,8 @@ export default function Navbar() {
                 overflow: 'visible',
                 filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
                 mt: 1.5,
+                bgcolor: theme.palette.background.paper,
+                color: theme.palette.text.primary,
                 '& .MuiAvatar-root': {
                   width: 32,
                   height: 32,
@@ -106,7 +96,7 @@ export default function Navbar() {
                   right: 14,
                   width: 10,
                   height: 10,
-                  bgcolor: 'background.paper',
+                  bgcolor: theme.palette.background.paper,
                   transform: 'translateY(-50%) rotate(45deg)',
                   zIndex: 0,
                 },
@@ -122,7 +112,7 @@ export default function Navbar() {
           <Divider />
           <MenuItem onClick={handleClose}>
             <ListItemIcon>
-              <SportsEsportsIcon fontSize='small' />
+              <SportsEsportsIcon fontSize="small" />
             </ListItemIcon>
             My tournaments
           </MenuItem>

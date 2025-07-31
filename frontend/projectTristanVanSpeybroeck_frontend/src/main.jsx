@@ -8,6 +8,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import TournametsList from './pages/Tournament/TournamentsList.jsx';
 import Layout from './pages/Layout.jsx';
 import AddOrEditTournament from './pages/Tournament/AddOrEditTournament.jsx';
+import { ThemeProvider } from './contexts/Theme.context.jsx';
 
 const router = createBrowserRouter([
   {
@@ -46,6 +47,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <ThemeProvider>
+      <RouterProvider router={router} />
+    </ThemeProvider>
   </StrictMode>,
 );

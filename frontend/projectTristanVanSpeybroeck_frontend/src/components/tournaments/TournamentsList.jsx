@@ -1,21 +1,27 @@
 import Tournament from "./Tournament";
+import { Grid, Alert, Box } from "@mui/material";
+import { useThemeColor } from '../../contexts/Theme';
 
-const TournametsList = ({ tournaments, onDelete }) => {
-  if(tournaments.lenght === 0){
-    return <div className="alert alert-info">There are no tournaments yet.</div>
+export default function TournamentsList ({ tournaments, onDelete }) {
+  const theme = useThemeColor();
+
+  if (tournaments.length === 0) {
+    return (
+      <Alert severity="info" sx={{ mt: 3, backgroundColor: theme.palette.background.paper, color: theme.palette.text.primary }}>
+        There are no tournaments yet.
+      </Alert>
+    );
   }
 
   return (
-    <div className='grid mt-3'>
-      <div className='row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xxl-4 g-3'>
+    <Box sx={{ mt: 3 }}>
+      <Grid container spacing={3}>
         {tournaments.map((t) => (
-          <div className='col' key={t.id}>
+          <Grid item key={t.id} xs={12} sm={4} md={4} lg={3}>
             <Tournament {...t} onDelete={onDelete} />
-          </div>
+          </Grid>
         ))}
-      </div>
-    </div>
+      </Grid>
+    </Box>
   );
 };
-
-export default TournametsList;

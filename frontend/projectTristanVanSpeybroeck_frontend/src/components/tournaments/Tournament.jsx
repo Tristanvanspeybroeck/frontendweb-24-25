@@ -1,11 +1,7 @@
 import { Link } from "react-router-dom"
-import Button from '@mui/material/Button'
+import { Button, Card, CardContent, Typography, CardActions, Box } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import Typography from "@mui/material/Typography"
-import CardActions from "@mui/material/CardActions"
-import Box from "@mui/material/Box"
+import { useThemeColor } from "../../contexts/Theme"  // <== aangepast op jouw context
 
 const dateFormat = new Intl.DateTimeFormat('nl-BE', {
   day: '2-digit',
@@ -21,13 +17,23 @@ const amountFormat = new Intl.NumberFormat('nl-BE', {
 });
 
 function Tournament({ id, name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, onDelete }) {
+  const theme = useThemeColor();
 
   const handleDelete = () => {
     onDelete(id);
   };
 
   return (
-    <Card sx={{ minWidth: 275, mb: 3, backgroundColor: '#f8f9fa', border: '1px solid #343a40' }}>
+    <Card
+      sx={{
+        minWidth: 275,
+        mb: 3,
+        backgroundColor: theme.palette.background.paper,
+        color: theme.palette.text.primary,
+        border: `1px solid ${theme.palette.text.secondary}`,
+        boxShadow: 3,
+      }}
+    >
       <CardContent>
         <Typography variant="h5" component="div" sx={{ mb: 2 }}>
           {name}

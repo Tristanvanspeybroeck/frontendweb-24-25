@@ -5,12 +5,13 @@ import useSWR from 'swr';
 import { getAll, deleteById } from '../../api';
 import useSWRMutation from 'swr/mutation';
 import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
+import { useThemeColor } from '../../contexts/Theme';
 
 export default function TournametsListPage() {
+  const theme = useThemeColor();
   const [text, setText] = useState('');
   const [search, setSearch] = useState('');
 
@@ -18,7 +19,7 @@ export default function TournametsListPage() {
     data: tournaments = [],
     isLoading,
     error,
-  } = useSWR('tournaments', getAll)
+  } = useSWR('tournaments', getAll);
 
   const { trigger: deleteTournament, error: deleteError } = useSWRMutation(
     'tournaments',
@@ -27,10 +28,10 @@ export default function TournametsListPage() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setSearch(text)
-    }, 500)
-    return () => clearTimeout(timer)
-  }, [text])
+      setSearch(text);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [text]);
 
   const filteredTournaments = useMemo(
     () =>
@@ -41,18 +42,56 @@ export default function TournametsListPage() {
   );
 
   return (
-    <Box sx={{ px: 2 }}>
-      <Typography variant="h4" component="h1" sx={{ padding: 1.5 }}>
+    <Box
+      sx={{
+        px: 2,
+        background: theme.palette.background.paper,
+        minHeight: '100vh',
+      }}
+    >
+      <Typography
+        variant="h4"
+        component="h1"
+        sx={{
+          padding: 1.5,
+          color: theme.palette.primary.main,
+          borderBottom: `2px solid ${theme.palette.primary.main}`,
+          fontWeight: 'bold',
+        }}
+      >
         Tournaments
       </Typography>
 
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ maxWidth: 500 }}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        sx={{
+          maxWidth: 500,
+          mt: 3,
+        }}
+      >
         <TextField
           label="Search"
           variant="outlined"
           value={text}
           onChange={(e) => setText(e.target.value)}
           fullWidth
+          sx={{
+            '& label.Mui-focused': {
+              color: theme.palette.secondary.main,
+            },
+            '& .MuiOutlinedInput-root': {
+              '& fieldset': {
+                borderColor: theme.palette.primary.main,
+              },
+              '&:hover fieldset': {
+                borderColor: theme.palette.secondary.main,
+              },
+              '&.Mui-focused fieldset': {
+                borderColor: theme.palette.secondary.main,
+              },
+            },
+          }}
         />
       </Stack>
 
