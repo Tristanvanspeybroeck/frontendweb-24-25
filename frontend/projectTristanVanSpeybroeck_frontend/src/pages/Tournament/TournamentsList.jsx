@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import { useThemeColor } from '../../contexts/Theme';
+import { Grid } from '@mui/material';
 
 export default function TournametsListPage() {
   const theme = useThemeColor();
@@ -62,8 +63,7 @@ export default function TournametsListPage() {
         Tournaments
       </Typography>
 
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
+      <Grid
         spacing={2}
         sx={{
           maxWidth: 500,
@@ -83,6 +83,7 @@ export default function TournametsListPage() {
             '& .MuiOutlinedInput-root': {
               '& fieldset': {
                 borderColor: theme.palette.primary.main,
+                color: theme.palette.text.primary,
               },
               '&:hover fieldset': {
                 borderColor: theme.palette.secondary.main,
@@ -91,9 +92,15 @@ export default function TournametsListPage() {
                 borderColor: theme.palette.secondary.main,
               },
             },
+            '& .MuiOutlinedInput-input': {
+              color: theme.palette.text.primary,
+            },
+            '& label': {
+              color: theme.palette.text.secondary,
+            },
           }}
         />
-      </Stack>
+      </Grid>
 
       <Box sx={{ mt: 4 }}>
         <AsyncData loading={isLoading} error={error || deleteError}>

@@ -3,51 +3,50 @@ import { useContext } from 'react';
 import { ThemeContext } from './Theme.context';
 
 export const themes = {
-    light: createTheme({
-        palette: {
-            mode: 'light',
-            primary: {
-                main: '#1976d2', // Blauw
-            },
-            secondary: {
-                main: '#f50057', // Neon roze
-            },
-            background: {
-                default: '#ffffff',
-                paper: '#f5f5f5',
-            },
-            text: {
-                primary: '#000000',
-                secondary: '#555555',
-            },
-        },
-    }),
+  light: createTheme({
+    palette: {
+      mode: 'light',
+      primary: {
+        main: '#FF4C05', 
+      },
+      secondary: {
+        main: '#FFA21A', 
+      },
+      background: {
+        default: '#ffffff',
+        paper: '#FFEADE',
+      },
+      text: {
+        primary: '#000000',
+        secondary: '#333333',
+      },
+    },
+  }),
 
-    dark: createTheme({
-        palette: {
-            mode: 'dark',
-            primary: {
-                main: '#90caf9', // Lichter blauw voor dark mode
-            },
-            secondary: {
-                main: '#ff4081', // Fel roze voor dark mode
-            },
-            background: {
-                default: '#121212',
-                paper: '#1e1e1e',
-            },
-            text: {
-                primary: '#ffffff',
-                secondary: '#bbbbbb',
-            },
-        },
-    }),
+  dark: createTheme({
+    palette: {
+      mode: 'dark',
+      primary: {
+        main: '#d32f2f', 
+      },
+      secondary: {
+        main: '#e57373',
+      },
+      background: {
+        default: '#121212',
+        paper: '#1e1e1e',
+      },
+      text: {
+        primary: '#ffffff',
+        secondary: '#bbbbbb',
+      },
+    },
+  }),
 };
-
 
 export const useTheme = () => useContext(ThemeContext);
 
 export const useThemeColor = () => {
-    const {theme} = useContext(ThemeContext);
-    return theme;
+  const { theme } = useContext(ThemeContext);
+  return theme;
 };

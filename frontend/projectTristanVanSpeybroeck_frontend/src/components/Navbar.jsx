@@ -1,6 +1,6 @@
 import NavbarButton from './UI/navbarButton';
 import { AppBar, Toolbar, Typography, Box, Button, Avatar, Menu, MenuItem, ListItemIcon, Divider, IconButton, Tooltip, Switch } from '@mui/material';
-import { Logout, SportsEsports as SportsEsportsIcon } from '@mui/icons-material';
+import { Logout, SportsEsportsOutlined  as SportsEsportsIcon } from '@mui/icons-material';
 import { useTheme, useThemeColor } from '../contexts/Theme';
 import * as React from 'react';
 
@@ -43,7 +43,7 @@ export default function Navbar() {
               backgroundColor: mode === 'dark' ? '#2E2E2E' : '#BDBDBD',
             },
             '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
-              backgroundColor: theme.palette.primary.main,
+              backgroundColor: theme.palette.secondary.main,
             },
             '& .MuiSwitch-thumb': {
               boxShadow: mode === 'dark'
@@ -62,7 +62,7 @@ export default function Navbar() {
               aria-haspopup="true"
               aria-expanded={open ? 'true' : undefined}
             >
-              <Avatar sx={{ width: 32, height: 32 }} />
+              <Avatar sx={{width: 32, height:32, bgcolor: theme.palette.secondary.main}} />
             </IconButton>
           </Tooltip>
         </Box>
@@ -107,18 +107,18 @@ export default function Navbar() {
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         >
           <MenuItem onClick={handleClose}>
-            <Avatar /> Profile
+            <Avatar sx={{bgcolor: theme.palette.secondary.main}}/> Profile
           </MenuItem>
           <Divider />
           <MenuItem onClick={handleClose}>
             <ListItemIcon>
-              <SportsEsportsIcon fontSize="small" />
+              <SportsEsportsIcon fontSize="small" sx={{color: theme.palette.primary.main}}/>
             </ListItemIcon>
             My tournaments
           </MenuItem>
           <MenuItem onClick={handleClose}>
             <ListItemIcon>
-              <Logout fontSize="small" />
+              <Logout fontSize="small" sx={{color: theme.palette.primary.main}}/>
             </ListItemIcon>
             Logout
           </MenuItem>

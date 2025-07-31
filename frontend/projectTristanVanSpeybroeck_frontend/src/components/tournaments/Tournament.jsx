@@ -66,14 +66,13 @@ function Tournament({ id, name, maker, description = 'No description provided', 
       </CardContent>
 
       <CardActions sx={{ px: 2, pb: 2 }}>
-        <Button
+        <Button sx={{color: theme.palette.primary.main}}
           onClick={handleDelete}
-          color="error"
           startIcon={<DeleteIcon />}
         >
           Delete
         </Button>
-        <Button
+        <Button sx={{bgcolor: theme.palette.secondary.main}}
           variant="contained"
           component={Link}
           to={`/tournaments/${id}`}

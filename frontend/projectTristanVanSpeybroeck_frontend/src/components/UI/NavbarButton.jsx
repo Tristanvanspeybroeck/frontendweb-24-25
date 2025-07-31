@@ -10,7 +10,7 @@ export default function NavbarButton({ link, name }) {
         sx={{
           textTransform: 'none',
           borderBottom: isActive ? `2px solid ${theme.palette.secondary.main}` : 'none',
-          color: isActive ? theme.palette.text.secondairy : theme.palette.text.primary,
+          color: isActive ? theme.palette.text.secondary : theme.palette.text.primary,
         }}
       >
         {name}
