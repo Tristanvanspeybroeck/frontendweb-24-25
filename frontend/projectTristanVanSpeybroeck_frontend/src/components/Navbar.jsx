@@ -1,6 +1,6 @@
 import NavbarButton from './UI/navbarButton';
 import { AppBar, Toolbar, Typography, Box, Button, Avatar, Menu, MenuItem, ListItemIcon, Divider, IconButton, Tooltip, Switch } from '@mui/material';
-import { Logout, SportsEsportsOutlined  as SportsEsportsIcon } from '@mui/icons-material';
+import { Logout, SportsEsportsOutlined as SportsEsportsIcon } from '@mui/icons-material';
 import { useTheme, useThemeColor } from '../contexts/Theme';
 import * as React from 'react';
 
@@ -26,8 +26,10 @@ export default function Navbar() {
     >
       <Toolbar>
         <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
-          <NavbarButton link='/' name='Home'/>
-          <NavbarButton link='/tournaments' name='Tournaments'/>
+          <NavbarButton link='/' name='Home' />
+          <NavbarButton link='/tournaments' name='Tournaments' />
+          <NavbarButton link='/tournaments/add' name='create' />
+
         </Box>
 
         <Box sx={{ flexGrow: 1 }} />
@@ -62,7 +64,7 @@ export default function Navbar() {
               aria-haspopup="true"
               aria-expanded={open ? 'true' : undefined}
             >
-              <Avatar sx={{width: 32, height:32, bgcolor: theme.palette.secondary.main}} />
+              <Avatar sx={{ width: 32, height: 32, bgcolor: theme.palette.secondary.main }} />
             </IconButton>
           </Tooltip>
         </Box>
@@ -107,18 +109,18 @@ export default function Navbar() {
           anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         >
           <MenuItem onClick={handleClose}>
-            <Avatar sx={{bgcolor: theme.palette.secondary.main}}/> Profile
+            <Avatar sx={{ bgcolor: theme.palette.secondary.main }} /> Profile
           </MenuItem>
           <Divider />
           <MenuItem onClick={handleClose}>
             <ListItemIcon>
-              <SportsEsportsIcon fontSize="small" sx={{color: theme.palette.primary.main}}/>
+              <SportsEsportsIcon fontSize="small" sx={{ color: theme.palette.primary.main }} />
             </ListItemIcon>
             My tournaments
           </MenuItem>
           <MenuItem onClick={handleClose}>
             <ListItemIcon>
-              <Logout fontSize="small" sx={{color: theme.palette.primary.main}}/>
+              <Logout fontSize="small" sx={{ color: theme.palette.primary.main }} />
             </ListItemIcon>
             Logout
           </MenuItem>

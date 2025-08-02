@@ -63,7 +63,8 @@ export default function TournametsListPage() {
         Tournaments
       </Typography>
 
-      <Grid
+      <Grid 
+        container
         spacing={2}
         sx={{
           maxWidth: 500,

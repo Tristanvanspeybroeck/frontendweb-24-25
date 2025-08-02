@@ -1,183 +1,202 @@
+import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { FormProvider, useForm } from 'react-hook-form';
-import { Box, Button, Grid, Paper } from '@mui/material';
-import { useThemeColor } from '../../Contexts/theme';
+import { FormProvider, useForm, Controller } from 'react-hook-form';
+import {
+  Box,
+  Button,
+  Grid,
+  Paper,
+  TextField,
+  InputAdornment
+} from '@mui/material';
+import { useThemeColor } from '../../contexts/Theme';
+import {
+  LocalizationProvider,
+  DatePicker
+} from '@mui/x-date-pickers';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 
 const EMPTY_TOURNAMENT = {
   id: undefined,
   name: '',
   description: '',
-  game: undefined,
-  priceMoney: undefined,
+  game: '',
+  priceMoney: 0,
   date: new Date(),
 };
 
-const toDateInputString = (date) => {
-  if (!date) return null;
-  if (typeof date !== Object) {
-    date = new Date(date);
-  }
-  let asString = date.toISOString();
-  return asString.substring(0, asString.indexOf('T'));
-};
-
 const validationRules = {
-  name: {
-    required: 'Name is required',
-  },
-  game: {
-    required: 'Game is required',
-  },
+  name: { required: 'Name is required' },
+  game: { required: 'Game is required' },
   priceMoney: {
     valueAsNumber: true,
-    validate: (value) => {
-      if (value < 0) return 'Price can not be under 0 euro';
-      return null;
-    },
+    validate: (value) =>
+      value < 0 ? 'Price cannot be onder 0 euro' : true,
   },
 };
 
-export default function TournamntForm({tournament = EMPTY_TOURNAMENT, saveTournament }) {
+export default function TournamentForm({
+  tournament = EMPTY_TOURNAMENT,
+  saveTournament,
+}) {
   const navigate = useNavigate();
-  // const theme = useThemeColor();
+  const theme = useThemeColor();
 
-  const { register, handleSubmit, formState: { errors, isValid }, reset } = useForm({
+  const methods = useForm({
     mode: 'onBlur',
     defaultValues: {
-      name: tournament?.name,
-      description: tournament?.description,
-      game: tournament?.game,
-      priceMoney: tournament?.priceMoney,
-      date: toDateInputString(tournament?.date),
+      name: tournament.name,
+      description: tournament.description,
+      game: tournament.game,
+      priceMoney: tournament.priceMoney,
+      date: tournament.date
+        ? new Date(tournament.date)
+        : new Date(),
     },
   });
 
-  const onSubmit = async (values) => {
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors, isValid, isSubmitting },
+    reset,
+  } = methods;
+
+  const onSubmit = async (data) => {
     if (!isValid) return;
-    await saveTournament({
-      id: tournament?.id,
-      ...values,
-    }, {
+
+    await saveTournament(data, {
       throwOnError: false,
-      onSuccess: () => navigate('/mytournaments'),
-    });
+      onSuccess: () => reset(),
+    })
   };
 
   return (
-    <FormProvider >
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Box sx={{ padding: 3 }}>
-          <Grid container spacing={3}>
-            <Grid item xs={12} sm={6}>
-              <Paper sx={{ padding: 2, backgroundColor: theme.palette.background.paper }}>
-                <LabelInput {...register('name', validationRules.name)}
-                  label="Name"
-                  name="name"
-                  type="string"
-                  data-cy="name_input"
-                />
-              </Paper>
+    <FormProvider {...methods}>
+      <LocalizationProvider dateAdapter={AdapterDateFns}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Box sx={{ p: 3 }}>
+            <Grid container spacing={3}>
+              {/* Name */}
+              <Grid item xs={12} sm={6}>
+                <Paper sx={{ p: 2, bgcolor: theme.palette.background.paper }}>
+                  <TextField
+                    {...register('name', validationRules.name)}
+                    label="Name"
+                    fullWidth
+                    error={!!errors.name}
+                    helperText={errors.name?.message}
+                    data-cy="name_input"
+                  />
+                </Paper>
+              </Grid>
+
+              {/* Description */}
+              <Grid item xs={12} sm={6}>
+                <Paper sx={{ p: 2, bgcolor: theme.palette.background.paper }}>
+                  <TextField
+                    {...register('description')}
+                    label="Description"
+                    fullWidth
+                    error={!!errors.description}
+                    helperText={errors.description?.message}
+                    data-cy="description_input"
+                  />
+                </Paper>
+              </Grid>
+
+              {/* Game */}
+              <Grid item xs={12} sm={6}>
+                <Paper sx={{ p: 2, bgcolor: theme.palette.background.paper }}>
+                  <TextField
+                    {...register('game', validationRules.game)}
+                    label="Game"
+                    fullWidth
+                    error={!!errors.game}
+                    helperText={errors.game?.message}
+                    data-cy="game_input"
+                  />
+                </Paper>
+              </Grid>
+
+              {/* Price Money */}
+              <Grid item xs={12} sm={6}>
+                <Paper sx={{ p: 2, bgcolor: theme.palette.background.paper }}>
+                  <TextField
+                    {...register('priceMoney', validationRules.priceMoney)}
+                    label="Price Money"
+                    fullWidth
+                    type="number"
+                    InputProps={{
+                      startAdornment: (
+                        <InputAdornment position="start">€</InputAdornment>
+                      ),
+                    }}
+                    error={!!errors.priceMoney}
+                    helperText={errors.priceMoney?.message}
+                    data-cy="priceMoney_input"
+                  />
+                </Paper>
+              </Grid>
+
+              {/* Date */}
+              <Grid item xs={12} sm={6}>
+                <Paper sx={{ p: 2, bgcolor: theme.palette.background.paper }}>
+                  <Controller
+                    name="date"
+                    control={control}
+                    rules={{ required: 'Date is required' }}
+                    render={({ field }) => (
+                      <DatePicker
+                        {...field}
+                        label="Date"
+                        onChange={(newDate) => field.onChange(newDate)}
+                        value={field.value}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            fullWidth
+                            error={!!errors.date}
+                            helperText={errors.date?.message}
+                          />
+                        )}
+                      />
+                    )}
+                  />
+                </Paper>
+              </Grid>
             </Grid>
 
-            {/* <Grid item xs={12} sm={6}>
-              <Paper sx={{ padding: 2, backgroundColor: theme.palette.background.paper }}>
-                <LabelInput
-                  label="Achternaam"
-                  name="achternaam"
-                  type="string"
-                  validationRules={validationRules.achternaam}
-                  data-cy="achternaam_input"
-                />
-              </Paper>
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <Paper sx={{ padding: 2, backgroundColor: theme.palette.background.paper }}>
-                <LabelInput
-                  label="Leeftijd"
-                  name="leeftijd"
-                  type="number"
-                  validationRules={validationRules.leeftijd}
-                  data-cy="leeftijd_input"
-                />
-              </Paper>
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <Paper sx={{ padding: 2, backgroundColor: theme.palette.background.paper }}>
-                <LabelInput
-                  label="Kindbeschrijving"
-                  name="kindbeschrijving"
-                  type="string"
-                  validationRules={validationRules.kindbeschrijving}
-                  data-cy="kindbeschrijving_input"
-                />
-              </Paper>
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <Paper sx={{ padding: 2, backgroundColor: theme.palette.background.paper }}>
-                <LabelInput
-                  label="Zorgplan"
-                  name="zorgplan"
-                  type="string"
-                  validationRules={validationRules.zorgplan}
-                  data-cy="zorgplan_input"
-                />
-              </Paper>
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <Paper sx={{ padding: 2, backgroundColor: theme.palette.background.paper }}>
-                <LabelInput
-                  label="ContactTelefoon"
-                  name="contactTelefoon"
-                  type="string"
-                  validationRules={validationRules.contactTelefoon}
-                  data-cy="contactTelefoon_input"
-                />
-              </Paper>
-            </Grid>
-
-            <Grid item xs={12} sm={6}>
-              <Paper sx={{ padding: 2, backgroundColor: theme.palette.background.paper }}>
-                <SelectList
-                  label="Groep"
-                  name="groep_id"
-                  placeholder="-- Selecteer een groep --"
-                  items={groepen}
-                  validationRules={validationRules.groep_id}
-                  data-cy="groep_input"
-                />
-              </Paper>
-            </Grid> */}
-          </Grid>
-
-          <Box sx={{ marginTop: 3, display: 'flex', justifyContent: 'flex-end' }}>
-            <Button
-              type="submit"
-              variant="contained"
-              color="primary"
-              data-cy="submit_tournament"
-              disabled={isSubmitting}
-              sx={{ marginRight: 2 }}
+            <Box
+              sx={{
+                mt: 3,
+                display: 'flex',
+                justifyContent: 'flex-end',
+              }}
             >
-              {kind?.id ? 'Save Kind' : 'Add Kind'}
-            </Button>
-
-            <Link to="/kinderen" style={{ textDecoration: 'none' }}>
               <Button
-                variant="outlined"
-                color="secondary"
+                type="submit"
+                variant="contained"
                 disabled={isSubmitting}
-                sx={{ paddingLeft: 3, paddingRight: 3 }}
+                sx={{ mr: 2 }}
+                data-cy="submit_tournament"
+              >
+                {tournament.id ? 'Save tournament' : 'Add tournament'}
+              </Button>
+
+              <Button
+                component={Link}
+                to="/mytournaments"
+                variant="outlined"
+                disabled={isSubmitting}
               >
                 Cancel
               </Button>
-            </Link>
+            </Box>
           </Box>
-        </Box>
-      </form>
+        </form>
+      </LocalizationProvider>
     </FormProvider>
   );
 }
