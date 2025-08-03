@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import TournamentsList from "../../components/tournaments/TournamentsList";
 import AsyncData from '../../components/AsyncData';
 import useSWR from 'swr';
@@ -6,7 +6,6 @@ import { getAll, deleteById } from '../../api';
 import useSWRMutation from 'swr/mutation';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import { useThemeColor } from '../../contexts/Theme';
 import { Grid } from '@mui/material';
@@ -42,6 +41,12 @@ export default function TournametsListPage() {
     [search, tournaments],
   );
 
+  const handleDeleteTournament = useCallback(async (id) => {
+    await deleteTournament(id);
+    alert('Tournament is removed');
+  }, [deleteTournament]);
+
+
   return (
     <Box
       sx={{
@@ -63,7 +68,7 @@ export default function TournametsListPage() {
         Tournaments
       </Typography>
 
-      <Grid 
+      <Grid
         container
         spacing={2}
         sx={{
@@ -106,7 +111,7 @@ export default function TournametsListPage() {
       <Box sx={{ mt: 4 }}>
         <AsyncData loading={isLoading} error={error || deleteError}>
           {!error && (
-            <TournamentsList tournaments={filteredTournaments} onDelete={deleteTournament} />
+            <TournamentsList tournaments={filteredTournaments} onDelete={handleDeleteTournament} />
           )}
         </AsyncData>
       </Box>
