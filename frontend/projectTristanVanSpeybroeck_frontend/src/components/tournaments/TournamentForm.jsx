@@ -45,10 +45,10 @@ export default function TournamentForm({
   const methods = useForm({
     mode: 'onBlur',
     defaultValues: {
-      name: tournament.name,
-      description: tournament.description,
-      game: tournament.game,
-      priceMoney: tournament.priceMoney,
+      name: tournament?.name,
+      description: tournament?.description,
+      game: tournament?.game,
+      priceMoney: tournament?.priceMoney,
       date: tournament.date
         ? new Date(tournament.date)
         : new Date(),
@@ -63,13 +63,16 @@ export default function TournamentForm({
     reset,
   } = methods;
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (values) => {
     if (!isValid) return;
 
-    await saveTournament(data, {
+    await saveTournament({
+      id: tournament?.id,
+      ...values,
+    }, {
       throwOnError: false,
-      onSuccess: () => reset(),
-    })
+      onSuccess: () => navigate('/mytournaments'),
+    });
   };
 
   return (

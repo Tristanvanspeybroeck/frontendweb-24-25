@@ -12,7 +12,7 @@ export default function TournamentsList ({ tournaments, onDelete }) {
       </Alert>
     );
   }
-
+  
   return (
     <Box sx={{ mt: 3 }}>
       <Grid container spacing={3}>

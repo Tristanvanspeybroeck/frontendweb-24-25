@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { Button, Card, CardContent, Typography, CardActions, Box } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
 import { useThemeColor } from "../../contexts/Theme"  // <== aangepast op jouw context
+import { memo } from "react";
 
 const dateFormat = new Intl.DateTimeFormat('nl-BE', {
   day: '2-digit',
@@ -16,13 +17,13 @@ const amountFormat = new Intl.NumberFormat('nl-BE', {
   minimumFractionDigits: 2,
 });
 
-function Tournament({ id, name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, onDelete }) {
+const TournamentMemoized = memo(function Tournament({ id, name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, onDelete }) {
   const theme = useThemeColor();
 
   const handleDelete = () => {
     onDelete(id);
   };
-
+  
   return (
     <Card
       sx={{
@@ -66,13 +67,13 @@ function Tournament({ id, name, maker, description = 'No description provided', 
       </CardContent>
 
       <CardActions sx={{ px: 2, pb: 2 }}>
-        <Button sx={{color: theme.palette.primary.main}}
+        <Button sx={{ color: theme.palette.primary.main }}
           onClick={handleDelete}
           startIcon={<DeleteIcon />}
         >
           Delete
         </Button>
-        <Button sx={{bgcolor: theme.palette.secondary.main}}
+        <Button sx={{ bgcolor: theme.palette.secondary.main }}
           variant="contained"
           component={Link}
           to={`/tournaments/${id}`}
@@ -82,6 +83,6 @@ function Tournament({ id, name, maker, description = 'No description provided', 
       </CardActions>
     </Card>
   );
-};
+});
 
-export default Tournament;
+export default TournamentMemoized;
