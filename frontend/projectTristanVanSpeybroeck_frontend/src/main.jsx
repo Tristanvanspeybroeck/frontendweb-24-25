@@ -11,6 +11,7 @@ import AddOrEditTournament from './pages/Tournament/AddOrEditTournament.jsx';
 import { ThemeProvider } from './contexts/Theme.context.jsx';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { be } from 'date-fns/locale';
 
 const router = createBrowserRouter([
   {
@@ -49,10 +50,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-      <LocalizationProvider dateAdapter={AdapterDateFns} >
       <ThemeProvider>
         <RouterProvider router={router} />
       </ThemeProvider>
-    </LocalizationProvider>
   </StrictMode>,
 );

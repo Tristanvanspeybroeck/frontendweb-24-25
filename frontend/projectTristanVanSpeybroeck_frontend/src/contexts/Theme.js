@@ -20,6 +20,9 @@ export const themes = {
         primary: '#000000',
         secondary: '#333333',
       },
+      error: {
+        main: '#FF0000'
+      },
     },
   }),
 
@@ -39,6 +42,9 @@ export const themes = {
       text: {
         primary: '#ffffff',
         secondary: '#bbbbbb',
+      },
+      error: {
+        main: '#FF0000'
       },
     },
   }),
