@@ -11,7 +11,7 @@ export default function AddOrEditTournament() {
   const {
     data: tournament,
     error: tournamentError,
-    isloading: tournamentLoading,
+    isLoading: tournamentLoading,
   } = useSWR(id ? `tournaments/${id}` : null, getById)
 
   const { trigger: saveTournament, error: saveError } = useSWRMutation(

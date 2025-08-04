@@ -66,20 +66,15 @@ export default function TournamentForm({
 
   const onSubmit = async (values) => {
     if (!isValid) return;
-
-    const { date, ...rest } = values;
-
-    const isoDate = date.toISOString()
-
+    
     await saveTournament({
       id: tournament?.id,
       ...values,
-      date: isoDate
     }, {
       throwOnError: false,
       onSuccess: () => navigate('/mytournaments'),
     });
-  };
+  };  
 
   return (
     <FormProvider {...methods} >
