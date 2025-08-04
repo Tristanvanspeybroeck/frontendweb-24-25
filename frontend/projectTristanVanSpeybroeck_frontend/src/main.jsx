@@ -12,6 +12,8 @@ import { ThemeProvider } from './contexts/Theme.context.jsx';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { be } from 'date-fns/locale';
+import { patch } from '@mui/material';
+import MyTournaments from './pages/Tournament/MyTournaments.jsx';
 
 const router = createBrowserRouter([
   {
@@ -42,6 +44,10 @@ const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: '/mytournaments',
+        element: <MyTournaments />
+      },
       { path: '*', element: <NotFound /> },
 
     ]
@@ -50,8 +56,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-      <ThemeProvider>
-        <RouterProvider router={router} />
-      </ThemeProvider>
+    <ThemeProvider>
+      <RouterProvider router={router} />
+    </ThemeProvider>
   </StrictMode>,
 );

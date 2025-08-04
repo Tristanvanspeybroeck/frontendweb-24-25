@@ -3,6 +3,7 @@ import { AppBar, Toolbar, Typography, Box, Button, Avatar, Menu, MenuItem, ListI
 import { Logout, SportsEsportsOutlined as SportsEsportsIcon } from '@mui/icons-material';
 import { useTheme, useThemeColor } from '../contexts/Theme';
 import * as React from 'react';
+import { NavLink } from 'react-router-dom';
 
 export default function Navbar() {
   const { mode, toggleTheme } = useTheme();
@@ -112,10 +113,12 @@ export default function Navbar() {
             <Avatar sx={{ bgcolor: theme.palette.secondary.main }} /> Profile
           </MenuItem>
           <Divider />
-          <MenuItem onClick={handleClose}>
+          <MenuItem component={NavLink}
+            to="/mytournaments"
+            onClick={handleClose}>
             <ListItemIcon>
               <SportsEsportsIcon fontSize="small" sx={{ color: theme.palette.primary.main }} />
-            </ListItemIcon>
+            </ListItemIcon >
             My tournaments
           </MenuItem>
           <MenuItem onClick={handleClose}>

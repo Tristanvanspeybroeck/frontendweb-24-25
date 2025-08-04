@@ -17,7 +17,7 @@ export default function TournamentsList ({ tournaments, onDelete }) {
     <Box sx={{ mt: 3 }}>
       <Grid container spacing={3}>
         {tournaments.map((t) => (
-          <Grid item key={t.id} xs={12} sm={4} md={4} lg={3}>
+          <Grid key={t.id} >
             <Tournament {...t} onDelete={onDelete} />
           </Grid>
         ))}
