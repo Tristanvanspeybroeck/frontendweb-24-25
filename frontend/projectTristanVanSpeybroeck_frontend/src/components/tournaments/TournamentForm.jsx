@@ -3,7 +3,9 @@ import { FormProvider, useForm, Controller } from 'react-hook-form';
 import {
   Box,
   Button,
-  Grid,
+  Paper,
+  Stack,
+  Card,
 } from '@mui/material';
 import { useThemeColor } from '../../contexts/Theme';
 import LabelInput from '../UI/LabelInput';
@@ -66,7 +68,7 @@ export default function TournamentForm({
 
   const onSubmit = async (values) => {
     if (!isValid) return;
-    
+
     await saveTournament({
       id: tournament?.id,
       ...values,
@@ -74,15 +76,40 @@ export default function TournamentForm({
       throwOnError: false,
       onSuccess: () => navigate('/mytournaments'),
     });
-  };  
+  };
 
   return (
     <FormProvider {...methods} >
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Box sx={{ p: 3 }} >
-          <Grid container spacing={3}>
-            {/* Name */}
-            <Grid >
+      <Box data-cy='Box'
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '100vh',
+          padding: 4,
+          backgroundColor: theme.palette.background.paper,
+
+        }}
+      >
+        <Card component='form' onSubmit={handleSubmit(onSubmit)}
+          sx={{
+            maxWidth: 400,
+            width: '100%',
+            padding: 4,
+            border: '1px solid #ccc',
+            borderRadius: 2,
+            boxShadow: 2,
+            backgroundColor: theme.palette.background.default,
+          }}>
+          <Box sx={{ p: 2 }} >
+            <Stack
+              direction="column"
+              spacing={2}
+              sx={{
+                justifyContent: "space-between",
+              }}>
+              {/* Name */}
               <LabelInput
                 label="Name"
                 name="name"
@@ -90,20 +117,16 @@ export default function TournamentForm({
                 validationRules={validationRules.name}
                 data-cy="name_input"
               />
-            </Grid>
 
-            {/* Description */}
-            <Grid >
+              {/* Description */}
               <LabelInput
                 label="Description"
                 name="description"
                 type="string"
                 data-cy="description_input"
               />
-            </Grid>
 
-            {/* Game */}
-            <Grid >
+              {/* Game */}
               <LabelInput
                 label="Game"
                 name="game"
@@ -111,10 +134,8 @@ export default function TournamentForm({
                 validationRules={validationRules.game}
                 data-cy="game_input"
               />
-            </Grid>
 
-            {/* Price Money */}
-            <Grid >
+              {/* Price Money */}
               <LabelInput
                 label="Price money"
                 name="priceMoney"
@@ -122,10 +143,8 @@ export default function TournamentForm({
                 validationRules={validationRules.priceMoney}
                 data-cy="priceMoney_input"
               />
-            </Grid>
 
-            {/* Date */}
-            <Grid >
+              {/* Date */}
               <LabelInput
                 label="Date"
                 name="date"
@@ -133,54 +152,54 @@ export default function TournamentForm({
                 validationRules={validationRules.priceMoney}
                 data-cy="date_input"
               />
-            </Grid>
-          </Grid>
+            </Stack>
 
-          <Box
-            sx={{
-              mt: 3,
-              display: 'flex',
-              justifyContent: 'flex-end',
-            }}
-          >
-            <Button
-              type="submit"
-              variant="contained"
-              disabled={isSubmitting}
+            <Box
               sx={{
-                mr: 2,
-                bgcolor: theme.palette.secondary.main,
-                color: theme.palette.text.primary,
-
-                '&:hover': {
-                  bgcolor: theme.palette.primary.main,
-                  opacity: 0.8,
-                },
+                mt: 3,
+                display: 'flex',
+                justifyContent: 'flex-end',
               }}
             >
-              {tournament.id ? 'Save tournament' : 'Add tournament'}
-            </Button>
+              <Button
+                type="submit"
+                variant="contained"
+                disabled={isSubmitting}
+                sx={{
+                  mr: 2,
+                  bgcolor: theme.palette.secondary.main,
+                  color: theme.palette.text.primary,
 
-            <Button
-              component={Link}
-              to="/mytournaments"
-              variant="outlined"
-              disabled={isSubmitting}
-              sx={{
-                borderColor: theme.palette.primary.main,
-                color: theme.palette.primary.main,
+                  '&:hover': {
+                    bgcolor: theme.palette.primary.main,
+                    opacity: 0.8,
+                  },
+                }}
+              >
+                {tournament.id ? 'Save tournament' : 'Add tournament'}
+              </Button>
 
-                '&:hover': {
-                  borderColor: theme.palette.secondary.main,
-                  color: theme.palette.secondary.main,
-                },
-              }}
-            >
-              Cancel
-            </Button>
+              <Button
+                component={Link}
+                to="/mytournaments"
+                variant="outlined"
+                disabled={isSubmitting}
+                sx={{
+                  borderColor: theme.palette.primary.main,
+                  color: theme.palette.primary.main,
+
+                  '&:hover': {
+                    borderColor: theme.palette.secondary.main,
+                    color: theme.palette.secondary.main,
+                  },
+                }}
+              >
+                Cancel
+              </Button>
+            </Box>
           </Box>
-        </Box>
-      </form>
+        </Card>
+      </Box>
     </FormProvider>
   );
 }

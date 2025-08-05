@@ -18,7 +18,7 @@ export default function LabelInput({
   const hasError = name in errors;
 
   return (
-    <Paper sx={{ p: 2, bgcolor: theme.palette.background.paper }}>
+    // <Paper sx={{ p: 2, bgcolor: theme.palette.background.paper }}>
       <Box >
         <Typography
           variant="body1"
@@ -57,6 +57,6 @@ export default function LabelInput({
 
         />
       </Box>
-    </Paper>
+    // </Paper>
   );
 }

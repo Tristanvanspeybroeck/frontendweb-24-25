@@ -114,21 +114,23 @@ export default function Navbar() {
             <Avatar sx={{ bgcolor: theme.palette.secondary.main }} /> Profile
           </MenuItem>
           <Divider />
-          <MenuItem component={NavLink}
-            to="/mytournaments"
-            onClick={handleClose}>
-            <ListItemIcon>
-              <SportsEsportsIcon fontSize="small" sx={{ color: theme.palette.primary.main }} />
-            </ListItemIcon >
-            My tournaments
-          </MenuItem>
           {isAuthed ? (
-            <MenuItem component={NavLink} to="/logout" onClick={handleClose}>
-              <ListItemIcon>
-                <Logout fontSize="small" sx={{ color: theme.palette.primary.main }} />
-              </ListItemIcon>
-              Logout
-            </MenuItem>
+            <>
+              <MenuItem component={NavLink}
+                to="/mytournaments"
+                onClick={handleClose}>
+                <ListItemIcon>
+                  <SportsEsportsIcon fontSize="small" sx={{ color: theme.palette.primary.main }} />
+                </ListItemIcon >
+                My tournaments
+              </MenuItem>
+              <MenuItem component={NavLink} to="/logout" onClick={handleClose}>
+                <ListItemIcon>
+                  <Logout fontSize="small" sx={{ color: theme.palette.primary.main }} />
+                </ListItemIcon>
+                Logout
+              </MenuItem>
+            </>
           ) : (
             <MenuItem component={NavLink} to="/login" onClick={handleClose}>
               <ListItemIcon>
