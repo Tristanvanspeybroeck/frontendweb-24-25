@@ -1,20 +1,19 @@
 import {
-  createContext, 
-  useState, 
-  useCallback, 
-  useMemo, 
+  createContext,
+  useState,
+  useCallback,
+  useMemo,
 } from 'react';
-import useSWRMutation from 'swr/mutation'; 
-import * as api from '../api'; 
+import useSWRMutation from 'swr/mutation';
+import * as api from '../api';
 import useSWR from 'swr';
 
-export const JWT_TOKEN_KEY = 'jwtToken'; 
-export const AuthContext = createContext(); 
+export const JWT_TOKEN_KEY = 'jwtToken';
+export const AuthContext = createContext();
 
 
 export const AuthProvider = ({ children }) => {
-  const [token, setToken] = useState(localStorage.getItem(JWT_TOKEN_KEY)); 
-
+  const [token, setToken] = useState(localStorage.getItem(JWT_TOKEN_KEY));
 
   const {
     data: user,
@@ -26,9 +25,9 @@ export const AuthProvider = ({ children }) => {
     trigger: doLogin,
     isMutating: loginLoading,
     error: loginError,
-  } = useSWRMutation('sessions', api.post); 
+  } = useSWRMutation('sessions', api.post);
 
-  
+
   const login = useCallback(
     async (email, password) => {
       try {
@@ -38,11 +37,11 @@ export const AuthProvider = ({ children }) => {
           password,
         });
 
-        setToken(token); 
+        setToken(token);
 
-        localStorage.setItem(JWT_TOKEN_KEY, token); 
+        localStorage.setItem(JWT_TOKEN_KEY, token);
 
-        return true; 
+        return true;
       } catch (error) {
 
         console.error(error);
@@ -52,25 +51,37 @@ export const AuthProvider = ({ children }) => {
     [doLogin],
   );
 
-  
+
   const logout = useCallback(() => {
     setToken(null);
 
     localStorage.removeItem(JWT_TOKEN_KEY);
   }, []);
 
-  
+
   const value = useMemo(
     () => ({
+      token,
       user,
       error: loginError || userError,
       loading: loginLoading || userLoading,
+      isAuthed: Boolean(token),
+      ready: !userLoading,
       login,
       logout,
     }),
-    [user, loginError, loginLoading, userError, userLoading, login, logout],
+    [
+      token,
+      user,
+      loginError,
+      loginLoading,
+      userError,
+      userLoading,
+      login,
+      logout,
+    ],
   );
 
-  
+
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

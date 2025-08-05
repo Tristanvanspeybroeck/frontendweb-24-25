@@ -1,15 +1,17 @@
 import NavbarButton from './UI/navbarButton';
-import { AppBar, Toolbar, Typography, Box, Button, Avatar, Menu, MenuItem, ListItemIcon, Divider, IconButton, Tooltip, Switch } from '@mui/material';
-import { Logout, SportsEsportsOutlined as SportsEsportsIcon } from '@mui/icons-material';
+import { AppBar, Toolbar, Box, Avatar, Menu, MenuItem, ListItemIcon, Divider, IconButton, Tooltip, Switch } from '@mui/material';
+import { Login as LoginIcon, Logout, SportsEsportsOutlined as SportsEsportsIcon } from '@mui/icons-material';
 import { useTheme, useThemeColor } from '../contexts/Theme';
 import * as React from 'react';
 import { NavLink } from 'react-router-dom';
+import { useAuth } from '../contexts/auth';
 
 export default function Navbar() {
   const { mode, toggleTheme } = useTheme();
   const theme = useThemeColor();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+  const { isAuthed } = useAuth();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -27,7 +29,6 @@ export default function Navbar() {
     >
       <Toolbar>
         <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
-          <NavbarButton link='/' name='Home' />
           <NavbarButton link='/tournaments' name='Tournaments' />
           <NavbarButton link='/tournaments/add' name='create' />
 
@@ -121,12 +122,21 @@ export default function Navbar() {
             </ListItemIcon >
             My tournaments
           </MenuItem>
-          <MenuItem onClick={handleClose}>
-            <ListItemIcon>
-              <Logout fontSize="small" sx={{ color: theme.palette.primary.main }} />
-            </ListItemIcon>
-            Logout
-          </MenuItem>
+          {isAuthed ? (
+            <MenuItem component={NavLink} to="/logout" onClick={handleClose}>
+              <ListItemIcon>
+                <Logout fontSize="small" sx={{ color: theme.palette.primary.main }} />
+              </ListItemIcon>
+              Logout
+            </MenuItem>
+          ) : (
+            <MenuItem component={NavLink} to="/login" onClick={handleClose}>
+              <ListItemIcon>
+                <LoginIcon fontSize="small" sx={{ color: theme.palette.primary.main }} />
+              </ListItemIcon>
+              Login
+            </MenuItem>
+          )}
         </Menu>
       </Toolbar>
     </AppBar>

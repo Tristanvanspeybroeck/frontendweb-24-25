@@ -1,10 +1,11 @@
 import { useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { FormProvider, useForm } from 'react-hook-form';
 import LabelInput from '../components/UI/LabelInput';
-import { Box, Button } from '@mui/material';
-import { useAuth } from '../contexts/auth';
+import { useAuth } from '../Contexts/Auth';
 import Error from '../components/Error';
+import { Box, Button, Typography, CircularProgress } from '@mui/material';
+import { useThemeColor } from '../contexts/Theme';
 
 const validationRules = {
   email: {
@@ -16,8 +17,11 @@ const validationRules = {
 };
 
 export default function Login() {
+  const { search } = useLocation();
   const { error, loading, login } = useAuth();
   const navigate = useNavigate();
+
+  const theme = useThemeColor();
 
   const methods = useForm({
     defaultValues: {
@@ -25,61 +29,93 @@ export default function Login() {
       password: '12345678',
     },
   });
-
-  const { handleSubmit, reset } = methods;
-
-  const handleCancel = useCallback(() => {
-    reset();
-  }, [reset]);
+  const { handleSubmit } = methods;
 
   const handleLogin = useCallback(
     async ({ email, password }) => {
       const loggedIn = await login(email, password);
       if (loggedIn) {
+        const params = new URLSearchParams(search);
         navigate({
-          pathname: '/tournaments',
+          pathname: params.get('redirect') || '/',
           replace: true,
         });
       }
     },
-    [login, navigate],
+    [login, navigate, search],
   );
-
 
   return (
     <FormProvider {...methods}>
-      <Box >
-        <form onSubmit={handleSubmit(handleLogin)}>
-          <Box component='h1' >Sign in</Box>
+      <Box data-cy='Box'
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '100vh',
+          padding: 4,
+          backgroundColor: theme.palette.background.paper,
+
+        }}
+      >
+        <Box
+          component="form"
+          onSubmit={handleSubmit(handleLogin)}
+          sx={{
+            maxWidth: 400,
+            width: '100%',
+            padding: 4,
+            border: '1px solid #ccc',
+            borderRadius: 2,
+            boxShadow: 2,
+            backgroundColor: theme.palette.background.default,
+          }}
+        >
+          <Typography variant="h4" align="center" gutterBottom sx={{ color: theme.palette.primary.main }}>
+            Sign In
+          </Typography>
           <Error error={error} />
           <LabelInput
-            label='email'
-            type='text'
-            name='email'
-            placeholder='your@email.com'
+            label="Email"
+            type="text"
+            name="email"
+            placeholder="your@email.com"
             validationRules={validationRules.email}
+            data-cy="email_input"
+            fullWidth
+            margin="normal"
           />
 
           <LabelInput
-            label='password'
-            type='password'
-            name='password'
+            label="Password"
+            type="password"
+            name="password"
             validationRules={validationRules.password}
+            data-cy="password_input"
+            fullWidth
+            margin="normal"
           />
 
-          <Box >
-            <Box >
-              <Button type='submit' disabled={loading}>
-                Sign in
-              </Button>
-
-              <Button type='button' onClick={handleCancel}>
-                Cancel
-              </Button>
-            </Box>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              mt: 3,
+            }}
+          >
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={loading}
+              data-cy="submit_btn"
+              sx={{ minWidth: 120, color: theme.palette.text.primary, bgcolor: theme.palette.secondary.main, }}
+            >
+              {loading ? <CircularProgress size={24} data-cy='loader' /> : 'Sign In'}
+            </Button>
           </Box>
-        </form>
+        </Box>
       </Box>
-    </FormProvider>
-  );
+    </FormProvider>);
 }

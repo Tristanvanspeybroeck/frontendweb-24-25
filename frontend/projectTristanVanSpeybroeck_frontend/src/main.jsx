@@ -1,17 +1,18 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './pages/App.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Login from './pages/Login.jsx';
+import Logout from './pages/Logout.jsx';
 import TournamentDetails from './pages/Tournament/TournamentDetails.jsx';
 import './index.css';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
 import TournametsList from './pages/Tournament/TournamentsList.jsx';
 import Layout from './pages/Layout.jsx';
 import AddOrEditTournament from './pages/Tournament/AddOrEditTournament.jsx';
 import { ThemeProvider } from './contexts/Theme.context.jsx';
 import MyTournaments from './pages/Tournament/MyTournaments.jsx';
 import { AuthProvider } from './contexts/Auth.context.jsx';
+import PrivateRoute from './components/PrivateRoute.jsx';
 
 const router = createBrowserRouter([
   {
@@ -19,40 +20,57 @@ const router = createBrowserRouter([
     element: <Login />,
   },
   {
-  element: <Layout />,
-  children: [
-    {
-      path: '/',
-      element: <App />,
-    },
-    {
-      path: '/tournaments',
-      children: [
-        {
-          index: true,
-          element: <TournametsList />,
-        },
-        {
-          path: ':id',
-          element: <TournamentDetails />,
-        },
-        {
-          path: 'add',
-          element: <AddOrEditTournament />
-        },
-        {
-          path: 'edit/:id',
-          element: <AddOrEditTournament />
-        },
-      ],
-    },
-    {
-      path: '/mytournaments',
-      element: <MyTournaments />
-    },
-    { path: '*', element: <NotFound /> },
+    path: '/logout',
+    element: <Logout />,
+  },
+  {
+    element: <Layout />,
+    children: [
+      {
+        path: '/',
+        element: <Navigate replace to='/tournaments' />,
+      },
+      {
+        path: '/tournaments',
+        children: [
+          {
+            index: true,
+            element: <TournametsList />,
+          },
+          {
+            path: ':id',
+            element: <TournamentDetails />,
+          },
+          {
+            path: '',
+            element: <PrivateRoute />,
+            children: [
+              {
+                path: 'add',
+                element: <AddOrEditTournament />
+              },
+              {
+                path: 'edit/:id',
+                element: <AddOrEditTournament />
+              },
+            ]
+          },
 
-  ]
+        ],
+      },
+      {
+        path: '/mytournaments',
+        element: <PrivateRoute />,
+        children: [
+          {
+            index: true,
+            element: <MyTournaments />,
+          }
+        ]
+      },
+      { path: '*', element: <NotFound /> },
+
+    ]
   },
 ]);
 
