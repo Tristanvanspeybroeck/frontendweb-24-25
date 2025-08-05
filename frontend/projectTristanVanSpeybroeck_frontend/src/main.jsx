@@ -9,11 +9,8 @@ import TournametsList from './pages/Tournament/TournamentsList.jsx';
 import Layout from './pages/Layout.jsx';
 import AddOrEditTournament from './pages/Tournament/AddOrEditTournament.jsx';
 import { ThemeProvider } from './contexts/Theme.context.jsx';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { be } from 'date-fns/locale';
-import { patch } from '@mui/material';
 import MyTournaments from './pages/Tournament/MyTournaments.jsx';
+import { AuthProvider } from './contexts/Auth.context.jsx';
 
 const router = createBrowserRouter([
   {
@@ -56,8 +53,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider>
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <AuthProvider>
+      <ThemeProvider>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </AuthProvider>
   </StrictMode>,
 );
