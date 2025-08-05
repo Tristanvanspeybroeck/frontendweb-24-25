@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './pages/App.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Login from './pages/Login.jsx';
 import TournamentDetails from './pages/Tournament/TournamentDetails.jsx';
 import './index.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
@@ -14,40 +15,44 @@ import { AuthProvider } from './contexts/Auth.context.jsx';
 
 const router = createBrowserRouter([
   {
-    element: <Layout />,
-    children: [
-      {
-        path: '/',
-        element: <App />,
-      },
-      {
-        path: '/tournaments',
-        children: [
-          {
-            index: true,
-            element: <TournametsList />,
-          },
-          {
-            path: ':id',
-            element: <TournamentDetails />,
-          },
-          {
-            path: 'add',
-            element: <AddOrEditTournament />
-          },
-          {
-            path: 'edit/:id',
-            element: <AddOrEditTournament />
-          },
-        ],
-      },
-      {
-        path: '/mytournaments',
-        element: <MyTournaments />
-      },
-      { path: '*', element: <NotFound /> },
+    path: '/login',
+    element: <Login />,
+  },
+  {
+  element: <Layout />,
+  children: [
+    {
+      path: '/',
+      element: <App />,
+    },
+    {
+      path: '/tournaments',
+      children: [
+        {
+          index: true,
+          element: <TournametsList />,
+        },
+        {
+          path: ':id',
+          element: <TournamentDetails />,
+        },
+        {
+          path: 'add',
+          element: <AddOrEditTournament />
+        },
+        {
+          path: 'edit/:id',
+          element: <AddOrEditTournament />
+        },
+      ],
+    },
+    {
+      path: '/mytournaments',
+      element: <MyTournaments />
+    },
+    { path: '*', element: <NotFound /> },
 
-    ]
+  ]
   },
 ]);
 

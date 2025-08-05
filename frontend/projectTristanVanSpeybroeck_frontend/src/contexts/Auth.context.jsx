@@ -20,13 +20,13 @@ export const AuthProvider = ({ children }) => {
     data: user,
     loading: userLoading,
     error: userError,
-  } = useSWR(token ? 'users/me' : null, api.getById);
+  } = useSWR(token ? 'members/me' : null, api.getById);
 
   const {
     trigger: doLogin,
     isMutating: loginLoading,
     error: loginError,
-  } = useSWRMutation('sessions', api.post); // 👈 8
+  } = useSWRMutation('sessions', api.post); 
 
   
   const login = useCallback(
