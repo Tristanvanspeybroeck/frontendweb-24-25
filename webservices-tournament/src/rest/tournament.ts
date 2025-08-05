@@ -250,7 +250,7 @@ const createTournaments = async (
 createTournaments.validationScheme = {
   body:{
     name: Joi.string(),
-    description: Joi.string().optional(),
+    description: Joi.string().empty('').optional(),
     game: Joi.string(),
     date: Joi.date().iso().greater('now'),
     priceMoney: Joi.number().positive().optional(),

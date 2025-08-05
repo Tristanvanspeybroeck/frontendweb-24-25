@@ -20,17 +20,13 @@ const EMPTY_TOURNAMENT = {
 };
 
 const toDateInputString = (date) => {
-  // ISO String without the trailing 'Z' is fine 🙄
-  // (toISOString returns something like 2020-12-05T14:15:74Z,
-  // datetime-local HTML5 input elements expect 2020-12-05T14:15:74, without the (timezone) Z)
-  //
-  // the best thing about standards is that we have so many to chose from!
   if (!date) return null;
-  if (typeof date !== Object) {
+
+  if (!(date instanceof Date)) {
     date = new Date(date);
   }
-  let asString = date.toISOString();
-  return asString.substring(0, asString.indexOf('T'));
+
+  return date.toISOString().substring(0, 16);
 };
 
 const validationRules = {
@@ -41,6 +37,7 @@ const validationRules = {
     validate: (value) =>
       value < 0 ? 'Price cannot be under 0 euro' : true,
   },
+  date: { required: 'Date is required' }
 };
 
 export default function TournamentForm({
@@ -148,8 +145,8 @@ export default function TournamentForm({
               <LabelInput
                 label="Date"
                 name="date"
-                type="date"
-                validationRules={validationRules.priceMoney}
+                type="datetime-local"
+                validationRules={validationRules.date}
                 data-cy="date_input"
               />
             </Stack>
