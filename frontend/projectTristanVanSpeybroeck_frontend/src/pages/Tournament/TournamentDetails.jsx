@@ -1,27 +1,68 @@
 import { useParams } from "react-router"
-import { TOURNAMENT_DATA } from "../../api/mock_data"
+import { Box } from "@mui/material"
+import Details from "../../components/tournaments/TournamentDetails"
+import useSWR from "swr"
+import useSWRMutation from 'swr/mutation';
+import { getById, getAll, save } from "../../api"
+import AsyncData from "../../components/AsyncData"
+import MemberTable from "../../components/members/MemberTable"
+import { useThemeColor } from "../../contexts/Theme"
+import PageHeader from "../../components/UI/Header"
 
-const TournamentDetials = () => { 
 
-  const {id} = useParams()
-  const idAsNum = Number(id)
+export default function TournamentDetails() {
+  const { id } = useParams();
+  const theme = useThemeColor();
 
-  const tournament = TOURNAMENT_DATA.find(p => p.id === idAsNum)
+  const {
+    data: tournament,
+    isLoading,
+    error,
+  } = useSWR(`tournaments/${id}`, getById);
 
-  if(!tournament){
+  const {
+    data: members = [],
+    isLoading: membersLoading,
+    error: memberError,
+  } = useSWR(`tournaments/${id}/members`, getAll);
+
+  const { trigger: registerMember, error: registerError } = useSWRMutation(
+    `tournaments/${id}/members`,
+    save,
+  );
+
+  if (!tournament) {
     return (
-      <div>
-        <h1>Tournament not found</h1>
+      <Box>
+        <Box component='h1'>Tournament not found</Box>
         <p>No tournament found with id {id}</p>
-      </div>
+      </Box>
     )
   }
   return (
-    <div>
-      <h1>{tournament.name}</h1>
-      <p>Here comes the details from tournament {tournament.name}</p>
-    </div>
-  )
-}
+    <>
+      <PageHeader name='Details tournament' />
+      <AsyncData loading={isLoading || membersLoading} error={error || memberError || registerError}>
+        {!error && (
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'flex-start', 
+              gap: 4, 
+              px: 4,
+              py: 4,
+            }}
+          >
+            <Box sx={{minWidth: 300, }}>
+              <Details {...tournament} registerMember={registerMember} />
+            </Box>
+            <Box sx={{minWidth: 500 }}>
+              <MemberTable members={members} />
+            </Box>
+          </Box>
+        )}
+      </AsyncData>
+    </>
+  );
 
-export default TournamentDetials
+}

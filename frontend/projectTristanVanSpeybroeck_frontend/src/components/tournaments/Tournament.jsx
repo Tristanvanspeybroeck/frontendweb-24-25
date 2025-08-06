@@ -27,7 +27,7 @@ const TournamentMemoized = memo(function Tournament({ id, name, maker, descripti
       sx={{
         minWidth: 275,
         mb: 3,
-        backgroundColor: theme.palette.background.paper,
+        backgroundColor: theme.palette.background.default,
         color: theme.palette.text.primary,
         border: `1px solid ${theme.palette.text.secondary}`,
         boxShadow: 3,

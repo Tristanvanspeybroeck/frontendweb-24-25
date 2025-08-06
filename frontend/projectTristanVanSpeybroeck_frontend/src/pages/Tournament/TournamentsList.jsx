@@ -60,6 +60,7 @@ export default function TournametsListPage() {
           onChange={(e) => setText(e.target.value)}
           fullWidth
           sx={{
+            bgcolor: theme.palette.background.default,
             '& label.Mui-focused': {
               color: theme.palette.secondary.main,
             },
