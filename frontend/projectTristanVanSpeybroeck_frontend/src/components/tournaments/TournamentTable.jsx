@@ -2,6 +2,7 @@ import TournamentRow from "./TournamentRow";
 import { TableCell, Alert, Box, TableContainer, Table, Paper, TableHead, TableRow, TableBody, TableSortLabel } from "@mui/material";
 import { useThemeColor } from '../../contexts/Theme';
 import { useState } from "react";
+import TableHeader from "../UI/TableHeader";
 
 export default function TournamentsTable({ tournaments, onDelete }) {
   const theme = useThemeColor();
@@ -14,6 +15,15 @@ export default function TournamentsTable({ tournaments, onDelete }) {
     setOrder(isAsc ? 'desc' : 'asc');
     setOrderBy(property);
   };
+
+  const sortedTournaments = [...tournaments].sort((a, b) => {
+    const valueA = a[orderBy];
+    const valueB = b[orderBy];
+
+    if (valueA < valueB) return order === 'asc' ? -1 : 1;
+    if (valueA > valueB) return order === 'asc' ? 1 : -1;
+    return 0;
+  });
 
   if (tournaments.length === 0) {
     return (
@@ -30,45 +40,38 @@ export default function TournamentsTable({ tournaments, onDelete }) {
           <Table >
             <TableHead  >
               <TableRow >
-                <TableCell >
-                  <TableSortLabel
-                    active={orderBy === 'name'}
-                    direction={orderBy === 'name' ? order : 'asc'}
-                    onClick={() => handleSort('name')}
-                    sx={{
-                      // basis-kleur
-                      color: theme.palette.text.primary,
-                      fontWeight: 'bold',
-
-                      // hover en actieve staat overnemen
-                      '&:hover': {
-                        color: theme.palette.text.primary,
-                      },
-                      '&.Mui-active': {
-                        color: theme.palette.text.primary,
-                      },
-                      '&.Mui-active .MuiTableSortLabel-icon': {
-                        color: theme.palette.text.primary,
-                        opacity: 1,
-                      }
-                    }}
-                  >
-                    Name
-                  </TableSortLabel>
-                </TableCell>
-                <TableCell sx={{ fontWeight: 'bold', color: theme.palette.text.primary }}>
-                  Game
-                </TableCell>
-                <TableCell align="left" sx={{ fontWeight: 'bold', color: theme.palette.text.primary }}>
-                  Price money
-                </TableCell>
-                <TableCell align="center" sx={{ fontWeight: 'bold', color: theme.palette.text.primary }}>
-                  Date
-                </TableCell>
+                <TableHeader
+                  name="Name"
+                  columnKey="name"
+                  orderBy={orderBy}
+                  order={order}
+                  handleSort={handleSort}
+                />
+                <TableHeader
+                  name="Game"
+                  columnKey="game"
+                  orderBy={orderBy}
+                  order={order}
+                  handleSort={handleSort}
+                />
+                <TableHeader
+                  name="Price money"
+                  columnKey="priceMoney"
+                  orderBy={orderBy}
+                  order={order}
+                  handleSort={handleSort}
+                />
+                <TableHeader
+                  name="Date"
+                  columnKey="date"
+                  orderBy={orderBy}
+                  order={order}
+                  handleSort={handleSort}
+                />
               </TableRow>
             </TableHead>
             <TableBody>
-              {tournaments.map((t) => (
+              {sortedTournaments.map((t) => (
                 <TournamentRow key={t.id}  {...t} onDelete={onDelete} />
               ))}
             </TableBody>

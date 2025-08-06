@@ -58,7 +58,7 @@ const TournamentRow = memo(function Tournament({
         {amountFormat.format(priceMoney)}
       </TableCell>
 
-      <TableCell align="center" sx={{ color: theme.palette.text.primary }}>
+      <TableCell align="left" sx={{ color: theme.palette.text.primary }}>
         {dateFormat.format(new Date(date))}
       </TableCell>
 
