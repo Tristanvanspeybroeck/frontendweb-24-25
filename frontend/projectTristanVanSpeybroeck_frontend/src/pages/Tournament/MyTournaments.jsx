@@ -15,7 +15,7 @@ export default function MyTournaments() {
     data: tournaments = [],
     isLoading,
     error,
-  } = useSWR('tournaments', getAll);
+  } = useSWR('tournaments/me', getAll);
 
   const { trigger: deleteTournament, error: deleteError } = useSWRMutation(
     'tournaments',

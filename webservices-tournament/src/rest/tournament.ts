@@ -402,9 +402,9 @@ updateTournamentsById.validationScheme = {
   },
   body:{
     name: Joi.string(),
-    description: Joi.string().optional(),
+    description: Joi.string().empty('').optional(),
     game: Joi.string(),
-    date: Joi.date().iso().greater('now'),
+    date: Joi.date().iso(),
     priceMoney: Joi.number().positive().optional(),
   },
 };

@@ -3,7 +3,6 @@ import { FormProvider, useForm, Controller } from 'react-hook-form';
 import {
   Box,
   Button,
-  Paper,
   Stack,
   Card,
 } from '@mui/material';
@@ -29,7 +28,7 @@ const toDateInputString = (date) => {
   return date.toISOString().substring(0, 16);
 };
 
-const validationRules = {
+const getValidationRules = (tournament) => ({
   name: { required: 'Name is required' },
   game: { required: 'Game is required' },
   priceMoney: {
@@ -37,8 +36,20 @@ const validationRules = {
     validate: (value) =>
       value < 0 ? 'Price cannot be under 0 euro' : true,
   },
-  date: { required: 'Date is required' }
-};
+  date: {
+    required: 'Date is required',
+    validate: (value) => {
+      const now = new Date();
+      const inputDate = new Date(value);
+      const isEdit = !!tournament?.id;
+
+      return isEdit || inputDate > now
+        ? true
+        : 'Date must be in the future';
+    },
+  },
+});
+
 
 export default function TournamentForm({
   tournament = EMPTY_TOURNAMENT,
@@ -46,6 +57,7 @@ export default function TournamentForm({
 }) {
   const navigate = useNavigate();
   const theme = useThemeColor();
+  const validationRules = getValidationRules(tournament)
 
   const methods = useForm({
     mode: 'onBlur',
