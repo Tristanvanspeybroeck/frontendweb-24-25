@@ -3,12 +3,11 @@ import TournamentsList from "../../components/tournaments/TournamentsList";
 import AsyncData from '../../components/AsyncData';
 import useSWR from 'swr';
 import { getAll, deleteById } from '../../api';
-import useSWRMutation from 'swr/mutation';
 import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { useThemeColor } from '../../contexts/Theme';
 import { Grid } from '@mui/material';
+import PageHeader from '../../components/UI/Header';
 
 export default function TournametsListPage() {
   const theme = useThemeColor();
@@ -20,11 +19,6 @@ export default function TournametsListPage() {
     isLoading,
     error,
   } = useSWR('tournaments', getAll);
-
-  const { trigger: deleteTournament, error: deleteError } = useSWRMutation(
-    'tournaments',
-    deleteById,
-  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -41,12 +35,6 @@ export default function TournametsListPage() {
     [search, tournaments],
   );
 
-  const handleDeleteTournament = useCallback(async (id) => {
-    await deleteTournament(id);
-    alert('Tournament is removed');
-  }, [deleteTournament]);
-
-
   return (
     <Box
       sx={{
@@ -55,18 +43,7 @@ export default function TournametsListPage() {
         minHeight: '100vh',
       }}
     >
-      <Typography
-        variant="h4"
-        component="h1"
-        sx={{
-          padding: 1.5,
-          color: theme.palette.primary.main,
-          borderBottom: `2px solid ${theme.palette.primary.main}`,
-          fontWeight: 'bold',
-        }}
-      >
-        Tournaments
-      </Typography>
+      <PageHeader name='Tournaments'/>
 
       <Grid
         container
@@ -109,9 +86,9 @@ export default function TournametsListPage() {
       </Grid>
 
       <Box sx={{ mt: 4 }}>
-        <AsyncData loading={isLoading} error={error || deleteError}>
+        <AsyncData loading={isLoading} error={error }>
           {!error && (
-            <TournamentsList tournaments={filteredTournaments} onDelete={handleDeleteTournament} />
+            <TournamentsList tournaments={filteredTournaments} />
           )}
         </AsyncData>
       </Box>

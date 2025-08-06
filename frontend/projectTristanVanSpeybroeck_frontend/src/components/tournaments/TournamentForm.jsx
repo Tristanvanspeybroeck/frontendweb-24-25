@@ -77,126 +77,113 @@ export default function TournamentForm({
 
   return (
     <FormProvider {...methods} >
-      <Box data-cy='Box'
+      <Card component='form' onSubmit={handleSubmit(onSubmit)}
         sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height: '100vh',
+          maxWidth: 400,
+          width: '100%',
           padding: 4,
-          backgroundColor: theme.palette.background.paper,
+          border: '1px solid #ccc',
+          borderRadius: 2,
+          boxShadow: 2,
+          backgroundColor: theme.palette.background.default,
+        }}>
+        <Box sx={{ p: 2 }} >
+          <Stack
+            direction="column"
+            spacing={2}
+            sx={{
+              justifyContent: "space-between",
+            }}>
+            {/* Name */}
+            <LabelInput
+              label="Name"
+              name="name"
+              type="string"
+              validationRules={validationRules.name}
+              data-cy="name_input"
+            />
 
-        }}
-      >
-        <Card component='form' onSubmit={handleSubmit(onSubmit)}
-          sx={{
-            maxWidth: 400,
-            width: '100%',
-            padding: 4,
-            border: '1px solid #ccc',
-            borderRadius: 2,
-            boxShadow: 2,
-            backgroundColor: theme.palette.background.default,
-          }}>
-          <Box sx={{ p: 2 }} >
-            <Stack
-              direction="column"
-              spacing={2}
+            {/* Description */}
+            <LabelInput
+              label="Description"
+              name="description"
+              type="string"
+              data-cy="description_input"
+            />
+
+            {/* Game */}
+            <LabelInput
+              label="Game"
+              name="game"
+              type="string"
+              validationRules={validationRules.game}
+              data-cy="game_input"
+            />
+
+            {/* Price Money */}
+            <LabelInput
+              label="Price money"
+              name="priceMoney"
+              type="number"
+              validationRules={validationRules.priceMoney}
+              data-cy="priceMoney_input"
+            />
+
+            {/* Date */}
+            <LabelInput
+              label="Date"
+              name="date"
+              type="datetime-local"
+              validationRules={validationRules.date}
+              data-cy="date_input"
+            />
+          </Stack>
+
+          <Box
+            sx={{
+              mt: 3,
+              display: 'flex',
+              justifyContent: 'flex-end',
+            }}
+          >
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={isSubmitting}
               sx={{
-                justifyContent: "space-between",
-              }}>
-              {/* Name */}
-              <LabelInput
-                label="Name"
-                name="name"
-                type="string"
-                validationRules={validationRules.name}
-                data-cy="name_input"
-              />
+                mr: 2,
+                bgcolor: theme.palette.secondary.main,
+                color: theme.palette.text.primary,
 
-              {/* Description */}
-              <LabelInput
-                label="Description"
-                name="description"
-                type="string"
-                data-cy="description_input"
-              />
-
-              {/* Game */}
-              <LabelInput
-                label="Game"
-                name="game"
-                type="string"
-                validationRules={validationRules.game}
-                data-cy="game_input"
-              />
-
-              {/* Price Money */}
-              <LabelInput
-                label="Price money"
-                name="priceMoney"
-                type="number"
-                validationRules={validationRules.priceMoney}
-                data-cy="priceMoney_input"
-              />
-
-              {/* Date */}
-              <LabelInput
-                label="Date"
-                name="date"
-                type="datetime-local"
-                validationRules={validationRules.date}
-                data-cy="date_input"
-              />
-            </Stack>
-
-            <Box
-              sx={{
-                mt: 3,
-                display: 'flex',
-                justifyContent: 'flex-end',
+                '&:hover': {
+                  bgcolor: theme.palette.primary.main,
+                  opacity: 0.8,
+                },
               }}
             >
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={isSubmitting}
-                sx={{
-                  mr: 2,
-                  bgcolor: theme.palette.secondary.main,
-                  color: theme.palette.text.primary,
+              {tournament.id ? 'Save tournament' : 'Add tournament'}
+            </Button>
 
-                  '&:hover': {
-                    bgcolor: theme.palette.primary.main,
-                    opacity: 0.8,
-                  },
-                }}
-              >
-                {tournament.id ? 'Save tournament' : 'Add tournament'}
-              </Button>
+            <Button
+              component={Link}
+              to="/mytournaments"
+              variant="outlined"
+              disabled={isSubmitting}
+              sx={{
+                borderColor: theme.palette.primary.main,
+                color: theme.palette.primary.main,
 
-              <Button
-                component={Link}
-                to="/mytournaments"
-                variant="outlined"
-                disabled={isSubmitting}
-                sx={{
-                  borderColor: theme.palette.primary.main,
-                  color: theme.palette.primary.main,
-
-                  '&:hover': {
-                    borderColor: theme.palette.secondary.main,
-                    color: theme.palette.secondary.main,
-                  },
-                }}
-              >
-                Cancel
-              </Button>
-            </Box>
+                '&:hover': {
+                  borderColor: theme.palette.secondary.main,
+                  color: theme.palette.secondary.main,
+                },
+              }}
+            >
+              Cancel
+            </Button>
           </Box>
-        </Card>
-      </Box>
+        </Box>
+      </Card>
     </FormProvider>
   );
 }

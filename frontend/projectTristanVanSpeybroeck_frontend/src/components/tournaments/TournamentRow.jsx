@@ -1,6 +1,7 @@
 // src/components/TournamentRow.jsx
 import { TableRow, TableCell, IconButton } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 import { memo } from 'react';
 import { useThemeColor } from '../../contexts/Theme';
 import { useNavigate } from 'react-router';
@@ -32,8 +33,19 @@ const TournamentRow = memo(function Tournament({
     navigate(`/tournaments/${id}`);
   };
 
+  const handleEdit = () => {
+    navigate(`/tournaments/edit/${id}`)
+  }
+
   return (
-    <TableRow hover key={id} onClick={goToDetailPage}>
+    <TableRow key={id} onClick={goToDetailPage}
+      sx={{
+        '&:hover': {
+          cursor: 'pointer',
+          backgroundColor: theme.palette.background.paper
+        }
+      }}
+    >
       <TableCell sx={{ color: theme.palette.text.primary }}>
         {name}
       </TableCell>
@@ -53,13 +65,37 @@ const TournamentRow = memo(function Tournament({
       <TableCell>
         <IconButton
           size="small"
-          sx={{ color: theme.palette.primary.main }}
+          sx={{
+            color: theme.palette.primary.main,
+            '&:hover': {
+              backgroundColor: theme.palette.text.primary,
+              opacity: 0.8,
+            },
+          }}
           onClick={(e) => {
             e.stopPropagation();
             onDelete(id);
           }}
         >
           <DeleteIcon fontSize="small" />
+        </IconButton>
+      </TableCell>
+      <TableCell>
+        <IconButton
+          size="small"
+          sx={{
+            color: theme.palette.secondary.main,
+            '&:hover': {
+              backgroundColor: theme.palette.text.primary,
+              opacity: 0.8,
+            },
+          }}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleEdit();
+          }}
+        >
+          <EditIcon fontSize="small" />
         </IconButton>
       </TableCell>
     </TableRow>

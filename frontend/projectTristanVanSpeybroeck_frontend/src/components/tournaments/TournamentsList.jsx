@@ -2,7 +2,7 @@ import Tournament from "./Tournament";
 import { Grid, Alert, Box } from "@mui/material";
 import { useThemeColor } from '../../contexts/Theme';
 
-export default function TournamentsList ({ tournaments, onDelete }) {
+export default function TournamentsList ({ tournaments }) {
   const theme = useThemeColor();
 
   if (tournaments.length === 0) {
@@ -18,7 +18,7 @@ export default function TournamentsList ({ tournaments, onDelete }) {
       <Grid container spacing={3}>
         {tournaments.map((t) => (
           <Grid key={t.id} >
-            <Tournament {...t} onDelete={onDelete} />
+            <Tournament {...t} />
           </Grid>
         ))}
       </Grid>

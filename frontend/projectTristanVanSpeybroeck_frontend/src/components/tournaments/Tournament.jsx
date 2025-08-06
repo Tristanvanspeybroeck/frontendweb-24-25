@@ -8,6 +8,8 @@ const dateFormat = new Intl.DateTimeFormat('nl-BE', {
   day: '2-digit',
   month: '2-digit',
   year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
 });
 
 const amountFormat = new Intl.NumberFormat('nl-BE', {
@@ -20,10 +22,6 @@ const amountFormat = new Intl.NumberFormat('nl-BE', {
 const TournamentMemoized = memo(function Tournament({ id, name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, onDelete }) {
   const theme = useThemeColor();
 
-  const handleDelete = () => {
-    onDelete(id);
-  };
-  
   return (
     <Card
       sx={{
@@ -57,7 +55,7 @@ const TournamentMemoized = memo(function Tournament({ id, name, maker, descripti
 
         <Box sx={{ mb: 1 }}>
           <Typography variant="subtitle2" fontWeight="bold">Date:</Typography>
-          <Typography variant="body2">{dateFormat.format(new Date(date))}</Typography>
+          <Typography variant="body2">{dateFormat.format(new Date(date)).replace(',', ' at')}</Typography>
         </Box>
 
         <Box>
@@ -67,12 +65,6 @@ const TournamentMemoized = memo(function Tournament({ id, name, maker, descripti
       </CardContent>
 
       <CardActions sx={{ px: 2, pb: 2 }}>
-        <Button sx={{ color: theme.palette.primary.main }}
-          onClick={handleDelete}
-          startIcon={<DeleteIcon />}
-        >
-          Delete
-        </Button>
         <Button sx={{ bgcolor: theme.palette.secondary.main }}
           variant="contained"
           component={Link}
