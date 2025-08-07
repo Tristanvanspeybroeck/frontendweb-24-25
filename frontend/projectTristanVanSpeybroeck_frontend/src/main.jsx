@@ -13,6 +13,7 @@ import { ThemeProvider } from './contexts/Theme.context.jsx';
 import MyTournaments from './pages/Tournament/MyTournaments.jsx';
 import { AuthProvider } from './contexts/Auth.context.jsx';
 import PrivateRoute from './components/PrivateRoute.jsx';
+import Register from './pages/Register.jsx';
 
 const router = createBrowserRouter([
   {
@@ -22,6 +23,10 @@ const router = createBrowserRouter([
   {
     path: '/logout',
     element: <Logout />,
+  },
+  {
+    path: '/register',
+    element: <Register />,
   },
   {
     element: <Layout />,

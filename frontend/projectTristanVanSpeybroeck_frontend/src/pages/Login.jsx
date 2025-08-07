@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation,Link } from 'react-router-dom';
 import { FormProvider, useForm } from 'react-hook-form';
 import LabelInput from '../components/UI/LabelInput';
 import { useAuth } from '../Contexts/Auth';
@@ -113,6 +113,14 @@ export default function Login() {
               sx={{ minWidth: 120, color: theme.palette.text.primary, bgcolor: theme.palette.secondary.main, }}
             >
               {loading ? <CircularProgress size={24} data-cy='loader' /> : 'Sign In'}
+            </Button>
+            <Button
+              disabled={loading}
+              component={Link}
+              to='/register'
+              sx={{ minWidth: 120, color: theme.palette.secondary.main, borderColor: theme.palette.secondary.main, }}
+            >
+              Register
             </Button>
           </Box>
         </Box>
