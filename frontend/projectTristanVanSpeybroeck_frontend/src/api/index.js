@@ -28,6 +28,10 @@ export const deleteById = async (url, { arg: id }) => {
   await axios.delete(`${url}/${id}`);
 };
 
+export const deleteSelf = async (url) => {
+  await axios.delete(`${url}`);
+};
+
 export async function save(url, { arg: { id, ...data } }) {
   await axios({
     method: id ? 'PUT' : 'POST',

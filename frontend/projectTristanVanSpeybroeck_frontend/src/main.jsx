@@ -37,14 +37,15 @@ const router = createBrowserRouter([
             index: true,
             element: <TournametsList />,
           },
-          {
-            path: ':id',
-            element: <TournamentDetails />,
-          },
+
           {
             path: '',
             element: <PrivateRoute />,
             children: [
+              {
+                path: ':id',
+                element: <TournamentDetails />,
+              },
               {
                 path: 'add',
                 element: <AddOrEditTournament />

@@ -20,7 +20,7 @@ const amountFormat = new Intl.NumberFormat('nl-BE', {
   minimumFractionDigits: 2,
 });
 
-const TournamentDetails = memo(function TournamentDetails({ name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, registerMember }) {
+const TournamentDetails = memo(function TournamentDetails({ name, maker, description = 'No description provided', game = 'Unknown game', priceMoney = 0, date, registerMember, unRegisterMember, isRegistered }) {
   const theme = useThemeColor();
 
   const methods = useForm({
@@ -32,9 +32,13 @@ const TournamentDetails = memo(function TournamentDetails({ name, maker, descrip
     formState: { isSubmitting },
   } = methods;
 
-    const onSubmit = async () => {
+  const onSubmit = async () => {
 
-    await registerMember({})
+    if (isRegistered) {
+      await unRegisterMember()
+    } else {
+      await registerMember()
+    }
   };
 
   return (
@@ -43,14 +47,14 @@ const TournamentDetails = memo(function TournamentDetails({ name, maker, descrip
         minHeight: '70vh',
         display: 'flex',
         justifyContent: 'left',
-        alignItems: 'center',
+        alignItems: 'start',
         px: 2,
-        backgroundColor: theme.palette.background.paper,
       }}
     >
-      <FormProvider >
+      <FormProvider {...methods}>
         <Card component='form' onSubmit={handleSubmit(onSubmit)}
           sx={{
+            minWidth: 500,
             maxWidth: 600,
             width: '100%',
             padding: 4,
@@ -100,7 +104,7 @@ const TournamentDetails = memo(function TournamentDetails({ name, maker, descrip
                   boxShadow: `0 0 10px ${theme.palette.primary.main}`,
                 }
               }}>
-              Register
+              {isRegistered ? 'Unregister' : 'Register'}
             </Button>
             <Button variant="outlined" component={Link} to="/tournaments"
               sx={{

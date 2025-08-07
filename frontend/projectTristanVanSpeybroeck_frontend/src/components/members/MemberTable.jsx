@@ -39,9 +39,8 @@ export default function MemberTable({ members }) {
       minHeight: '70vh',
       display: 'flex',
       justifyContent: 'right',
-      alignItems: 'center',
+      alignItems: 'start',
       px: 2,
-      backgroundColor: theme.palette.background.paper,
     }}>
       <Paper >
         <TableContainer sx={{ bgcolor: theme.palette.background.default }}>
