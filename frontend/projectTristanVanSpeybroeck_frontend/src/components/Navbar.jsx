@@ -124,7 +124,8 @@ export default function Navbar() {
                 </ListItemIcon >
                 My tournaments
               </MenuItem>
-              <MenuItem component={NavLink} to="/logout" onClick={handleClose}>
+              <MenuItem component={NavLink} to="/logout" onClick={handleClose} data-cy="logout_btn"
+              >
                 <ListItemIcon>
                   <Logout fontSize="small" sx={{ color: theme.palette.primary.main }} />
                 </ListItemIcon>

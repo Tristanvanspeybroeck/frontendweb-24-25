@@ -162,6 +162,7 @@ export default function TournamentForm({
               type="submit"
               variant="contained"
               disabled={isSubmitting}
+              data-cy="submit_tournament"
               sx={{
                 mr: 2,
                 bgcolor: theme.palette.secondary.main,

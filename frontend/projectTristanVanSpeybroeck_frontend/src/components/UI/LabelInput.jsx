@@ -18,7 +18,6 @@ export default function LabelInput({
   const hasError = name in errors;
 
   return (
-    // <Paper sx={{ p: 2, bgcolor: theme.palette.background.paper }}>
       <Box >
         <Typography
           variant="body1"
@@ -38,7 +37,6 @@ export default function LabelInput({
           helperText={errors[name]?.message}
           variant="outlined"
           fullWidth
-          data-cy='email_input'
           {...rest}
           sx={{
             input: { color: theme.palette.text.primary },
@@ -57,6 +55,5 @@ export default function LabelInput({
 
         />
       </Box>
-    // </Paper>
   );
 }

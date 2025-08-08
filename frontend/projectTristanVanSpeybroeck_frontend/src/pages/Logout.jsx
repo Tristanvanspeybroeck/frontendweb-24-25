@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useAuth } from '../Contexts/Auth';
+import { useAuth } from '../contexts/Auth';
 import { Box, Typography, CircularProgress } from '@mui/material';
 import { useThemeColor } from '../contexts/Theme';
 

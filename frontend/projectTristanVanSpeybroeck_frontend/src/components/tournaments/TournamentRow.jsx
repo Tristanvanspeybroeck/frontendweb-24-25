@@ -46,23 +46,23 @@ const TournamentRow = memo(function Tournament({
         }
       }}
     >
-      <TableCell sx={{ color: theme.palette.text.primary }}>
+      <TableCell data-cy="tournament_name" sx={{ color: theme.palette.text.primary }}>
         {name}
       </TableCell>
 
-      <TableCell sx={{ color: theme.palette.text.primary }}>
+      <TableCell data-cy="tournament_game"sx={{ color: theme.palette.text.primary }}>
         {game}
       </TableCell>
 
-      <TableCell sx={{ color: theme.palette.text.primary }}>
+      <TableCell data-cy="tournament_priceMoney" sx={{ color: theme.palette.text.primary }}>
         {amountFormat.format(priceMoney)}
       </TableCell>
 
-      <TableCell align="left" sx={{ color: theme.palette.text.primary }}>
+      <TableCell data-cy="tournament_date" align="left" sx={{ color: theme.palette.text.primary }}>
         {dateFormat.format(new Date(date))}
       </TableCell>
 
-      <TableCell>
+      <TableCell data-cy="delete_tournament">
         <IconButton
           size="small"
           sx={{
