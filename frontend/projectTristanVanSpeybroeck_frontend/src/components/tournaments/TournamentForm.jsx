@@ -77,7 +77,10 @@ export default function TournamentForm({
 
   const onSubmit = async (values) => {
     if (!isValid) return;
-
+    if (isNaN(values.priceMoney)) {
+      methods.setValue('priceMoney', 0);
+      values.priceMoney = 0;
+    }
     await saveTournament({
       id: tournament?.id,
       ...values,

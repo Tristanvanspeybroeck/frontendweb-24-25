@@ -62,7 +62,7 @@ const TournamentRow = memo(function Tournament({
         {dateFormat.format(new Date(date))}
       </TableCell>
 
-      <TableCell data-cy="delete_tournament">
+      <TableCell data-cy="delete_tournament_btn">
         <IconButton
           size="small"
           sx={{
