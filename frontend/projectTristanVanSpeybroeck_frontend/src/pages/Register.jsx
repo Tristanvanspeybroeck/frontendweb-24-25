@@ -36,7 +36,14 @@ export default function Register() {
     () => ({
       naam: { required: 'Naam is required' },
       email: { required: 'Email is required' },
-      date: { required: 'Date is required' },
+      date: {
+        required: 'Date is required',
+        validate: (value) => {
+          const selectedDate = new Date(value);
+          const now = new Date();
+          return selectedDate < now || 'Date must be in the past';
+        },
+      },
       password: {
         required: 'Password is required',
         minLength: {
