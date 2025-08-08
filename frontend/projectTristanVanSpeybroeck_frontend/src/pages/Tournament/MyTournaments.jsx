@@ -1,6 +1,7 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useCallback } from 'react';
 import AsyncData from "../../components/AsyncData";
 import useSWR from 'swr';
+import { mutate } from 'swr';
 import useSWRMutation from "swr/mutation";
 import TournamentsTable from "../../components/tournaments/TournamentTable";
 import { getAll, deleteById } from "../../api";
@@ -24,6 +25,7 @@ export default function MyTournaments() {
 
   const handleDeleteTournament = useCallback(async (id) => {
     await deleteTournament(id);
+    mutate('tournaments/me');
     alert('Tournament is removed');
   }, [deleteTournament]);
 
