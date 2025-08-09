@@ -25,7 +25,10 @@ const toDateInputString = (date) => {
     date = new Date(date);
   }
 
-  return date.toISOString().substring(0, 16);
+  const tzOffset = date.getTimezoneOffset(); // in minuten
+  const localDate = new Date(date.getTime() - tzOffset * 60000);
+
+  return localDate.toISOString().substring(0, 16);
 };
 
 const getValidationRules = (tournament) => ({
@@ -185,6 +188,7 @@ export default function TournamentForm({
               to="/mytournaments"
               variant="outlined"
               disabled={isSubmitting}
+              data-cy="cancel_tournament_btn"
               sx={{
                 borderColor: theme.palette.primary.main,
                 color: theme.palette.primary.main,

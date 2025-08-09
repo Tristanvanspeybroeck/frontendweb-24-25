@@ -50,7 +50,7 @@ const TournamentRow = memo(function Tournament({
         {name}
       </TableCell>
 
-      <TableCell data-cy="tournament_game"sx={{ color: theme.palette.text.primary }}>
+      <TableCell data-cy="tournament_game" sx={{ color: theme.palette.text.primary }}>
         {game}
       </TableCell>
 
@@ -80,8 +80,9 @@ const TournamentRow = memo(function Tournament({
           <DeleteIcon fontSize="small" />
         </IconButton>
       </TableCell>
-      <TableCell>
+      <TableCell >
         <IconButton
+          data-cy="edit_tournament_btn"
           size="small"
           sx={{
             color: theme.palette.secondary.main,
