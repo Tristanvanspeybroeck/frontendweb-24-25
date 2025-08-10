@@ -17,7 +17,7 @@ export default function TournamentsList ({ tournaments }) {
     <Box sx={{ mt: 3 }}>
       <Grid container spacing={3}>
         {tournaments.map((t) => (
-          <Grid key={t.id} >
+          <Grid key={t.id} data-cy="tournament_list">
             <Tournament {...t} />
           </Grid>
         ))}

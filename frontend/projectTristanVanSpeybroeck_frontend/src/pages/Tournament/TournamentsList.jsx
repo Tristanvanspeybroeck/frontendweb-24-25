@@ -59,6 +59,7 @@ export default function TournametsListPage() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           fullWidth
+          data-cy="tournament_search"
           sx={{
             bgcolor: theme.palette.background.default,
             '& label.Mui-focused': {

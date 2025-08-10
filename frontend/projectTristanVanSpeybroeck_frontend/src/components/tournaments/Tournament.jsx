@@ -34,38 +34,40 @@ const TournamentMemoized = memo(function Tournament({ id, name, maker, descripti
       }}
     >
       <CardContent>
-        <Typography variant="h5" component="div" sx={{ mb: 2 }}>
+        <Typography data-cy="tournament_card_name" variant="h5" component="div" sx={{ mb: 2 }}>
           {name}
         </Typography>
 
         <Box sx={{ mb: 1 }}>
           <Typography variant="subtitle2" fontWeight="bold">Description:</Typography>
-          <Typography variant="body2">{description}</Typography>
+          <Typography data-cy="tournament_card_desc" variant="body2">{description}</Typography>
         </Box>
 
         <Box sx={{ mb: 1 }}>
           <Typography variant="subtitle2" fontWeight="bold">Game:</Typography>
-          <Typography variant="body2">{game}</Typography>
+          <Typography data-cy="tournament_card_game" variant="body2">{game}</Typography>
         </Box>
 
         <Box sx={{ mb: 1 }}>
           <Typography variant="subtitle2" fontWeight="bold">Price Money:</Typography>
-          <Typography variant="body2">{amountFormat.format(priceMoney)}</Typography>
+          <Typography data-cy="tournament_card_price" variant="body2">{amountFormat.format(priceMoney)}</Typography>
         </Box>
 
         <Box sx={{ mb: 1 }}>
           <Typography variant="subtitle2" fontWeight="bold">Date:</Typography>
-          <Typography variant="body2">{dateFormat.format(new Date(date)).replace(',', ' at')}</Typography>
+          <Typography data-cy="tournament_card_date" variant="body2">{dateFormat.format(new Date(date)).replace(',', ' at')}</Typography>
         </Box>
 
         <Box>
           <Typography variant="subtitle2" fontWeight="bold">Maker:</Typography>
-          <Typography variant="body2">{maker?.name || 'Unknown'}</Typography>
+          <Typography data-cy="tournament_card_maker_name" variant="body2">{maker?.name || 'Unknown'}</Typography>
         </Box>
       </CardContent>
 
       <CardActions sx={{ px: 2, pb: 2 }}>
-        <Button sx={{ bgcolor: theme.palette.secondary.main }}
+        <Button
+          data-cy="tournament_card_info_btn"
+          sx={{ bgcolor: theme.palette.secondary.main }}
           variant="contained"
           component={Link}
           to={`/tournaments/${id}`}

@@ -1,0 +1,7 @@
+{ "id": "123", 
+"name": "Test Tournament", 
+"description": "Desc", 
+"game": "Warzone", 
+"priceMoney": 150, 
+"date": "2026-10-23T18:00:00.000Z" 
+}
