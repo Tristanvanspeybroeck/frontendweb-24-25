@@ -3,6 +3,7 @@ import {
   useState,
   useCallback,
   useMemo,
+  useEffect,
 } from 'react';
 import useSWRMutation from 'swr/mutation';
 import * as api from '../api';
@@ -80,8 +81,17 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem(JWT_TOKEN_KEY);
   }, []);
 
+  useEffect(() => {
+    if (token && !user && !userLoading) {
+      if (user) {
+      } else if (userError) {
+        logout();
+      }
+    }
+  }, [token, user, user, userLoading,userError, logout]);
   const value = useMemo(
     () => ({
+      token,
       user,
       error: loginError || userError || registerError,
       loading: loginLoading || userLoading || registerLoading,

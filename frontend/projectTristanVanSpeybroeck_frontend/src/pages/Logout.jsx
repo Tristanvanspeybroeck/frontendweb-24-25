@@ -19,7 +19,7 @@ export default function Logout() {
         justifyContent: 'center',
         height: '100vh',
         padding: 4,
-        backgroundColor: theme.palette.background,
+        backgroundColor: theme.palette.background.paper,
         color: 'text.primary',
       }}
     >
