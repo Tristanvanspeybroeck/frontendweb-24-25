@@ -1,7 +1,12 @@
-{ "id": "123", 
-"name": "Test Tournament", 
-"description": "Desc", 
-"game": "Warzone", 
-"priceMoney": 150, 
-"date": "2026-10-23T18:00:00.000Z" 
+{
+  "id": "124",
+  "name": "Rocket League Showdown",
+  "description": "Fast-paced 2v2 action",
+  "game": "Rocket League",
+  "priceMoney": 300,
+  "date": "2026-11-15T20:30:00.000Z",
+  "maker": {
+    "id": 2,
+    "name": "Giel"
+  }
 }

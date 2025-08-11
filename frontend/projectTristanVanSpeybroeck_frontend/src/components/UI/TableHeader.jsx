@@ -10,6 +10,7 @@ export default function TableHeader({ name, columnKey, orderBy, order, handleSor
         active={orderBy === columnKey}
         direction={orderBy === columnKey ? order : 'asc'}
         onClick={() => handleSort(columnKey)}
+        data-cy={`tournament_header_${columnKey}`}
         sx={{
           color: theme.palette.text.primary,
           fontWeight: 'bold',

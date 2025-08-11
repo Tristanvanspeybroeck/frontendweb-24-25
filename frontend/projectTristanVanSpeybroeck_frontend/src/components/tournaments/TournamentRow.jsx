@@ -39,6 +39,7 @@ const TournamentRow = memo(function Tournament({
 
   return (
     <TableRow key={id} onClick={goToDetailPage}
+    data-cy="tournament_row"
       sx={{
         '&:hover': {
           cursor: 'pointer',

@@ -43,7 +43,7 @@ export default function TournametsListPage() {
         minHeight: '100vh',
       }}
     >
-      <PageHeader name='Tournaments'/>
+      <PageHeader name='Tournaments' data-cy="tour_header"/>
 
       <Grid
         container

@@ -37,7 +37,7 @@ export default function TournamentsTable({ tournaments, onDelete }) {
     <Box sx={{ mt: 3 }}>
       <Paper >
         <TableContainer sx={{ bgcolor: theme.palette.background.default }}>
-          <Table >
+          <Table data-cy="tournament_table">
             <TableHead  >
               <TableRow >
                 <TableHeader
@@ -53,6 +53,7 @@ export default function TournamentsTable({ tournaments, onDelete }) {
                   orderBy={orderBy}
                   order={order}
                   handleSort={handleSort}
+
                 />
                 <TableHeader
                   name="Price money"
@@ -67,7 +68,7 @@ export default function TournamentsTable({ tournaments, onDelete }) {
                   orderBy={orderBy}
                   order={order}
                   handleSort={handleSort}
-                />
+                  />
               </TableRow>
             </TableHead>
             <TableBody>
