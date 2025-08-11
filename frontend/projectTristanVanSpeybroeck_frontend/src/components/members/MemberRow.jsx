@@ -16,16 +16,22 @@ const MemberRow = memo(function Member({
   const theme = useThemeColor();
 
   return (
-    <TableRow >
-      <TableCell sx={{ color: theme.palette.text.primary }}>
+    <TableRow data-cy="member_row">
+      <TableCell 
+      data-cy="member_row_name"
+      sx={{ color: theme.palette.text.primary }}>
         {name}
       </TableCell>
 
-      <TableCell sx={{ color: theme.palette.text.primary }}>
+      <TableCell 
+      data-cy="member_row_email"
+      sx={{ color: theme.palette.text.primary }}>
         {email}
       </TableCell>
 
-      <TableCell align="left" sx={{ color: theme.palette.text.primary }}>
+      <TableCell 
+      data-cy="member_row_reg"
+      align="left" sx={{ color: theme.palette.text.primary }}>
         {dateFormat.format(new Date(registrationDate))}
       </TableCell>
     </TableRow>

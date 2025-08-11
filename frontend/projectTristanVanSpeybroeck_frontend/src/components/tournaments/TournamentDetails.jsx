@@ -66,38 +66,39 @@ const TournamentDetails = memo(function TournamentDetails({ name, maker, descrip
           }}
         >
           <CardContent>
-            <Typography variant="h4" gutterBottom>{name}</Typography>
+            <Typography data-cy="tournament_detail_name" variant="h4" gutterBottom>{name}</Typography>
 
             <Box sx={{ mb: 2 }}>
               <Typography variant="subtitle2" fontWeight="bold">Description:</Typography>
-              <Typography variant="body1">{description || 'No description provided'}</Typography>
+              <Typography data-cy="tournament_detail_description" variant="body1">{description || 'No description provided'}</Typography>
             </Box>
 
             <Box sx={{ mb: 2 }}>
               <Typography variant="subtitle2" fontWeight="bold">Game:</Typography>
-              <Typography variant="body1">{game}</Typography>
+              <Typography data-cy="tournament_detail_game" variant="body1">{game}</Typography>
             </Box>
 
             <Box sx={{ mb: 2 }}>
               <Typography variant="subtitle2" fontWeight="bold">Prize Money:</Typography>
-              <Typography variant="body1">{amountFormat.format(priceMoney)}</Typography>
+              <Typography data-cy="tournament_detail_priceMoney" variant="body1">{amountFormat.format(priceMoney)}</Typography>
             </Box>
 
             <Box sx={{ mb: 2 }}>
               <Typography variant="subtitle2" fontWeight="bold">Date:</Typography>
-              <Typography variant="body1">
+              <Typography data-cy="tournament_detail_date" variant="body1">
                 {dateFormat.format(new Date(date)).replace(',', ' at')}
               </Typography>
             </Box>
 
             <Box>
               <Typography variant="subtitle2" fontWeight="bold">Maker:</Typography>
-              <Typography variant="body1">{maker?.name || 'Unknown'}</Typography>
+              <Typography data-cy="tournament_detail_maker" variant="body1">{maker?.name || 'Unknown'}</Typography>
             </Box>
           </CardContent>
 
           <CardActions sx={{ justifyContent: 'flex-end', px: 2, pb: 2 }}>
             <Button variant="contained" type="submit" disabled={isSubmitting}
+            data-cy="tournament_detail_submit_btn"
               sx={{
                 borderColor: theme.palette.secondary.main, color: theme.palette.text.primary, bgcolor: theme.palette.secondary.main,
                 '&:hover': {

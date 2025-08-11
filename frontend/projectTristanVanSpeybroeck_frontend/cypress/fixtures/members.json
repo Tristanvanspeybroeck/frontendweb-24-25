@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": 2,
+      "name": "Giel",
+      "email": "Giel@email.com",
+      "registrationDate": "2025-08-10T14:30:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Jorden",
+      "email": "Jorden@email.com",
+      "registrationDate": "2025-08-11T09:15:00Z"
+    }
+  ]
+}
