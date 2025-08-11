@@ -89,6 +89,4 @@ describe('Tournament details page', () => {
 
     cy.get('[data-cy=tournament_detail_submit_btn]').should('contain', 'Unregister');
 });
-
-
 })

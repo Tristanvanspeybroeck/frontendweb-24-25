@@ -7,7 +7,7 @@ export default function TournamentsList ({ tournaments }) {
 
   if (tournaments.length === 0) {
     return (
-      <Alert severity="info" sx={{ mt: 3, backgroundColor: theme.palette.background.paper, color: theme.palette.text.primary }}>
+      <Alert data-cy="tournaments_not_found" severity="info" sx={{ mt: 3, backgroundColor: theme.palette.background.paper, color: theme.palette.text.primary }}>
         There are no tournaments yet.
       </Alert>
     );

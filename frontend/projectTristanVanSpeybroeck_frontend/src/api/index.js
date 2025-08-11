@@ -46,10 +46,6 @@ export const getById = async (url) => {
 };
 
 export const post = async (url, { arg }) => {
-  console.log(arg);
-  console.log(url);
-  
-  
   const { data } = await axios.post(`${url}`, arg);
 
   return data;
