@@ -17,11 +17,28 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 
 ## Opstarten
 
-(Dit wordt gegeven in augustus wanneer ik frontend maak.)
+- Maak allereerst een `.env` (development) of `.env.test` (testing) bestand aan in de root van de map projectTristanVanSpeybroeck_frontend met de hieronder gezette code. Pas vervolgens de link aan indiend nodig.
+
+```
+VITE_API_URL='http://localhost:9000/api'
+
+```
+
+### Development
+
+- Naar de juiste map navigeren: `cd .\frontend\projectTristanVanSpeybroeck_frontend`
+- Installeer alle dependencies van het project: `yarn`
+- Zorg ervoor dat er zeker een `.env` bestand bestaat (zoals hierboven wordt uitgelegd).
+- Start the development server: `yarn dev`
+- Start ook de back-end op zoals hier onder beschreven.
 
 ## Testen
 
-(Dit wordt gegeven in augustus wanneer ik frontend maak.)
+ - Zorg dat beide (front - en back-end) zijn opgestart.
+ - Naar de juiste map navigeren: `cd .\frontend\projectTristanVanSpeybroeck_frontend`
+ - Voer dan het volgende commando uit: `yarn test`
+ - selecteer vervolgens ``E2E testing`` in het Cypress-window.
+ - Kies de gewenste tests om uit te voeren.
 
 ## Back-end
 

@@ -1,0 +1,12 @@
+{
+  "id": "124",
+  "name": "Rocket League Showdown",
+  "description": "Fast-paced 2v2 action",
+  "game": "Rocket League",
+  "priceMoney": 300,
+  "date": "2026-11-15T20:30:00.000Z",
+  "maker": {
+    "id": 2,
+    "name": "Giel"
+  }
+}
