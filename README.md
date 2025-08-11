@@ -29,7 +29,6 @@ VITE_API_URL='http://localhost:9000/api'
 - Naar de juiste map navigeren: `cd .\frontend\projectTristanVanSpeybroeck_frontend`
 - Installeer alle dependencies van het project: `yarn`
 - Zorg ervoor dat er zeker een `.env` bestand bestaat (zoals hierboven wordt uitgelegd).
-- Voer de migraties uit: `yarn migrate:dev`
 - Start the development server: `yarn dev`
 - Start ook de back-end op zoals hier onder beschreven.
 
