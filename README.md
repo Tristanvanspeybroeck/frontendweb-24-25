@@ -27,6 +27,7 @@ VITE_API_URL='http://localhost:9000/api'
 ### Development
 
 - Naar de juiste map navigeren: `cd .\frontend\projectTristanVanSpeybroeck_frontend`
+- Zet corepack aan: `corepack enable`
 - Installeer alle dependencies van het project: `yarn`
 - Zorg ervoor dat er zeker een `.env` bestand bestaat (zoals hierboven wordt uitgelegd).
 - Start the development server: `yarn dev`
