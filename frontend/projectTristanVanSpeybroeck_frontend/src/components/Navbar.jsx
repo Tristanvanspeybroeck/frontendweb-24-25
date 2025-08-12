@@ -1,4 +1,4 @@
-import NavbarButton from './UI/navbarButton';
+import NavbarButton from './UI/NavbarButton';
 import { AppBar, Toolbar, Box, Avatar, Menu, MenuItem, ListItemIcon, Divider, IconButton, Tooltip, Switch } from '@mui/material';
 import { Login as LoginIcon, Logout, SportsEsportsOutlined as SportsEsportsIcon } from '@mui/icons-material';
 import { useTheme, useThemeColor } from '../contexts/Theme';
