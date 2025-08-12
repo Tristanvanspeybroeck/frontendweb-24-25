@@ -3,10 +3,10 @@
 - Student: Tristan Van Speybroeck
 - Studentennummer: 202300368
 - E-mailadres: <mailto:tristan.vanspeybroeck@student.hogent.be>
-- Demo: <https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=3c24bf03-462d-4a9f-a0fa-b24c009f1936>
+- Demo: <https://hogent.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=13172564-8006-44eb-8122-b33700e21af0>
 - GitHub-repository: <https://github.com/HOGENT-frontendweb/frontendweb-2425-Tristanvanspeybroeck>
 - Front-end Web Development
-  - Online versie: geen (voor in augustus)
+  - Online versie: <https://frontend-2425-tristanvanspeybroeck.onrender.com>
 - Web Services:
   - Online versie: <https://frontendweb-2425-tristanvanspeybroeck.onrender.com>
 
@@ -44,7 +44,59 @@ Leden kunnen daarnaast teams aanmaken en beheren. Ze kunnen zichzelf inschrijven
 
 ## Screenshots
 
-(Screenshots zijn voor in augustus wanneer ik frontend maak.)
+### De lijst van alle toernooien die er zijn, hiervoor moet je niet ingeloged zijn om ze te zien
+
+![Tournaments List page](image.png)
+
+![Tournaments gefiltered](image-5.png)
+
+### De inlog pagina
+
+![Inlog pagina](image-1.png)
+
+### Ingelogde gebruiker
+
+![Ingelogde gebruiker](image-14.png)
+
+### Niet ingelogde gebruiker
+
+![Niet ingelogde gebruiker](image-15.png)
+
+### Registratie pagina
+
+![Registratie pagina](image-2.png)
+
+![Registratie met fouten](image-3.png)
+
+### Logout pagina
+
+![Logout page](image-4.png)
+
+### Detials pagina van een toernooi
+
+![Details pagina](image-12.png)
+
+![Details pagina zonder ingeschreven members](image-13.png)
+
+### Creëren toernooi pagina
+
+![Creeren toernooi](image-6.png)
+
+![Creeren toernooi met fouten](image-7.png)
+
+### Mijn toernooien pagina
+
+![Mijn toernooien pagina](image-8.png)
+
+### Toernooi aanpassen pagina
+
+![Toernooi aanpassen](image-9.png)
+
+![Toernooi aanpassen met fouten](image-10.png)
+
+### Voorbeeld van de darkmode (is mogelijk op alle pagina's)
+
+![Dark mode](image-11.png)
 
 ## API calls
 
@@ -114,7 +166,7 @@ Leden kunnen daarnaast teams aanmaken en beheren. Ze kunnen zichzelf inschrijven
 - [x] meerdere API calls (naast login/register)
 - [x] degelijke foutmeldingen indien API-call faalt
 - [x] gebruikt useState enkel voor lokale state
-- [ ] gebruikt gepast state management voor globale state - indien van toepassing
+- [ ] gebruikt gepast state management voor globale state - indien van toepassing (niet van toepassing)
 
 #### Hooks
 
@@ -126,8 +178,8 @@ Leden kunnen daarnaast teams aanmaken en beheren. Ze kunnen zichzelf inschrijven
 - [x] minstens één extra technologie
 - [x] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
 - [x] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
-- [ ] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
-- [ ] de applicatie draait online
+- [x] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
+- [x] de applicatie draait online
 - [x] duidelijke en volledige README.md
 - [x] er werden voldoende (kleine) commits gemaakt
 - [x] volledig en tijdig ingediend dossier
@@ -294,7 +346,7 @@ Link naar het npm package:
 
 ### Front-end Web Development
 
-geen
+Af en toe werken de testen niet, omdat hij de localhost niet vindt. Je moet dan cypress opnieuw opstarten en het zou dan weer moeten werken. Indien het nog niet werkt, dan moet je de front - en back-end ook opniew opstarten.
 
 ### Web Services
 
