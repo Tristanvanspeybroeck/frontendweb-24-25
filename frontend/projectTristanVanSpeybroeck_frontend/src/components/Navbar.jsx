@@ -4,7 +4,7 @@ import { Login as LoginIcon, Logout, SportsEsportsOutlined as SportsEsportsIcon 
 import { useTheme, useThemeColor } from '../contexts/Theme';
 import * as React from 'react';
 import { NavLink } from 'react-router-dom';
-import { useAuth } from '../contexts/auth';
+import { useAuth } from '../contexts/Auth';
 
 export default function Navbar() {
   const { mode, toggleTheme } = useTheme();

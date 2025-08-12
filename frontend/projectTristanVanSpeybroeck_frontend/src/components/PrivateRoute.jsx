@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../contexts/auth';
+import { useAuth } from '../contexts/Auth';
 import { Box, Typography, CircularProgress } from '@mui/material';
 
 export default function PrivateRoute() {
