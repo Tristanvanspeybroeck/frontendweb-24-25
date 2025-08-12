@@ -98,39 +98,39 @@ Leden kunnen daarnaast teams aanmaken en beheren. Ze kunnen zichzelf inschrijven
 
 #### Componenten
 
-- [ ] heeft meerdere componenten - dom & slim (naast login/register)
-- [ ] applicatie is voldoende complex
-- [ ] definieert constanten (variabelen, functies en componenten) buiten de component
-- [ ] minstens één form met meerdere velden met validatie (naast login/register)
-- [ ] login systeem
+- [x] heeft meerdere componenten - dom & slim (naast login/register)
+- [x] applicatie is voldoende complex
+- [x] definieert constanten (variabelen, functies en componenten) buiten de component
+- [x] minstens één form met meerdere velden met validatie (naast login/register)
+- [x] login systeem
 
 #### Routing
 
-- [ ] heeft minstens 2 pagina's (naast login/register)
-- [ ] routes worden afgeschermd met authenticatie en autorisatie
+- [x] heeft minstens 2 pagina's (naast login/register)
+- [x] routes worden afgeschermd met authenticatie en autorisatie
 
 #### State management
 
-- [ ] meerdere API calls (naast login/register)
-- [ ] degelijke foutmeldingen indien API-call faalt
-- [ ] gebruikt useState enkel voor lokale state
+- [x] meerdere API calls (naast login/register)
+- [x] degelijke foutmeldingen indien API-call faalt
+- [x] gebruikt useState enkel voor lokale state
 - [ ] gebruikt gepast state management voor globale state - indien van toepassing
 
 #### Hooks
 
-- [ ] gebruikt de hooks op de juiste manier
+- [x] gebruikt de hooks op de juiste manier
 
 #### Algemeen
 
-- [ ] een aantal niet-triviale én werkende e2e testen
-- [ ] minstens één extra technologie
-- [ ] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
-- [ ] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
+- [x] een aantal niet-triviale én werkende e2e testen
+- [x] minstens één extra technologie
+- [x] node_modules, .env, productiecredentials... werden niet gepushed op GitHub
+- [x] maakt gebruik van de laatste ES-features (async/await, object destructuring, spread operator...)
 - [ ] de applicatie start zonder problemen op gebruikmakend van de instructies in de README
 - [ ] de applicatie draait online
-- [ ] duidelijke en volledige README.md
-- [ ] er werden voldoende (kleine) commits gemaakt
-- [ ] volledig en tijdig ingediend dossier
+- [x] duidelijke en volledige README.md
+- [x] er werden voldoende (kleine) commits gemaakt
+- [x] volledig en tijdig ingediend dossier
 
 ### Web Services
 
@@ -180,8 +180,44 @@ Leden kunnen daarnaast teams aanmaken en beheren. Ze kunnen zichzelf inschrijven
 ## Projectstructuur
 
 ### Front-end Web Development
+### Structuur van mijn applicatie
 
-(Dit wordt gegeven in augustus waneer ik frontend maak.)
+Mijn applicatie is gestructureerd in een duidelijke hiërarchie, met een topmap genaamd `projectTristanVanSpeybroeck_frontend`. Binnen deze hoofdmap bevinden zich de submappen en bestanden die samen zorgen voor een georganiseerde en schaalbare applicatie.
+
+
+### 1. Hoofdmap: `projectTristanVanSpeybroeck_frontend/`
+
+- **`cypress`**  
+  Bevat de testbestanden en gerelateerde resources
+  - **Submappen:**
+    - **`e2e/`**: End to end testen.
+    - **`fixtures/`**: Mock data voor te testen .
+    - **`support/`**: Hulp map voor de testen bv. in loggen voordat we de create testen.
+  - Door tests apart te houden in deze map blijft de broncode gescheiden van de testlogica.
+
+- **`src`**  
+  Bevat de broncode van de applicatie, georganiseerd in verschillende submappen.
+  - **Submappen:**
+    - **`api/`**: De api calls voor de backend en mockdata voordat we beginnen met de data uit de back-end te halen.
+    - **`components/`**: Herbruikbare componenten die gebruikt worden in de pagina's. Deze map bevat zowel **“domme” componenten** (presentational components die enkel UI tonen) als **“slimme” componenten** (die data of logica bevatten).  
+    **Bijvoorbeeld**:
+
+      - `Button.jsx`: een domme component die enkel een knop toont.
+
+      - `TournamentCard.jsx`: een slimme component die data ontvangt, conditioneel UI toont en gebruikersinteractie afhandelt (zoals klikken op een knop).
+
+    - **`contexts/`**: Hier zit de authenticatie en het thema voor de website.
+    - **`pages/`**: De pagina's die spreken met de back-end en er voor zorgt dat alles getoond wordt en de functionaliteiten werken.
+
+  ### 2. Bestanden in de `src/` map
+Naast de mappenstructuur bevat de hoofdmap van het project ook enkele belangrijke bestanden
+
+- **`index.css`**:  
+  Dit bestand is voorzien voor de algemene opmaak voor het bestand. In deze applicatie gebruiken we deze niet omdat we onze eigen theme hebben (het kan ook gebruikt worden in combinatie met de theme).
+
+- **`main.jsx`**:  
+  In dit bestand gebruiken we `react-router-dom` om de routes van de applicatie te beheren. We definiëren hier welke componenten worden getoond bij bepaalde URL’s, en we beschermen routes die enkel toegankelijk zijn voor ingelogde gebruikers via een `PrivateRoute` component.
+
 
 ### Web Services
 ### Structuur van mijn applicatie
@@ -239,7 +275,12 @@ Naast de mappenstructuur bevat de hoofdmap van het project ook enkele belangrijk
 
 ### Front-end Web Development
 
-(Dit wordt gegeven in augustus waneer ik frontend maak.)
+De extra technologie die ik heb toegevoegd aan mijn project is Material UI. Material UI is een componentenbibliotheek voor React die gebaseerd is op het Material Design van Google. Het biedt vooraf gebouwde UI-componenten zoals knoppen, tekstvelden, kaarten en tabellen, die al voorzien zijn van een standaard opmaak.
+
+Dit maakt het eenvoudiger om een consistente en professionele gebruikersinterface te bouwen zonder alles zelf te moeten stylen. Daarnaast biedt Material UI de mogelijkheid om componenten aan te passen via de `sx` prop, waarmee je inline styling kunt toepassen. Zo kan je de standaardstijl van componenten eenvoudig wijzigen naar je eigen ontwerp.
+
+Link naar de officiële website:
+<https://mui.com>
 
 ### Web Services
 De extra technologie die ik heb toegevoegd aan mijn project is apiDoc. apiDoc wordt gebruikt om automatisch de documentatie voor mijn API te genereren. Dit maakt het makkelijker om de werking van de API te begrijpen en te delen met andere ontwikkelaars.
@@ -253,7 +294,7 @@ Link naar het npm package:
 
 ### Front-end Web Development
 
-(Dit wordt gegeven in augustus wanneer ik frontend maak, indien nodig.)
+geen
 
 ### Web Services
 
@@ -266,3 +307,11 @@ Dit project was zeker een grote uitdaging voor mij, vooral omdat ik het mezelf m
 Voor een volgend project zou ik het mezelf minder moeilijk maken, zodat ik ook tijd heb om ook aan frontend te kunnen werken. Dit was een van de grootste uitdagingen: door de tijd die ik in de backend moest steken en de deadlines van andere vakken, had ik niet genoeg tijd om de frontend af te maken. Wat ik wel positief vond, is dat ik het project uiteindelijk op tijd heb kunnen afronden, ondanks de obstakels.
 
 Over het algemeen was de cursus duidelijk, maar ik merkte dat er op sommige punten toch wat onduidelijkheden waren. In bepaalde delen had ik het gevoel dat er zaken ontbraken die wel behandeld worden in de lessen. Wat ik zeker zou willen toevoegen aan de cursus is een voorbeeldapplicatie die minstens één tussentabel bevat. Dit was een belangrijk onderdeel van het project en de uitleg hierover was soms wat vaag. Hoewel het mogelijk is om dit op te zoeken, kostte dit vaak veel tijd. Verder was de voorbeeldapplicatie die gebruikt werd in de cursus duidelijk en goed opgezet.
+
+### Front-end herexamen
+
+Dit project vond ik minder uitdagend dan de back-endopdracht in het eerste semester. Dat komt waarschijnlijk door de ervaring die ik heb opgedaan tijdens SDPII. Normaal gesproken vind ik front-endontwikkeling minder leuk om te maken, maar bij deze opdracht heb ik me echt geamuseerd. Ik denk dat dit komt doordat ik hier meer mijn tijd kon nemen dan anders. Tijdens dit project heb ik ook nog veel bijgeleerd, omdat ik tijdens SDPII — door het groepswerk — niet alles zelf heb gedaan.
+
+Voor een volgend project blijf ik bij mijn standpunt dat ik het mezelf niet te moeilijk moet maken. Doordat ik in de back-end veel API-calls had, heb ik jammer genoeg niet alles kunnen implementeren. Ik had graag meer functionaliteit in de front-end verwerkt, maar door de vele API-calls is dat niet gelukt.
+
+Over het algemeen heb ik me geamuseerd en vind ik front-end leuker dan ik vooraf dacht.
