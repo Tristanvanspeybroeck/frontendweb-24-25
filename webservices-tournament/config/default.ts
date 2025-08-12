@@ -14,9 +14,6 @@ export default {
     jwt: {
       audience: 'tournament.hogent.be',
       issuer: 'tournament.hogent.be',
-      expirationInterval: 60*60, // s (1 hour)
-      secret:
-        'eenveeltemoeilijksecretdatniemandooitzalradenandersisdesitegehacked',
     },
     argon: {
       hashLength: 32,
