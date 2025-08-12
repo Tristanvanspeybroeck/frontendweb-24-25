@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FormProvider, useForm } from 'react-hook-form';
 import LabelInput from '../components/UI/LabelInput';
-import { useAuth } from '../Contexts/Auth';
+import { useAuth } from '../contexts/Auth';
 import { Box, Button, Typography, Alert, CircularProgress } from '@mui/material';
 import { useThemeColor } from '../contexts/Theme';
 

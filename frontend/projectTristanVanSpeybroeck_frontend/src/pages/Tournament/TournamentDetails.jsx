@@ -8,7 +8,7 @@ import AsyncData from "../../components/AsyncData"
 import MemberTable from "../../components/members/MemberTable"
 import PageHeader from "../../components/UI/Header"
 import { useEffect, useState } from 'react';
-import { useAuth } from "../../Contexts/Auth";
+import { useAuth } from "../../contexts/Auth";
 import { mutate } from "swr";
 
 
