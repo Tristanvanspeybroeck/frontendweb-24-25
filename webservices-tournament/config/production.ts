@@ -1,6 +1,6 @@
 export default {
   cors: {
-    origins: ['https://frontendweb-2425-tristanvanspeybroeck.onrender.com'],
+    origins: ['https://frontend-2425-tristanvanspeybroeck.onrender.com'],
   },
   auth: {
     jwt: {
